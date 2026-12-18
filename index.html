@@ -1,528 +1,1830 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Francesco De Simone — Traduco dati e tecnologia in decisioni di business. Junior all'intersezione tra Economia e Informatica. AI · Data · FinTech." />
-  <meta name="author" content="Francesco De Simone" />
-  <meta name="keywords" content="Francesco De Simone, portfolio, AI strategy, data analysis, FinTech, Notion consultant, UNIMORE, personal branding" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<title>Francesco De Simone</title>
+<meta name="description" content="Francesco De Simone — Economia Aziendale e Management (UNIMORE) e diploma in Informatica. Equity research e corporate finance in SFC MoRe, R&amp;D in JEMORE.">
+<meta name="author" content="Francesco De Simone">
+<meta property="og:title" content="Francesco De Simone">
+<meta property="og:description" content="Economia Aziendale e Management · Informatica. Equity research, corporate finance, data analysis.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://desimonefrancesco-tech.github.io/portfolio/">
+<meta property="og:image" content="https://desimonefrancesco-tech.github.io/portfolio/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://desimonefrancesco-tech.github.io/portfolio/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+  *,*::before,*::after { box-sizing: border-box; }
+  html,body { margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="Francesco De Simone — Economia & Informatica · AI · Data · FinTech" />
-  <meta property="og:description" content="Traduco dati e tecnologia in decisioni di business — dalla prospettiva di chi conosce entrambi." />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/og-image.png" />
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    transition: background 320ms ease, color 320ms ease;
+  }
 
-  <title>Francesco De Simone — AI · Data · FinTech</title>
+  /* ── Theme tokens ───────────────────────────────────────── */
+  body[data-theme="dark"] {
+    --bg:          #0A1628;
+    --bg-elev:     rgba(255,255,255,0.035);
+    --bg-elev-2:   rgba(255,255,255,0.06);
+    --fg:          #F0F4F8;
+    --fg-2:        #9BA3AE;
+    --fg-3:        #6B7280;
+    --border:      rgba(240,244,248,0.12);
+    --border-2:    rgba(240,244,248,0.22);
+    --orange:      #F5820D;
+    --blue:        #68B5E8;
+    --accent-glow: 0 0 24px rgba(245,130,13,0.22);
+    --nav-bg:      rgba(10,22,40,0.88);
+  }
+  body[data-theme="light"] {
+    --bg:          #FFFFFF;
+    --bg-elev:     rgba(10,22,40,0.025);
+    --bg-elev-2:   rgba(10,22,40,0.05);
+    --fg:          #0A1628;
+    --fg-2:        #475569;
+    --fg-3:        #6B7280;
+    --border:      rgba(10,22,40,0.10);
+    --border-2:    rgba(10,22,40,0.18);
+    --orange:      #F5820D;
+    --blue:        #1A4F8A;
+    --accent-glow: 0 0 24px rgba(245,130,13,0.18);
+    --nav-bg:      rgba(255,255,255,0.92);
+  }
 
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  /* ── Typography */
+  h1,h2,h3,h4 { font-family: 'Syne', system-ui, sans-serif; letter-spacing: -0.02em; line-height: 1.1; margin: 0; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .eyebrow {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--orange);
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* ── Top nav */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    padding: 18px 32px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 320ms ease, border-color 320ms ease;
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 12px;
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 15px;
+  }
+  .nav-brand-mark {
+    width: 56px; height: 28px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .nav-brand-mark svg { width: 100%; height: 100%; display: block; }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a {
+    font-size: 13px; font-weight: 500; color: var(--fg-2);
+    transition: color 180ms ease;
+  }
+  .nav-links a:hover { color: var(--orange); }
+  .nav-tools { display: flex; gap: 8px; align-items: center; }
+  .pill {
+    background: var(--bg-elev);
+    border: 0.5px solid var(--border);
+    color: var(--fg-2);
+    padding: 6px 12px;
+    border-radius: 9999px;
+    font-size: 12px; font-weight: 600;
+    cursor: pointer;
+    transition: all 180ms ease;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .pill:hover { color: var(--fg); border-color: var(--border-2); }
+  .pill.active { background: rgba(245,130,13,0.13); border-color: rgba(245,130,13,0.4); color: var(--orange); }
+
+  .btn-nav-cta {
+    background: var(--orange);
+    color: #0A1628;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px; font-weight: 700;
+    padding: 7px 16px;
+    border-radius: 9999px;
+    text-decoration: none;
+    transition: all 180ms cubic-bezier(.25,.46,.45,.94);
+    box-shadow: 0 2px 8px rgba(245,130,13,0.28);
+  }
+  .btn-nav-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 18px rgba(245,130,13,0.45), 0 4px 12px rgba(245,130,13,0.32);
+    color: #0A1628;
+  }
+
+  /* ── Home: portfolio graph */
+  .nw { white-space: nowrap; } /* "De Simone" never splits across lines */
+  /* the map fills the first screen under the bar; the sections follow below it */
+  .graph-home { position: relative; height: calc(100vh - var(--nav-h, 72px)); min-height: 520px; overflow: hidden; }
+  section.content { scroll-margin-top: var(--nav-h, 72px); }
+
+  #graph { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; user-select: none; }
+  .graph-intro {
+    position: absolute; left: 32px; top: 48px; z-index: 2;
+    max-width: 460px; pointer-events: none;
+  }
+  .graph-intro a { pointer-events: auto; }
+  .graph-intro .eyebrow { display: block; }
+  .graph-intro h1 { font-size: clamp(38px, 5vw, 66px); font-weight: 700; margin: 14px 0 22px; }
+  .graph-intro h1 .accent { color: var(--orange); }
+  .graph-hint {
+    position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
+    margin: 0; pointer-events: none; text-align: center; width: max-content; max-width: 90vw;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--fg-3); letter-spacing: 0.04em;
+  }
+  .g-link { stroke: var(--border-2); stroke-width: 1; transition: opacity 200ms ease, stroke 200ms ease; }
+  .g-link-main { stroke: rgba(245,130,13,0.4); stroke-width: 1.3; }
+  .g-link-cross { stroke-dasharray: 3 4; }
+  .g-link.hl { stroke: var(--orange); stroke-width: 1.6; }
+  .g-node { cursor: pointer; outline: none; transition: opacity 200ms ease; }
+  #graph.dragging, #graph.dragging .g-node { cursor: grabbing; }
+  .g-node .hit { fill: transparent; }
+  .g-node .dot { fill: var(--blue); transition: fill 200ms ease; }
+  .g-main .dot { fill: var(--orange); }
+  .g-node:hover .dot, .g-node:focus-visible .dot { fill: var(--orange); stroke: rgba(245,130,13,0.35); stroke-width: 8; }
+  .g-node text {
+    font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500;
+    fill: var(--fg-2); text-anchor: middle; pointer-events: none;
+    paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round;
+  }
+  .g-main text { font-size: 13.5px; font-weight: 700; fill: var(--fg); }
+  #graph.hovering .g-node:not(.hl), #graph.hovering .g-link:not(.hl) { opacity: 0.15; }
+  .me-bg { fill: #1A4F8A; }
+  .me-ring { fill: none; stroke: var(--orange); stroke-width: 3; filter: drop-shadow(0 0 10px rgba(245,130,13,0.45)); }
+  .me-initials { fill: #F0F4F8; font-family: 'Syne', sans-serif; font-weight: 700; text-anchor: middle; dominant-baseline: central; letter-spacing: -0.04em; pointer-events: none; }
+  .g-me:focus-visible .me-ring { stroke-width: 5; }
+
+  /* ── 3D map (default; ?mode=2d shows the flat one) */
+  #graph3d { position: absolute; inset: 0; }
+  body.mode-3d .graph-home { background: var(--bg); color: var(--fg); }
+  body.mode-3d #graph, body.mode-3d .graph-hint-2d,
+  body.mode-2d #graph3d, body.mode-2d .graph-hint-3d, body.mode-2d .graph-list { display: none; }
+  @media (min-width: 901px) { #graph3d { left: 30%; } }
+  /* Keyboard list: off screen until a Tab reaches it, then shown bottom-left */
+  .graph-list {
+    position: absolute; left: 32px; bottom: 48px; z-index: 3;
+    max-height: 60vh; overflow-y: auto; width: 280px;
+    background: var(--nav-bg); border: 0.5px solid var(--border-2); border-radius: 12px; padding: 14px;
+    clip-path: inset(50%); opacity: 0; pointer-events: none;
+  }
+  .graph-list:focus-within { clip-path: none; opacity: 1; pointer-events: auto; }
+  .graph-list h2 { font-size: 12px; font-family: 'JetBrains Mono', monospace; color: var(--orange); margin: 0 0 8px; text-transform: uppercase; letter-spacing: .08em; }
+  .graph-list ul { list-style: none; margin: 0; padding: 0; }
+  .graph-list button { all: unset; display: block; cursor: pointer; padding: 3px 6px; border-radius: 6px; font-size: 13px; color: var(--fg-2); }
+  .graph-list .gl-main, .graph-list .gl-me { color: var(--fg); font-weight: 700; margin-top: 6px; }
+  .graph-list button:focus-visible { outline: 2px solid var(--orange); color: var(--fg); }
+  /* ── Back to the map: shows once you have scrolled past it */
+  .panel-close {
+    position: fixed; bottom: 24px; right: 24px; z-index: 95; display: none;
+    align-items: center; gap: 6px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600;
+    padding: 8px 16px; border-radius: 9999px;
+    background: var(--nav-bg); color: var(--fg);
+    border: 0.5px solid var(--border-2);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  }
+  .panel-close:hover { border-color: var(--orange); color: var(--orange); }
+  body.scrolled .panel-close { display: inline-flex; }
+  @keyframes flash {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(245,130,13,0); }
+    25% { box-shadow: 0 0 0 3px var(--orange), 0 0 30px rgba(245,130,13,0.35); }
+  }
+  .flash { animation: flash 1.8s ease; border-radius: 12px; }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 12px; }
+  .contact-place { color: var(--fg-3); font-size: 14px; margin-top: 24px; }
+  .hero-tags {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px;
+  }
+  .hero-tag {
+    padding: 5px 14px;
+    border-radius: 9999px;
+    background: rgba(26,79,138,0.13);
+    color: var(--blue);
+    border: 1px solid rgba(104,181,232,0.35);
+    font-size: 12px; font-weight: 600;
+  }
+  body[data-theme="light"] .hero-tag {
+    background: rgba(26,79,138,0.08);
+    color: var(--blue);
+    border-color: rgba(26,79,138,0.25);
+  }
+  .hero-cta {
+    display: flex; gap: 12px; flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600;
+    padding: 13px 22px; border-radius: 10px;
+    border: 0.5px solid transparent;
+    cursor: pointer;
+    transition: all 200ms cubic-bezier(.25,.46,.45,.94);
+  }
+  .btn-primary {
+    background: var(--orange);
+    color: #0A1628;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(245,130,13,0.3);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--accent-glow), 0 4px 14px rgba(245,130,13,0.4);
+  }
+  .btn-secondary {
+    background: var(--bg-elev);
+    border-color: var(--border-2);
+    color: var(--fg);
+  }
+  .btn-secondary:hover {
+    transform: translateY(-2px);
+    border-color: var(--orange);
+  }
+
+  /* ── Section base */
+  section.content {
+    background: var(--bg);
+    padding: 96px 32px 72px;
+    border-top: 0.5px solid var(--border);
+  }
+  .container { max-width: 1080px; margin: 0 auto; }
+  section h2 {
+    font-size: clamp(32px, 4vw, 48px);
+    margin: 16px 0 24px;
+    max-width: 780px;
+  }
+  section h2 .accent { color: var(--orange); }
+  section .intro {
+    color: var(--fg-2);
+    font-size: 17px; max-width: 640px;
+    margin-bottom: 60px;
+    line-height: 1.6;
+  }
+
+  /* ── About */
+  .about-layout {
+    display: grid; grid-template-columns: 1.45fr 1fr; gap: 60px;
+    align-items: start;
+  }
+      .about-main .eyebrow {
+        display: block;
+        margin-bottom: 24px;
+      }
+  .about-main h2 {
+    font-size: clamp(36px, 4.4vw, 56px);
+    line-height: 1.1;
+    margin-bottom: 36px;
+    max-width: none;
+  }
+  .about-body p {
+    font-size: 15px; line-height: 1.75;
+    color: var(--fg-2);
+    margin: 0 0 22px 0;
+  }
+  .about-body p strong {
+    color: var(--fg); font-weight: 600;
+  }
+  .about-body p strong.hl {
+    color: var(--orange); font-weight: 700;
+  }
+  .about-body p em { font-style: italic; color: var(--orange); }
+  .about-body p:last-child { margin-bottom: 0; }
+  .about-more { margin-top: 36px; }
+
+  .side-card {
+    background: var(--bg-elev);
+    border: 0.5px solid var(--border);
+    border-radius: 16px;
+    padding: 30px;
+    position: sticky; top: 100px;
+  }
+  .side-card .eyebrow {
+    display: block; margin-bottom: 22px;
+    font-size: 12px; letter-spacing: 0.22em;
+  }
+  .side-list { margin: 0; padding: 0; }
+  .side-row {
+    display: block;
+    padding: 14px 0;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .side-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .side-row:first-child { padding-top: 0; }
+  .side-row dt {
+    display: inline; font-weight: 700; color: var(--fg);
+    font-size: 14px; margin-right: 6px;
+  }
+  .side-row dd {
+    display: inline; margin: 0;
+    color: var(--fg-2); font-size: 14px; line-height: 1.55;
+  }
+  @media (max-width: 900px) {
+    .about-layout { grid-template-columns: 1fr; gap: 40px; }
+    .side-card { position: static; }
+  }
+
+  /* ── Experience & Education timeline */
+  .timeline { position: relative; padding-left: 32px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 6px; top: 8px; bottom: 8px;
+    width: 1px; background: var(--border-2);
+  }
+  .timeline-item {
+    position: relative; padding-bottom: 36px;
+  }
+  .timeline-item:last-child { padding-bottom: 0; }
+  .timeline-item::before {
+    content: ''; position: absolute; left: -32px; top: 6px;
+    width: 13px; height: 13px; border-radius: 50%;
+    background: var(--orange); border: 3px solid var(--bg);
+    box-shadow: 0 0 0 1px var(--orange);
+  }
+  .timeline-meta {
+    display: flex; align-items: baseline; gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .timeline-date {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    color: var(--orange); font-weight: 700; letter-spacing: 0.06em;
+  }
+  .timeline-tag {
+    font-size: 11px; font-weight: 600;
+    padding: 2px 10px; border-radius: 9999px;
+    background: rgba(26,79,138,0.13);
+    color: var(--blue);
+    border: 1px solid rgba(104,181,232,0.3);
+  }
+  body[data-theme="light"] .timeline-tag {
+    background: rgba(26,79,138,0.08);
+    border-color: rgba(26,79,138,0.25);
+  }
+  .timeline-item h3 {
+    font-size: 19px; margin: 0 0 4px 0;
+  }
+  .timeline-item .role {
+    font-size: 13px; color: var(--orange);
+    font-weight: 600; margin-bottom: 10px;
+  }
+  .timeline-item p {
+    color: var(--fg-2); font-size: 14px;
+    margin: 0 0 8px 0; line-height: 1.6;
+  }
+  .timeline-item ul {
+    margin: 6px 0 0 0; padding: 0; list-style: none;
+  }
+  .timeline-item ul li {
+    color: var(--fg-2); font-size: 13px; line-height: 1.6;
+    padding-left: 18px; position: relative;
+    margin-bottom: 4px;
+  }
+  .timeline-item ul li::before {
+    content: '→'; position: absolute; left: 0;
+    color: var(--orange); font-weight: 600;
+  }
+
+  /* ── Skills */
+  .skills-grid {
+    display: flex; flex-direction: column; gap: 32px;
+  }
+  .skill-cat {
+    border-top: 0.5px solid var(--border);
+    padding-top: 24px;
+  }
+  .skill-cat-head {
+    display: flex; align-items: baseline; gap: 16px;
+    margin-bottom: 16px;
+  }
+  .skill-cat-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px; font-weight: 700;
+    color: var(--orange); letter-spacing: 0.1em;
+  }
+  .skill-cat h3 {
+    font-size: 22px; margin: 0;
+  }
+  .skill-pills {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .skill-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; font-weight: 500;
+    padding: 6px 12px; border-radius: 8px;
+    background: var(--bg-elev);
+    border: 0.5px solid var(--border-2);
+    color: var(--fg);
+    transition: all 180ms ease;
+    cursor: default;
+  }
+  .skill-pill:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(245,130,13,0.15);
+  }
+  .skill-pill.star {
+    background: rgba(245,130,13,0.1);
+    border-color: rgba(245,130,13,0.4);
+    color: var(--orange);
+    font-weight: 600;
+  }
+
+  /* ── Languages */
+  .lang-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .lang-card {
+    background: var(--bg-elev);
+    border: 0.5px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    position: relative;
+    transition: all 240ms cubic-bezier(.25,.46,.45,.94);
+  }
+  .lang-card:hover {
+    border-color: var(--orange);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15), 0 0 24px rgba(245,130,13,0.08);
+  }
+  .lang-flag {
+    position: absolute; top: 20px; right: 22px;
+    font-size: 32px; line-height: 1;
+    opacity: 0.85;
+  }
+  .lang-head {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 4px;
+  }
+  .lang-head h3 {
+    font-size: 22px; margin: 0;
+  }
+  .lang-level {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 700;
+    padding: 2px 8px; border-radius: 6px;
+    background: var(--orange); color: #0A1628;
+    letter-spacing: 0.04em;
+  }
+  .lang-level-c2 { background: var(--orange); color: #0A1628; }
+  .lang-level-b2 { background: rgba(245,130,13,0.85); color: #0A1628; }
+  .lang-level-a2 { background: rgba(104,181,232,0.3); color: var(--blue); border: 1px solid rgba(104,181,232,0.5); }
+  body[data-theme="light"] .lang-level-a2 {
+    background: rgba(26,79,138,0.12); color: var(--blue);
+    border: 1px solid rgba(26,79,138,0.4);
+  }
+  .lang-meta {
+    font-size: 12px; color: var(--fg-2);
+    margin: 14px 0 18px;
+    line-height: 1.5;
+  }
+  .lang-bar {
+    height: 5px; border-radius: 9999px;
+    background: var(--bg-elev-2);
+    border: 0.5px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .lang-bar-fill {
+    height: 100%; background: linear-gradient(90deg, var(--orange), rgba(245,130,13,0.5));
+    border-radius: 9999px;
+    transition: width 600ms cubic-bezier(.25,.46,.45,.94);
+  }
+  .lang-scale {
+    display: flex; justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: var(--fg-3);
+    letter-spacing: 0.04em;
+  }
+  .lang-scale .lvl {
+    color: var(--orange); font-weight: 700;
+  }
+
+  /* ── Certifications grid */
+  .cert-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .cert-card {
+    background: var(--bg-elev);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    transition: all 200ms ease;
+    display: flex; flex-direction: column; gap: 6px;
+    cursor: pointer;
+    position: relative;
+  }
+  .cert-card:hover {
+    border-color: var(--orange);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(245,130,13,0.12);
+  }
+  .cert-card .cert-issuer {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    color: var(--fg-3); letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .cert-card h4 {
+    font-size: 15px; line-height: 1.3;
+    font-family: 'DM Sans', sans-serif; font-weight: 600;
+  }
+  .cert-card .cert-date {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    color: var(--orange); font-weight: 600;
+  }
+  .cert-card .cert-details {
+    margin-top: 8px;
+    font-size: 12px; font-weight: 600;
+    color: var(--orange);
+    display: inline-flex; align-items: center; gap: 4px;
+    transition: gap 200ms ease;
+  }
+  .cert-card:hover .cert-details { gap: 10px; }
+  .certs-all-btn { margin-top: 28px; }
+
+  /* ── Cert modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(6, 13, 26, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 240ms ease;
+  }
+  .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+  body[data-theme="light"] .modal-backdrop { background: rgba(10,22,40,0.35); }
+  .modal {
+    background: var(--bg);
+    border: 0.5px solid var(--border-2);
+    border-radius: 16px;
+    max-width: 560px; width: 100%;
+    padding: 36px;
+    position: relative;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.4), 0 0 40px rgba(245,130,13,0.08);
+    transform: translateY(20px) scale(0.96);
+    transition: transform 320ms cubic-bezier(.25,.46,.45,.94);
+  }
+  .modal-backdrop.open .modal { transform: none; }
+  .modal-close {
+    position: absolute; top: 16px; right: 16px;
+    background: transparent; border: 0.5px solid var(--border-2);
+    color: var(--fg-2);
+    width: 32px; height: 32px; border-radius: 50%;
+    cursor: pointer; font-size: 16px; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 180ms ease;
+  }
+  .modal-close:hover { color: var(--orange); border-color: var(--orange); }
+  .modal .m-issuer {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    color: var(--orange); letter-spacing: 0.12em; text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .modal h3 {
+    font-size: 28px; line-height: 1.15;
+    margin: 0 0 8px 0;
+  }
+  .modal .m-date {
+    font-family: 'JetBrains Mono', monospace; font-size: 13px;
+    color: var(--fg-2); margin-bottom: 24px;
+    display: block;
+  }
+  .modal .m-section {
+    margin: 22px 0 0;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--fg-3);
+  }
+  .modal .m-desc {
+    color: var(--fg-2); font-size: 14px; line-height: 1.65;
+    margin: 8px 0 0;
+  }
+  .modal .m-skills {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin: 8px 0 0;
+  }
+  .modal .m-skills span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 500;
+    padding: 5px 11px; border-radius: 6px;
+    background: rgba(245,130,13,0.08);
+    color: var(--orange);
+    border: 1px solid rgba(245,130,13,0.4);
+  }
+  body[data-theme="light"] .modal .m-skills span {
+    background: rgba(245,130,13,0.08);
+    border-color: rgba(245,130,13,0.45);
+  }
+  .modal .m-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 28px;
+    color: #0A1628; font-weight: 700;
+    font-size: 13px;
+    padding: 12px 22px; border-radius: 10px;
+    background: var(--orange);
+    border: none;
+    transition: all 200ms ease;
+    box-shadow: 0 2px 8px rgba(245,130,13,0.3);
+  }
+  .modal .m-link:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 18px rgba(245,130,13,0.45), 0 4px 12px rgba(245,130,13,0.32);
+    color: #0A1628;
+  }
+  .modal .m-id {
+    display: flex; align-items: center; gap: 10px;
+    margin-top: 22px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--fg-3);
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .modal .m-id code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 3px 9px; border-radius: 4px;
+    background: var(--bg-elev);
+    border: 0.5px solid var(--border-2);
+    color: var(--fg);
+    letter-spacing: 0.04em; text-transform: none;
+    font-weight: 500;
+  }
+
+  /* ── Portfolio */
+  .portfolio-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+  }
+  .portfolio-card {
+    background: var(--bg-elev);
+    border: 0.5px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    position: relative; overflow: hidden;
+    transition: all 280ms cubic-bezier(.25,.46,.45,.94);
+    cursor: pointer;
+  }
+  .portfolio-card:hover {
+    border-color: var(--orange);
+    transform: translateY(-4px);
+    box-shadow: 0 14px 40px rgba(0,0,0,0.2), 0 0 30px rgba(245,130,13,0.1);
+  }
+  .portfolio-card .num {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 56px; color: var(--orange); opacity: 0.3;
+    line-height: 1; margin-bottom: 12px;
+  }
+  .portfolio-card h3 {
+    font-size: 21px; margin-bottom: 8px;
+  }
+  .portfolio-card .pf-meta {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;
+  }
+  .portfolio-card .pf-meta span {
+    font-size: 11px; font-weight: 600;
+    padding: 2px 9px; border-radius: 9999px;
+    background: var(--bg-elev-2); color: var(--fg-2);
+    border: 0.5px solid var(--border-2);
+  }
+  .portfolio-card p {
+    color: var(--fg-2); font-size: 14px;
+    line-height: 1.6; margin: 0 0 16px 0;
+  }
+  .portfolio-card .pf-link {
+    color: var(--orange); font-size: 13px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 4px;
+    transition: gap 200ms ease;
+  }
+  .portfolio-card:hover .pf-link { gap: 10px; }
+
+  /* ── Project badges */
+  .pf-badge {
+    position: absolute; top: 24px; right: 24px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+    padding: 4px 10px; border-radius: 9999px;
+    background: rgba(245,130,13,0.13); color: var(--orange);
+    border: 1px solid rgba(245,130,13,0.4); letter-spacing: 0.04em;
+  }
+  a.portfolio-card { display: block; color: inherit; }
+  [hidden] { display: none !important; }
+  @media (max-width: 600px) {
+    nav { padding: 14px 16px; }
+    .nav-brand { font-size: 14px; }
+    .nav-brand-mark, #lang-label, #theme-label { display: none; }
+    nav { column-gap: 8px; }
+    .nav-brand { font-size: 13px; white-space: nowrap; }
+    .nav-tools { gap: 6px; }
+    .btn-nav-cta { padding: 7px 12px; font-size: 12px; }
+    .pill { padding: 6px 9px; }
+    section.content { padding: 64px 20px 56px; }
+    .panel-close { right: 16px; bottom: 16px; }
+    /* phones: name and tags first, the map under them */
+    .graph-home { height: auto; min-height: 0; display: flex; flex-direction: column; }
+    .graph-intro { position: static; order: -1; padding: 24px 20px 0; max-width: none; }
+    .graph-hint { position: static; transform: none; margin: 0 auto 20px; padding: 0 20px; white-space: normal; }
+    #graph3d, #graph { position: relative; inset: auto; height: 72vh; min-height: 420px; }
+    .graph-intro h1 { font-size: 34px; margin: 8px 0 14px; }
+    /* tags one under the other */
+    .graph-intro .hero-tags { flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 18px; }
+    .graph-intro .hero-tag { font-size: 11px; }
+    .graph-intro .btn { padding: 10px 16px; font-size: 13px; }
+  }
+  .cert-card:focus-visible, .btn:focus-visible, .pill:focus-visible, .panel-close:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+  /* ── Reveal animation */
+  .reveal {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 600ms ease, transform 600ms cubic-bezier(.25,.46,.45,.94);
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── Responsive */
+  @media (max-width: 900px) {
+    .about-grid, .portfolio-grid { grid-template-columns: 1fr; }
+  }
+  /* Narrow windows: the section links go to their own rows under the name, all visible */
+  @media (max-width: 1180px) {
+    nav { flex-wrap: wrap; row-gap: 10px; }
+    .nav-links { order: 3; flex-basis: 100%; flex-wrap: wrap; gap: 6px 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+<script type="importmap">{ "imports": { "three": "https://esm.sh/three@0.187.0", "three/": "https://esm.sh/three@0.187.0/" } }</script>
+<script>
+  // If the 3D libraries (esm.sh) fail or never draw, fall back to the 2D map
+  function toFlat() { if (!/mode=2d/.test(location.search)) location.replace(location.pathname + '?mode=2d' + location.hash); }
+  addEventListener('load', () => setTimeout(() => {
+    if (document.body.classList.contains('mode-3d') && !document.querySelector('#graph3d canvas')) toFlat();
+  }, 8000));
+</script>
+<script type="module" src="js/graph-3d.js" onerror="toFlat()"></script>
 </head>
-<body>
+<body data-theme="light" data-lang="it">
 
-  <!-- ============ NAV ============ -->
-  <header class="nav">
-    <div class="container nav-inner">
-      <a href="#home" class="logo-wrap" aria-label="Francesco De Simone — Home">
-        <!-- FDS node-graph logo (compact) -->
-        <svg class="logo-svg" viewBox="0 0 160 80" aria-hidden="true">
-          <!-- F edges -->
-          <line x1="14" y1="10" x2="14" y2="70" stroke="#F0F4F8" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="14" y1="10" x2="46" y2="10" stroke="#F0F4F8" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="14" y1="38" x2="36" y2="38" stroke="#F0F4F8" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="46" y1="10" x2="58" y2="10" stroke="#F5820D" stroke-width="0.9" stroke-dasharray="4 3" opacity="0.7"/>
-          <!-- D edges -->
-          <line x1="58" y1="10" x2="58" y2="70" stroke="#F0F4F8" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="58" y1="10" x2="80" y2="10" stroke="#F0F4F8" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="58" y1="70" x2="80" y2="70" stroke="#F0F4F8" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="80" y1="10" x2="94" y2="40" stroke="#F0F4F8" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="94" y1="40" x2="80" y2="70" stroke="#F0F4F8" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="58" y1="40" x2="90" y2="40" stroke="#F5820D" stroke-width="0.8" opacity="0.3"/>
-          <line x1="94" y1="40" x2="104" y2="28" stroke="#F5820D" stroke-width="0.9" stroke-dasharray="4 3" opacity="0.7"/>
-          <!-- S edges -->
-          <line x1="120" y1="10" x2="104" y2="10" stroke="#F0F4F8" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="104" y1="10" x2="104" y2="25" stroke="#F0F4F8" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="104" y1="25" x2="116" y2="40" stroke="#F0F4F8" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="116" y1="40" x2="124" y2="55" stroke="#F0F4F8" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="124" y1="55" x2="124" y2="70" stroke="#F0F4F8" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="124" y1="70" x2="104" y2="70" stroke="#F0F4F8" stroke-width="2.2" stroke-linecap="round"/>
-          <!-- Nodes (orange = key, blue = intersection, ice = secondary) -->
-          <circle cx="14" cy="10" r="5" fill="#F5820D"/>
-          <circle cx="46" cy="10" r="3" fill="#F0F4F8" opacity="0.5"/>
-          <circle cx="14" cy="38" r="4" fill="#F5820D" opacity="0.85"/>
-          <circle cx="36" cy="38" r="3" fill="#1A4F8A" stroke="#F5820D" stroke-width="1.2"/>
-          <circle cx="14" cy="70" r="3" fill="#F0F4F8" opacity="0.4"/>
-          <circle cx="58" cy="10" r="4" fill="#F5820D" opacity="0.9"/>
-          <circle cx="94" cy="40" r="5" fill="#F5820D"/>
-          <circle cx="58" cy="40" r="3" fill="#1A4F8A" stroke="#F5820D" stroke-width="1.2"/>
-          <circle cx="58" cy="70" r="3" fill="#F0F4F8" opacity="0.4"/>
-          <circle cx="104" cy="10" r="4" fill="#F5820D" opacity="0.9"/>
-          <circle cx="120" cy="10" r="2.5" fill="#F0F4F8" opacity="0.5"/>
-          <circle cx="116" cy="40" r="5" fill="#F5820D"/>
-          <circle cx="104" cy="25" r="2" fill="#F0F4F8" opacity="0.4"/>
-          <circle cx="124" cy="55" r="2" fill="#F0F4F8" opacity="0.4"/>
-          <circle cx="104" cy="70" r="4" fill="#F5820D" opacity="0.85"/>
-          <circle cx="124" cy="70" r="2.5" fill="#F0F4F8" opacity="0.5"/>
-        </svg>
-        <span class="logo-text">
-          <span class="logo-name">Francesco De Simone</span>
-          <span class="logo-tag">DATA · AI · STRATEGY</span>
-        </span>
-      </a>
+<!-- ── Top Navigation ──────────────────────────────────────── -->
+<nav>
+  <a href="#" class="nav-brand">
+    <span class="nav-brand-mark">
+      <svg viewBox="0 0 160 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <line x1="14" y1="10" x2="14" y2="70" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="14" y1="10" x2="46" y2="10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="14" y1="38" x2="36" y2="38" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="46" y1="10" x2="58" y2="10" stroke="#F5820D" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+        <line x1="58" y1="10" x2="58" y2="70" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="58" y1="10" x2="80" y2="10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="58" y1="70" x2="80" y2="70" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="80" y1="10" x2="94" y2="40" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="94" y1="40" x2="80" y2="70" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="94" y1="40" x2="104" y2="28" stroke="#F5820D" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+        <line x1="120" y1="10" x2="104" y2="10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="104" y1="10" x2="104" y2="25" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="104" y1="25" x2="116" y2="40" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="116" y1="40" x2="124" y2="55" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="124" y1="55" x2="124" y2="70" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="124" y1="70" x2="104" y2="70" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="14"  cy="10" r="5"   fill="#F5820D"/>
+        <circle cx="46"  cy="10" r="3"   fill="currentColor" opacity="0.5"/>
+        <circle cx="14"  cy="38" r="4"   fill="#F5820D" opacity="0.85"/>
+        <circle cx="36"  cy="38" r="3"   fill="#1A4F8A" stroke="#F5820D" stroke-width="1.2"/>
+        <circle cx="14"  cy="70" r="3"   fill="currentColor" opacity="0.4"/>
+        <circle cx="58"  cy="10" r="4"   fill="#F5820D" opacity="0.9"/>
+        <circle cx="94"  cy="40" r="5"   fill="#F5820D"/>
+        <circle cx="58"  cy="40" r="3"   fill="#1A4F8A" stroke="#F5820D" stroke-width="1.2"/>
+        <circle cx="58"  cy="70" r="3"   fill="currentColor" opacity="0.4"/>
+        <circle cx="104" cy="10" r="4"   fill="#F5820D" opacity="0.9"/>
+        <circle cx="120" cy="10" r="2.5" fill="currentColor" opacity="0.5"/>
+        <circle cx="116" cy="40" r="5"   fill="#F5820D"/>
+        <circle cx="104" cy="25" r="2"   fill="currentColor" opacity="0.4"/>
+        <circle cx="124" cy="55" r="2"   fill="currentColor" opacity="0.4"/>
+        <circle cx="104" cy="70" r="4"   fill="#F5820D" opacity="0.85"/>
+        <circle cx="124" cy="70" r="2.5" fill="currentColor" opacity="0.5"/>
+      </svg>
+    </span>
+    <span>Francesco <span class="nw">De Simone</span></span>
+  </a>
+  <div class="nav-links">
+    <a href="#about" data-i18n="nav.about">About</a>
+    <a href="#experience" data-i18n="nav.experience">Percorso</a>
+    <a href="#education" data-i18n="nav.education">Formazione</a>
+    <a href="#portfolio" data-i18n="nav.portfolio">Progetti</a>
+    <a href="#certs" data-i18n="nav.certs">Certificazioni</a>
+    <a href="#skills" data-i18n="nav.skills">Skills</a>
+    <a href="#languages" data-i18n="nav.languages">Lingue</a>
+  </div>
+  <div class="nav-tools">
+    <a href="#contact" class="btn-nav-cta" data-i18n="nav.contact">Contatti</a>
+    <button class="pill" id="lang-toggle" onclick="toggleLang()" aria-label="Cambia lingua">
+      <span id="lang-flag">🇮🇹</span><span id="lang-label">IT</span>
+    </button>
+    <button class="pill" id="theme-toggle" onclick="toggleTheme()" aria-label="Cambia tema">
+      <span id="theme-icon">☀️</span><span id="theme-label">Light</span>
+    </button>
+  </div>
+</nav>
 
-      <button class="nav-toggle" aria-label="Apri menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-
-      <nav class="nav-links" aria-label="Navigazione principale">
-        <a href="#about">About</a>
-        <a href="#services">Servizi</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Progetti</a>
-        <a href="#certifications">Certificazioni</a>
-        <a href="#contact" class="btn-nav">Contatti</a>
-      </nav>
+<!-- ── Hero ──────────────────────────────────────────────────── -->
+<section class="graph-home" id="home">
+  <svg id="graph" aria-label="Mappa del portfolio: clicca un nodo per aprire la sezione"></svg>
+  <div id="graph3d" aria-hidden="true"></div>
+  <div id="graph-list" class="graph-list" role="navigation" aria-label="Mappa del portfolio">
+    <h2 data-i18n="home.list">Tutte le voci della mappa</h2>
+    <ul></ul>
+  </div>
+  <div class="graph-intro">
+    <span class="eyebrow">Portfolio</span>
+    <h1>Francesco <span class="accent nw">De Simone</span></h1>
+    <div class="hero-tags">
+      <span class="hero-tag" data-i18n="hero.t1">Economia Aziendale e Management · UNIMORE '27</span>
+      <span class="hero-tag" data-i18n="hero.t2">Diploma in Informatica</span>
+      <span class="hero-tag" data-i18n="hero.t3">Equity Research &amp; Corporate Finance · SFC MoRe</span>
+      <span class="hero-tag" data-i18n="hero.t4">R&amp;D Associate · JEMORE</span>
     </div>
-  </header>
-
-  <!-- ============ HERO ============ -->
-  <section id="home" class="hero">
-    <canvas id="node-bg" aria-hidden="true"></canvas>
-    <div class="container hero-inner">
-      <p class="eyebrow">Francesco De Simone</p>
-      <h1>
-        <span class="hero-line">Traduco dati e tecnologia</span>
-        <span class="hero-line">in <span class="accent">decisioni di business</span> —</span>
-        <span class="hero-line hero-sub-line">dalla prospettiva di chi conosce entrambi.</span>
-      </h1>
-      <p class="hero-sub">
-        Junior all'intersezione tra <strong>Economia</strong> e <strong>Informatica</strong>.
-        Aiuto aziende e team di innovazione a capire dove l'AI e l'automazione creano
-        <span class="accent-text">valore reale — non hype</span>.
-
-
-      </p>
-<p class="hero-sub"> 
-Porto sia la <strong>logica tecnica</strong> che la  <strong>lettura economica</strong>, in contesti dove serve entrambe.
-       
-
-      </p>
-
-      <div class="hero-cta">
-      
-        <a href="#projects" class="btn btn-primary">Vedi i progetti</a>
-        <a href="#services" class="btn btn-ghost">Servizi offerti</a>
-        <a href="assets/cv.pdf" class="btn btn-ghost" download>↓ CV PDF</a>
-        <a href="#certifications" class="btn btn-primary">Vedi le certificazioni</a>
-      </div>
-      <div class="hero-meta">
-        <span>◈ UNIMORE '27</span>
-        <span>◈ JEMORE</span>
-        <span>→ AI · Data · FinTech</span>
-      </div>
+    <div class="hero-cta">
+      <a href="assets/cv.pdf" download="CV_FrancescoDeSimone.pdf" class="btn btn-primary cv-link" data-i18n="hero.cta3">↓ Scarica CV</a>
+      <a href="#contact" class="btn btn-secondary" data-i18n="nav.contact">Contatti</a>
     </div>
-  </section>
+  </div>
+  <p class="graph-hint graph-hint-3d" data-i18n="home.hint3d">Trascina per ruotare · clicca un nodo per aprirlo · scorri per vedere tutto</p>
+  <p class="graph-hint graph-hint-2d" data-i18n="home.hint">Clicca un nodo per aprire la sezione · trascinali per spostarli</p>
+</section>
 
-  <!-- ============ ABOUT ============ -->
-  <section id="about" class="section">
-    <div class="container grid-2">
-      <div>
-        <p class="section-label">About</p>
-        <h2>Il profilo ibrido,<br/>come <span class="accent">feature</span> non come compromesso.</h2>
-        <p>
+<button class="panel-close" id="panel-close" type="button" onclick="closePanel(true)" data-i18n="panel.back">↑ Torna alla mappa</button>
 
-
-
-          Studio   <strong>Economia Aziendale e Management</strong> a UNIMORE e mi formo in parallelo come professionista
-          tech. Non è "economia <em>e</em> informatica perché non sapevo scegliere" — è
-          <strong>l'unica combinazione che ha senso nel 2026</strong> per chi vuole portare valore in
-          contesti di innovazione.
-        </p>
-        <p>
-          Ho un solido background tecnico in <strong>Informatica</strong>
-          , che mi consente di interpretare sia un <strong>bilancio</strong> che un <strong>dataset</strong>.
-          
-</p>
-        <p>
-          Sono orientato verso ruoli all’intersezione tra tecnologia e business:<strong>
-           FinTech, consulenza digitale, data analysis e digitalizzazione dei processi aziendali. </strong>
-           Approccio analitico, orientato ai risultati, con esperienza in contesti dinamici e multidisciplinari.
-    
-</p>
-        <p>
-
-<strong>Attualmente aperto a stage, collaborazioni e opportunità professionali</strong> in ambiti tech-business, dove poter contribuire a progetti concreti ad alto impatto.
-
-
-
-
-        </p>
+<!-- ── About ─────────────────────────────────────────────────── -->
+<section class="content" id="about">
+  <div class="container">
+    <div class="about-layout">
+      <div class="about-main reveal">
+        <span class="eyebrow" data-i18n="about.eye">About</span>
+        <h2 data-i18n="about.title">Il profilo <span class="accent">ibrido</span>,<br>come <span class="accent">feature</span> non come compromesso.</h2>
+        <div class="about-body">
+          <p data-i18n="about.body1">Studio <strong>Economia Aziendale e Management</strong> a UNIMORE dopo un diploma in <strong class="hl">Informatica</strong>: so leggere sia un <strong>bilancio</strong> che un <strong>dataset</strong>, e mi muovo dove le due cose si incontrano.</p>
+          <p data-i18n="about.body2">Oggi faccio <strong>equity research e analisi M&amp;A</strong> nella divisione Corporate Finance &amp; Equity Valuation di Starting Finance Club MoRe, e lavoro in <strong>R&amp;D a JEMORE</strong> su analytics, CRM e roadmap AI.</p>
+          <p data-i18n="about.body3">Nel 2026 ho portato a casa un <strong class="hl">1° e un 2° posto</strong> in due hackathon per l'innovazione, lavorando su mercato, business case e pitch.</p>
+          <p data-i18n="about.body5"><strong>Interessi:</strong> hackathon, debate, startup pitch ed eventi aziendali; startup e imprenditorialità; AI e automazione; geopolitica e politica; powerbuilding; biologia ed evoluzione umana.</p>
+          <p data-i18n="about.body4"><strong class="hl">Cerco uno stage</strong> in data analysis, consulenza strategica e digitale per aziende e startup, o in ambito FinTech.</p>
+        </div>
       </div>
-      <aside class="about-card">
-        <h3>In breve</h3>
-        <ul class="bullet-clean">
-          <li><strong>Studio:</strong> Economia Aziendale e  Management · UNIMORE '27</li>
-          <li><strong>Associazione:</strong> JEMORE · R&amp;D Associate</li>
-          <li><strong>Stack tech:</strong> Java · C++ · JavaScript · SQL · MySQL</li>
-          <li><strong>Tool ops:</strong> Notion (Advanced) · Microsoft Excel · GitHub</li>
-          <li><strong>AI:</strong> LLM · Prompt Engineering · Generative AI</li>
-          <li><strong>Lingue:</strong> Italiano (madrelingua) · Inglese (B2 cert.)</li>
-          <li><strong>Focus:</strong> FinTech · Digital Innovation · Business Strategy</li>
-        </ul>
+      <aside class="about-side reveal">
+        <div class="side-card">
+          <span class="eyebrow" data-i18n="about.side.eye">In breve</span>
+          <dl class="side-list">
+            <div class="side-row"><dt data-i18n="about.side.k1">Studio:</dt> <dd data-i18n="about.side.v1">Economia Aziendale e Management · UNIMORE '27</dd></div>
+            <div class="side-row"><dt data-i18n="about.side.k2">Ruoli:</dt> <dd data-i18n="about.side.v2">Research Associate · SFC MoRe — R&amp;D Associate · JEMORE</dd></div>
+            <div class="side-row"><dt data-i18n="about.side.k3">Riconoscimenti:</dt> <dd data-i18n="about.side.v3">1° Talenti@MO · 2° Call4Ideas (2026)</dd></div>
+            <div class="side-row"><dt data-i18n="about.side.k4">Dati:</dt> <dd>Excel · SQL · Power BI · Python (Pandas)</dd></div>
+            <div class="side-row"><dt data-i18n="about.side.k5">Tool:</dt> <dd>Notion (Advanced) · GitHub · VS Code · Claude</dd></div>
+            <div class="side-row"><dt data-i18n="about.side.k6">Lingue:</dt> <dd data-i18n="about.side.v6">Italiano · Inglese B2 cert. · Spagnolo e Tedesco A2</dd></div>
+            <div class="side-row"><dt data-i18n="about.side.k7">Base:</dt> <dd data-i18n="about.side.v7">Reggio nell'Emilia · automunito</dd></div>
+          </dl>
+        </div>
       </aside>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ============ SERVICES ============ -->
- 
-  <section id="services" class="section section-alt">
-    <div class="container">
-      <p class="section-label">02 — Servizi</p>
-      <h2>Cosa posso fare per te.</h2>
-      <p class="section-intro">
-        Non sono "lavoretti": sono applicazioni dirette delle competenze dichiarate.
-        Prezzi da professionista junior, non da studente che fa favori.
-      </p>
-      <div class="cards services">
-        <article class="card service">
-          <div class="service-icon">⌬</div>
-          <h3>Sviluppo Web</h3>
-          <p>Siti professionali in HTML/CSS/JS. Design pulito, orientato alla conversione. Consulenza su struttura, copy e obiettivo del sito — non solo front-end.</p>
-          <p class="service-target"><strong>Per chi:</strong> freelance, piccole aziende, professionisti che non vogliono pagare un'agenzia.</p>
-          <span class="price-tag">Progetto fisso · preventivo</span>
-        </article>
-
-        <article class="card service">
-          <div class="service-icon">✦</div>
-          <h3>Identità Digitale</h3>
-          <p>Strategia di posizionamento + ottimizzazione LinkedIn + coerenza visiva (palette, font, template post). Approccio ibrido brand strategy + execution.</p>
-          <p class="service-target"><strong>Per chi:</strong> consulenti e professionisti che vogliono essere trovati e ricordati.</p>
-          <span class="price-tag">Pacchetto fisso</span>
-        </article>
-
-        <article class="card service">
-          <div class="service-icon">◈</div>
-          <h3>Notion Workspace</h3>
-          <p>Dashboard, database relazionali, knowledge base, CRM leggero. Sistema progettato sul workflow reale, non da template Pinterest.</p>
-          <p class="service-target"><strong>Per chi:</strong> chi usa Notion "a caso" o team piccoli senza ops manager. <strong>Notion Advanced Badge</strong> + Workflows Badge.</p>
-          <span class="price-tag">Chiavi in mano o sessione 1–2h</span>
-        </article>
-
-        <article class="card service">
-          <div class="service-icon">▦</div>
-          <h3>Excel &amp; Analytics</h3>
-          <p>Fogli strutturati, dashboard con grafici, formule avanzate (VLOOKUP, INDEX/MATCH, pivot). Background data analysis: capisco cosa stai misurando, non solo come misurarlo.</p>
-          <p class="service-target"><strong>Per chi:</strong> PMI con report ripetitivi o fogli "rotti".</p>
-          <span class="price-tag">Progetto o sessione</span>
-        </article>
-
-        <article class="card service">
-          <div class="service-icon">▤</div>
-          <h3>Presentazioni</h3>
-          <p>Pitch deck, presentazioni clienti, slide formazione. Canva per rapidità, PowerPoint per corporate. Struttura narrativa inclusa.</p>
-          <p class="service-target"><strong>Per chi:</strong> freelance e consulenti che devono presentare ma non hanno tempo o skill di design.</p>
-          <span class="price-tag">Progetto fisso</span>
-        </article>
-      </div>
-    </div>
-  </section>
-  
-  <!-- ============ EXPERIENCE ============ -->
-  <section id="experience" class="section">
-    <div class="container">
-      <p class="section-label">Esperienze</p>
-      <h2>Percorso professionale</h2>
-      <div class="timeline">
-        <article class="tl-item">
-          <div class="tl-dot"></div>
-          <div class="tl-content">
-            <p class="tl-date">aprile 2026 — presente</p>
-            <h3>R&amp;D Associate — JEMORE</h3>
-            <p class="tl-org">Junior Enterprise UNIMORE · Modena</p>
-            <ul class="bullet-clean">
-              <li>Analisi e problem solving su progetti aziendali reali per clienti dell'associazione</li>
-              <li>Collaborazione cross-team per sviluppo di soluzioni innovative e miglioramento dei processi</li>
-              <li>Supporto alle attività operative nell'area R&amp;D del network JE Italy</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="tl-item">
-          <div class="tl-dot"></div>
-          <div class="tl-content">
-            <p class="tl-date">maggio — giugno 2023</p>
-            <h3>Studente PCTO — CEO simulazione start-up</h3>
-            <p class="tl-org">Errevi System · Reggio nell'Emilia</p>
-            <ul class="bullet-clean">
-              <li>Progettazione e implementazione di un <strong>sistema di irrigazione automatico con Arduino</strong>, con sensori di umidità e chiamate API a server remoto</li>
-              <li>Collaborazione nella gestione di server e database aziendali in ambiente IT enterprise</li>
-              <li>Leadership di un team nella simulazione start-up: analisi SWOT, business plan e pitch a panel di investitori interni</li>
-            </ul>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ EDUCATION ============ -->
-  <section id="education" class="section section-alt">
-    <div class="container">
-      <p class="section-label">Formazione</p>
-      <h2>Education</h2>
-      <div class="cards">
-        <article class="card edu">
-          <h3>Laurea in Economia Aziendale e Management (CLEAM)</h3>
-          <p class="card-meta">Università di Modena e Reggio Emilia · Dip. Economia Marco Biagi · 2024 — 2027</p>
-          <p>Economia aziendale, gestione d'impresa, finanza, diritto commerciale, statistica e informatica applicata al business. Focus su AI applicata alle PMI e digitalizzazione dei processi aziendali.</p>
-        </article>
-        <article class="card edu">
-          <h3>Diploma di Maturità in Informatica</h3>
-          <p class="card-meta">I.I.S. Blaise Pascal · Reggio nell'Emilia · 2019 — 2024</p>
-          <p>Indirizzo informatico: programmazione Java, C++, JavaScript, SQL, MySQL, reti, sistemi operativi, sviluppo web. Progetti pratici e 200h di PCTO in azienda IT.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ SKILLS ============ -->
-  <section id="skills" class="section">
-    <div class="container">
-      <p class="section-label">Skill stack</p>
-      <h2>Cosa so fare<br/><span class="accent">e con cosa lo faccio.</span></h2>
-      <div class="skills-grid">
-        <div class="skill-block">
-          <h3>Tecnica / Programmazione</h3>
-          <ul class="tag-list">
-            <li>Java · C++ · JavaScript · Node.js</li>
-            <li>SQL · MySQL · Database</li>
-            <li>Algoritmi · Strutture dati</li>
-            <li>Sviluppo Web · Reti informatiche</li>
-            <li>Arduino (hardware) · Linux</li>
-          </ul>
+<!-- ── Experience ────────────────────────────────────────────── -->
+<section class="content" id="experience">
+  <div class="container">
+    <span class="eyebrow" data-i18n="exp.eye">Percorso professionale</span>
+    <h2 data-i18n="exp.title">Dove ho <span class="accent">applicato</span> le competenze.</h2>
+    <div class="timeline">
+      <div id="exp-sfc" class="timeline-item reveal">
+        <div class="timeline-meta">
+          <span class="timeline-date" data-i18n="exp.j1.date">nov. 2026 — presente</span>
+          <span class="timeline-tag">Corporate Finance · Equity Research</span>
         </div>
-        <div class="skill-block">
-          <h3>AI &amp; Strumenti</h3>
-          <ul class="tag-list">
-            <li>LLM · Prompt Engineering</li>
-            <li>Intelligenza Artificiale Generativa</li>
-            <li>Notion (Advanced · Essentials · Workflows)</li>
-            <li>Microsoft Excel · Microsoft Office</li>
-            <li>GitHub · Linux</li>
-          </ul>
+        <h3>Starting Finance Club MoRe (SFC MoRe)</h3>
+        <div class="role" data-i18n="exp.j1.role">Research Associate — Corporate Finance &amp; Equity Valuation · Modena e Reggio Emilia</div>
+        <ul>
+          <li data-i18n="exp.j1.b1"><strong>M&amp;A:</strong> analisi dell'acquisizione di Instacart da parte di DoorDash (circa 17 mld $) e dell'OPAS di Intesa Sanpaolo su MPS (circa 31 mld €).</li>
+          <li data-i18n="exp.j1.b2"><strong>Equity research:</strong> company profiling e analisi di bilancio su più esercizi (ricavi, utile operativo, capitale circolante, patrimonio netto) con confronto dei trend.</li>
+          <li data-i18n="exp.j1.b3"><strong>Contesto di mercato:</strong> impatto delle dinamiche macro e di settore, italiane e globali, su performance e strategia.</li>
+          <li data-i18n="exp.j1.b4"><strong>Strategia e business model:</strong> analisi per segmento e area geografica, sintetizzata in report di ricerca strutturati.</li>
+        </ul>
+      </div>
+      <div id="exp-jemore" class="timeline-item reveal">
+        <div class="timeline-meta">
+          <span class="timeline-date" data-i18n="exp.j2.date">apr. 2026 — presente</span>
+          <span class="timeline-tag">Innovation · R&amp;D</span>
         </div>
-        <div class="skill-block">
-          <h3>Business &amp; Economia</h3>
-          <ul class="tag-list">
-            <li>Economia aziendale · Analisi finanziaria</li>
-            <li>Contabilità e bilancio</li>
-            <li>Pianificazione strategica · Analisi SWOT</li>
-            <li>Economia e gestione delle imprese</li>
-            <li>Economia e management delle banche</li>
-          </ul>
+        <h3>JEMORE</h3>
+        <div class="role" data-i18n="exp.j2.role">R&amp;D Associate · Junior Enterprise UNIMORE · Reggio Emilia</div>
+        <ul>
+          <li data-i18n="exp.j2.b1"><strong>Data &amp; CRM:</strong> sistema Excel multi-foglio di customer satisfaction analytics (KPI di NPS e retention) e CRM dinamico su Notion.</li>
+          <li data-i18n="exp.j2.b2"><strong>Roadmap AI:</strong> roadmap AI di tutte le aree di JEMORE per il JE Italy Acceleration Program (PwC Milano, ott. 2026).</li>
+        </ul>
+      </div>
+      <div id="exp-mmr" class="timeline-item reveal">
+        <div class="timeline-meta">
+          <span class="timeline-date" data-i18n="exp.j3.date">ott. 2024 — apr. 2025</span>
+          <span class="timeline-tag">Formula Student · Hybrid</span>
         </div>
-        <div class="skill-block">
-          <h3>Soft Skill</h3>
-          <ul class="tag-list">
-            <li>Problem solving (Avanzato)</li>
-            <li>Programmazione (Avanzato)</li>
-            <li>Project Management · Agile</li>
-            <li>Team leadership</li>
-            <li>Lingua inglese (B2 certificato)</li>
-          </ul>
+        <h3>MoRe Modena Racing</h3>
+        <div class="role" data-i18n="exp.j3.role">Business Plan Team Member · Modena</div>
+        <ul>
+          <li data-i18n="exp.j3.b1"><strong>Mercato e fattibilità:</strong> analisi dei competitor e della fattibilità commerciale di un prototipo ibrido da competizione; target, value proposition e strategia.</li>
+          <li data-i18n="exp.j3.b2"><strong>Business plan:</strong> visione di medio-lungo termine del progetto, presentazioni e materiale strategico per i giudici.</li>
+        </ul>
+      </div>
+      <div id="exp-errevi" class="timeline-item reveal">
+        <div class="timeline-meta">
+          <span class="timeline-date" data-i18n="exp.j4.date">mag. — giu. 2023</span>
+          <span class="timeline-tag" data-i18n="exp.j4.tag">PCTO · 200 ore · IT &amp; Startup</span>
+        </div>
+        <h3>Errevi System</h3>
+        <div class="role" data-i18n="exp.j4.role">PCTO IT &amp; Simulazione Startup · Reggio Emilia</div>
+        <ul>
+          <li data-i18n="exp.j4.b1"><strong>IoT e web:</strong> sistema di irrigazione IoT con Arduino e sito e-commerce.</li>
+          <li data-i18n="exp.j4.b2"><strong>Startup (CEO):</strong> CEO della startup simulata "Echosmic": analisi SWOT e di mercato, pitch del business plan.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Education ─────────────────────────────────────────────── -->
+<section class="content" id="education">
+  <div class="container">
+    <span class="eyebrow" data-i18n="edu.eye">Formazione</span>
+    <h2 data-i18n="edu.title">Due discipline, <span class="accent">una visione</span>.</h2>
+    <div class="timeline">
+      <div id="edu-unimore" class="timeline-item reveal">
+        <div class="timeline-meta">
+          <span class="timeline-date" data-i18n="edu.u1.date">ott. 2024 — lug. 2027</span>
+          <span class="timeline-tag" data-i18n="edu.u1.tag">In corso</span>
+        </div>
+        <h3 data-i18n="edu.u1.h">Università di Modena e Reggio Emilia (UNIMORE)</h3>
+        <div class="role" data-i18n="edu.u1.role">Laurea triennale in Economia Aziendale e Management (CLEAM) · Dip. Economia Marco Biagi</div>
+        <p data-i18n="edu.u1.desc">Economia aziendale, gestione d'impresa, ragioneria, finanza, statistica, diritto commerciale, economia e gestione delle imprese.</p>
+      </div>
+      <div id="edu-datalab" class="timeline-item reveal">
+        <div class="timeline-meta">
+          <span class="timeline-date" data-i18n="edu.u2.date">nov. — dic. 2026</span>
+          <span class="timeline-tag" data-i18n="edu.u2.tag">60 ore · in corso</span>
+        </div>
+        <h3>Fondazione Aldini Valeriani · Data Lab</h3>
+        <div class="role" data-i18n="edu.u2.role">Strumenti di Data Analysis e Visualization</div>
+        <p data-i18n="edu.u2.desc">Data wrangling, data visualization, dashboard con Power BI, analisi dati in Python (Pandas, Seaborn).</p>
+      </div>
+      <div id="edu-pascal" class="timeline-item reveal">
+        <div class="timeline-meta">
+          <span class="timeline-date" data-i18n="edu.u3.date">set. 2019 — giu. 2024</span>
+          <span class="timeline-tag" data-i18n="edu.u3.tag">Diploma</span>
+        </div>
+        <h3>I.I.S. Blaise Pascal</h3>
+        <div class="role" data-i18n="edu.u3.role">Diploma di Maturità in Informatica · Reggio nell'Emilia</div>
+        <p data-i18n="edu.u3.desc">Programmazione (Java, C++, SQL), reti, sistemi operativi, database. Progetti pratici e competizioni informatiche scolastiche.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Portfolio ─────────────────────────────────────────────── -->
+<section class="content" id="portfolio">
+  <div class="container">
+    <span class="eyebrow" data-i18n="pf.eye">Progetti</span>
+    <h2 data-i18n="pf.title">Progetti dove <span class="accent">tech + business</span> si incontrano.</h2>
+    <p class="intro" data-i18n="pf.intro">Hackathon, analisi finanziarie e lavori per le associazioni in cui sono attivo.</p>
+    <div class="portfolio-grid">
+      <div id="pf-bluewet" class="portfolio-card reveal">
+        <span class="pf-badge" data-i18n="pf.first">1° classificato</span>
+        <div class="num">01</div>
+        <h3>BLUEWET — Hackathon Talenti@MO</h3>
+        <div class="pf-meta"><span data-i18n="pf.p1.m">Comune di Modena · nov. 2026</span><span data-i18n="pf.p1.m2">Analisi di mercato</span><span>Pitch</span></div>
+        <p data-i18n="pf.p1.desc">Unico economista in un team di 6: ho coordinato il lavoro e le scelte di analisi su mercato, competitor e pitch per BLUEWET (Sea the Change).</p>
+      </div>
+      <div id="pf-cyclemind" class="portfolio-card reveal">
+        <span class="pf-badge" data-i18n="pf.second">2° classificato</span>
+        <div class="num">02</div>
+        <h3>CycleMind — Call4Ideas Hackathon</h3>
+        <div class="pf-meta"><span data-i18n="pf.p2.m">Reggio Hub · ott. 2026</span><span>Business case</span><span>AI</span></div>
+        <p data-i18n="pf.p2.desc">CFO-CMO in un team di 4: ricerca di mercato e business case per una piattaforma AI per l'analisi LCA (Life Cycle Assessment) di prodotto.</p>
+      </div>
+      <div id="pf-ma" class="portfolio-card reveal">
+        <div class="num">03</div>
+        <h3 data-i18n="pf.p3.title">Analisi M&amp;A: DoorDash–Instacart e Intesa–MPS</h3>
+        <div class="pf-meta"><span>SFC MoRe</span><span>M&amp;A</span><span>Equity research</span></div>
+        <p data-i18n="pf.p3.desc">Due operazioni da circa 17 mld $ e 31 mld €: razionale strategico, struttura dell'offerta, analisi di bilancio e contesto di mercato.</p>
+      </div>
+      <div id="pf-mmr" class="portfolio-card reveal">
+        <div class="num">04</div>
+        <h3 data-i18n="pf.p6.title">Business plan Formula Student Hybrid</h3>
+        <div class="pf-meta"><span>MoRe Modena Racing</span><span>Business plan</span></div>
+        <p data-i18n="pf.p6.desc">Analisi di mercato, competitor e fattibilità commerciale di un prototipo ibrido da competizione, con presentazione ai giudici.</p>
+      </div>
+      <div id="pf-gambling" class="portfolio-card reveal">
+        <div class="num">05</div>
+        <h3>The Business of Gambling</h3>
+        <div class="pf-meta"><span>UNIMORE</span><span data-i18n="pf.p9.m">Presentazione in inglese</span><span>Policy</span></div>
+        <p data-i18n="pf.p9.desc">Progetto di gruppo del primo anno: modello di business e strategia di prezzo dei casinò, tassazione e regolamentazione del gioco, costo sociale della ludopatia.</p>
+      </div>
+      <div id="pf-echosmic" class="portfolio-card reveal">
+        <div class="num">06</div>
+        <h3 data-i18n="pf.p10.title">Echosmic: business plan di una startup</h3>
+        <div class="pf-meta"><span>Errevi System</span><span>CEO</span><span>Business plan</span></div>
+        <p data-i18n="pf.p10.desc">Startup simulata durante il PCTO: un social musicale che fa incontrare musicisti e gestisce eventi. Mercato, modello di ricavi e investimento iniziale di 100.000 €, presentati a dipendenti dell'azienda nel ruolo di investitori.</p>
+      </div>
+      <div id="pf-stormy" class="portfolio-card reveal">
+        <div class="num">07</div>
+        <h3 data-i18n="pf.p11.title">Stormy: social network</h3>
+        <div class="pf-meta"><span>IIS Blaise Pascal</span><span>PHP · SQL</span><span>API · JSON</span></div>
+        <p data-i18n="pf.p11.desc">Project work in coppia: un social network con lobby per condividere post e contenuti, costruito in SQL, PHP, HTML e CSS su un'architettura ad API con JSON.</p>
+      </div>
+      <div id="pf-iot" class="portfolio-card reveal">
+        <div class="num">08</div>
+        <h3 data-i18n="pf.p7.title">Irrigazione IoT con Arduino</h3>
+        <div class="pf-meta"><span>Errevi System</span><span>Arduino</span><span>IoT</span></div>
+        <p data-i18n="pf.p7.desc">Sistema di irrigazione automatico con sensori di umidità e chiamate API a server remoto, sviluppato durante il PCTO.</p>
+      </div>
+      <a class="portfolio-card reveal" href="metamorfosi.html">
+        <span class="pf-badge" data-i18n="pf.exp">Sperimentale</span>
+        <div class="num">09</div>
+        <h3 data-i18n="pf.p8.title">Dal dato all'universo</h3>
+        <div class="pf-meta"><span>Canvas</span><span>JavaScript</span><span>Generative art</span></div>
+        <p data-i18n="pf.p8.desc">Una figura umana fatta di particelle che, mentre scorri, si dissolve in dati e diventa una galassia.</p>
+        <span class="pf-link" data-i18n="pf.p8.link">Apri l'esperimento →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Certifications ────────────────────────────────────────── -->
+<section class="content" id="certs">
+  <div class="container">
+    <span class="eyebrow" data-i18n="certs.eye">Certificazioni</span>
+    <h2 data-i18n="certs.title">11 certificazioni, <span class="accent">tutte verificabili</span>.</h2>
+    <div class="cert-grid">
+      <div class="cert-card reveal" data-cert="bcg-strategy" tabindex="0" role="button">
+        <span class="cert-issuer">BCG · Forage</span>
+        <h4>Strategy Consulting Job Simulation</h4>
+        <span class="cert-date" data-i18n="d.nov26">nov. 2026</span>
+        <span class="cert-details" data-i18n="certs.details">Vedi dettagli →</span>
+      </div>
+      <div class="cert-card reveal" data-cert="bcg-intro" tabindex="0" role="button">
+        <span class="cert-issuer">BCG · Forage</span>
+        <h4>Introduction to Strategy Consulting Job Simulation</h4>
+        <span class="cert-date" data-i18n="d.nov26">nov. 2026</span>
+        <span class="cert-details" data-i18n="certs.details">Vedi dettagli →</span>
+      </div>
+      <div class="cert-card reveal" data-cert="claude-cowork" tabindex="0" role="button">
+        <span class="cert-issuer">Anthropic · Claude Academy</span>
+        <h4>Introduction to Claude Cowork</h4>
+        <span class="cert-date">2026</span>
+        <span class="cert-details" data-i18n="certs.details">Vedi dettagli →</span>
+      </div>
+      <div class="cert-card reveal" data-cert="ai-fluency" tabindex="0" role="button">
+        <span class="cert-issuer">Anthropic · Claude Academy</span>
+        <h4>AI Fluency for Students</h4>
+        <span class="cert-date" data-i18n="d.may26">mag. 2026</span>
+        <span class="cert-details" data-i18n="certs.details">Vedi dettagli →</span>
+      </div>
+      <div class="cert-card reveal" data-cert="claude-101" tabindex="0" role="button">
+        <span class="cert-issuer">Anthropic · Claude Academy</span>
+        <h4>Claude 101</h4>
+        <span class="cert-date" data-i18n="d.apr26">apr. 2026</span>
+        <span class="cert-details" data-i18n="certs.details">Vedi dettagli →</span>
+      </div>
+      <div class="cert-card reveal" data-cert="learnn-design" tabindex="0" role="button">
+        <span class="cert-issuer">Learnn</span>
+        <h4>Claude Design</h4>
+        <span class="cert-date" data-i18n="d.may26">mag. 2026</span>
+        <span class="cert-details" data-i18n="certs.details">Vedi dettagli →</span>
+      </div>
+      <div class="cert-card reveal" data-cert="learnn-chat" tabindex="0" role="button">
+        <span class="cert-issuer">Learnn</span>
+        <h4>Claude Chat &amp; Cowork</h4>
+        <span class="cert-date" data-i18n="d.may26">mag. 2026</span>
+        <span class="cert-details" data-i18n="certs.details">Vedi dettagli →</span>
+      </div>
+      <div class="cert-card reveal" data-cert="notion-advanced" tabindex="0" role="button">
+        <span class="cert-issuer">Notion Academy</span>
+        <h4>Notion Advanced Badge</h4>
+        <span class="cert-date" data-i18n="d.may26">mag. 2026</span>
+        <span class="cert-details" data-i18n="certs.details">Vedi dettagli →</span>
+      </div>
+      <div class="cert-card reveal" data-cert="notion-workflows" tabindex="0" role="button">
+        <span class="cert-issuer">Notion Academy</span>
+        <h4>Notion Workflows Badge</h4>
+        <span class="cert-date" data-i18n="d.apr26">apr. 2026</span>
+        <span class="cert-details" data-i18n="certs.details">Vedi dettagli →</span>
+      </div>
+      <div class="cert-card reveal" data-cert="notion-essentials" tabindex="0" role="button">
+        <span class="cert-issuer">Notion Academy</span>
+        <h4>Notion Essentials Badge</h4>
+        <span class="cert-date" data-i18n="d.apr26">apr. 2026</span>
+        <span class="cert-details" data-i18n="certs.details">Vedi dettagli →</span>
+      </div>
+      <div class="cert-card reveal" data-cert="english-b2" tabindex="0" role="button">
+        <span class="cert-issuer">UNIMORE · CLA</span>
+        <h4>English B2 (CEFR) — Reading &amp; Listening</h4>
+        <span class="cert-date" data-i18n="d.dec25">dic. 2025</span>
+        <span class="cert-details" data-i18n="certs.details">Vedi dettagli →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Cert Modal ────────────────────────────────────────── -->
+<div class="modal-backdrop" id="cert-modal" onclick="if(event.target===this)closeCertModal()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <button class="modal-close" onclick="closeCertModal()" aria-label="Chiudi">✕</button>
+    <div class="m-issuer" id="m-issuer"></div>
+    <h3 id="m-title"></h3>
+    <span class="m-date" id="m-date"></span>
+    <p class="m-desc" id="m-desc"></p>
+    <div class="m-skills" id="m-skills"></div>
+    <a href="#" class="m-link" id="m-link" target="_blank" rel="noopener">
+      <span data-i18n="cert.modal.verify">Verifica credenziale</span> ↗
+    </a>
+    <div class="m-id" id="m-idrow">ID <code id="m-credid"></code></div>
+  </div>
+</div>
+
+<!-- ── Skills Stack ─────────────────────────────────────────── -->
+<section class="content" id="skills">
+  <div class="container">
+    <span class="eyebrow">Skills Stack</span>
+    <h2 data-i18n="skills.title">Lo stack <span class="accent">business</span> + <span class="accent">tecnico</span>.</h2>
+    <div class="skills-grid">
+      <div id="sk-fin" class="skill-cat reveal">
+        <div class="skill-cat-head"><span class="skill-cat-num">01</span><h3 data-i18n="skills.c1">Economia, Business &amp; Finanza</h3></div>
+        <div class="skill-pills">
+          <span class="skill-pill star">Corporate Finance</span>
+          <span class="skill-pill star">Equity Research</span>
+          <span class="skill-pill" data-i18n="sk.ma">Analisi M&amp;A</span>
+          <span class="skill-pill" data-i18n="sk.bil">Analisi di bilancio</span>
+          <span class="skill-pill">Business Plan</span>
+          <span class="skill-pill" data-i18n="sk.mkt">Analisi di mercato e di settore</span>
+          <span class="skill-pill" data-i18n="sk.swot">Analisi SWOT</span>
+          <span class="skill-pill" data-i18n="sk.plan">Pianificazione strategica</span>
+          <span class="skill-pill">FinTech</span>
+          <span class="skill-pill" data-i18n="sk.micro">Microeconomia</span>
+          <span class="skill-pill" data-i18n="sk.sdf">Scienza delle finanze</span>
+          <span class="skill-pill" data-i18n="sk.banks">Economia e management delle banche</span>
+          <span class="skill-pill" data-i18n="sk.matfin">Matematica finanziaria</span>
+        </div>
+      </div>
+      <div id="sk-data" class="skill-cat reveal">
+        <div class="skill-cat-head"><span class="skill-cat-num">02</span><h3 data-i18n="skills.c2">Dati &amp; Strumenti</h3></div>
+        <div class="skill-pills">
+          <span class="skill-pill star">Notion · Advanced ★</span>
+          <span class="skill-pill">Microsoft Excel</span>
+          <span class="skill-pill">SQL / MySQL</span>
+          <span class="skill-pill">Power BI</span>
+          <span class="skill-pill">Python · Pandas · Seaborn</span>
+          <span class="skill-pill">PowerPoint</span>
+          <span class="skill-pill">Claude · Claude Cowork</span>
+          <span class="skill-pill" data-i18n="sk.genai">AI generativa</span>
+          <span class="skill-pill">GitHub</span>
+          <span class="skill-pill">VS Code</span>
+        </div>
+      </div>
+      <div id="sk-code" class="skill-cat reveal">
+        <div class="skill-cat-head"><span class="skill-cat-num">03</span><h3 data-i18n="skills.c3">Programmazione</h3></div>
+        <div class="skill-pills">
+          <span class="skill-pill">JavaScript</span>
+          <span class="skill-pill">HTML / CSS</span>
+          <span class="skill-pill">Java</span>
+          <span class="skill-pill">C++</span>
+          <span class="skill-pill">Arduino · IoT</span>
+          <span class="skill-pill" data-i18n="sk.algo">Algoritmi e strutture dati</span>
+          <span class="skill-pill">Linux</span>
+          <span class="skill-pill" data-i18n="sk.net">Reti di calcolatori</span>
+        </div>
+      </div>
+      <div id="sk-dig" class="skill-cat reveal">
+        <div class="skill-cat-head"><span class="skill-cat-num">04</span><h3 data-i18n="skills.c4">Digitale &amp; Management</h3></div>
+        <div class="skill-pills">
+          <span class="skill-pill">Digital Transformation</span>
+          <span class="skill-pill" data-i18n="sk.proc">Analisi dei processi aziendali</span>
+          <span class="skill-pill">Workflow Automation</span>
+          <span class="skill-pill">AI-assisted workflow</span>
+          <span class="skill-pill">Project Management</span>
+          <span class="skill-pill">Agile</span>
+        </div>
+      </div>
+      <div id="sk-soft" class="skill-cat reveal">
+        <div class="skill-cat-head"><span class="skill-cat-num">05</span><h3>Soft Skills</h3></div>
+        <div class="skill-pills">
+          <span class="skill-pill" data-i18n="sk.ps">Problem solving analitico</span>
+          <span class="skill-pill" data-i18n="sk.comm">Comunicazione rapida ed efficace nel team</span>
+          <span class="skill-pill" data-i18n="sk.lead">Leadership e gestione delle risorse</span>
+          <span class="skill-pill" data-i18n="sk.learn">Apprendimento continuo</span>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ============ CERTIFICATIONS ============ -->
-  <section id="certifications" class="section section-alt">
-    <div class="container">
-      <p class="section-label">Certificazioni</p>
-      <h2>Certificazioni</h2>
-      <div class="cards">
-        <article class="card cert cert-clickable" data-cert="notion-advanced">
-          <span class="badge badge-done">Ottenuta</span>
-          <h3>Notion Advanced Badge</h3>
-          <p class="card-meta">Notion · maggio 2026</p>
-          <span class="cert-cta">Vedi dettagli →</span>
-        </article>
-        <article class="card cert cert-clickable" data-cert="notion-workflows">
-          <span class="badge badge-done">Ottenuta</span>
-          <h3>Notion Workflows Badge</h3>
-          <p class="card-meta">Notion · aprile 2026</p>
-          <span class="cert-cta">Vedi dettagli →</span>
-        </article>
-        <article class="card cert cert-clickable" data-cert="notion-essentials">
-          <span class="badge badge-done">Ottenuta</span>
-          <h3>Notion Essentials Badge</h3>
-          <p class="card-meta">Notion · aprile 2026</p>
-          <span class="cert-cta">Vedi dettagli →</span>
-        </article>
-        <article class="card cert cert-clickable" data-cert="claude-101">
-          <span class="badge badge-done">Ottenuta</span>
-          <h3>Certificate of Completion: Claude 101</h3>
-          <p class="card-meta">Anthropic · aprile 2026</p>
-          <span class="cert-cta">Vedi dettagli →</span>
-        </article>
-        <article class="card cert cert-clickable" data-cert="ai-fluency">
-          <span class="badge badge-done">Ottenuta</span>
-          <h3>AI Fluency for Students</h3>
-          <p class="card-meta">Anthropic · maggio 2026</p>
-          <span class="cert-cta">Vedi dettagli →</span>
-        </article>
-        <article class="card cert cert-clickable" data-cert="english-b2">
-          <span class="badge badge-done">Ottenuta</span>
-          <h3>English B2 — Reading and Listening</h3>
-          <p class="card-meta">UNIMORE · dicembre 2025</p>
-          <span class="cert-cta">Vedi dettagli →</span>
-        </article>
+<!-- ── Languages ─────────────────────────────────────────────── -->
+<section class="content" id="languages">
+  <div class="container">
+    <span class="eyebrow" data-i18n="lang.eye">Lingue</span>
+    <h2 data-i18n="lang.title">Quattro lingue, <span class="accent">una mentalità</span> internazionale.</h2>
+    <div class="lang-grid">
+      <div id="lang-it" class="lang-card reveal">
+        <div class="lang-head"><h3>Italiano</h3><span class="lang-level lang-level-c2">C2</span></div>
+        <div class="lang-flag">🇮🇹</div>
+        <div class="lang-meta" data-i18n="lang.it.meta">Madrelingua</div>
+        <div class="lang-bar"><div class="lang-bar-fill" style="width:100%"></div></div>
+        <div class="lang-scale"><span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span><span class="lvl">C2</span></div>
       </div>
-
-      <!-- ── Cert modal ── -->
-      <div id="cert-modal" class="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title" hidden>
-        <div class="cert-modal-backdrop"></div>
-        <div class="cert-modal-panel">
-          <button class="cert-modal-close" aria-label="Chiudi">✕</button>
-          <div class="cert-modal-body">
-            <p class="cert-modal-issuer" id="cert-modal-issuer"></p>
-            <h2 class="cert-modal-title" id="cert-modal-title"></h2>
-            <p class="cert-modal-date" id="cert-modal-date"></p>
-            <p class="cert-modal-desc" id="cert-modal-desc"></p>
-            <div class="cert-modal-skills" id="cert-modal-skills"></div>
-            <div class="cert-modal-actions" id="cert-modal-actions"></div>
-          </div>
-        </div>
+      <div id="lang-en" class="lang-card reveal">
+        <div class="lang-head"><h3>English</h3><span class="lang-level lang-level-b2">B2</span></div>
+        <div class="lang-flag">🇬🇧</div>
+        <div class="lang-meta" data-i18n="lang.en.meta">CEFR · certificato UNIMORE CLA · dic. 2025</div>
+        <div class="lang-bar"><div class="lang-bar-fill" style="width:66%"></div></div>
+        <div class="lang-scale"><span>A1</span><span>A2</span><span>B1</span><span class="lvl">B2</span><span>C1</span><span>C2</span></div>
+      </div>
+      <div id="lang-es" class="lang-card reveal">
+        <div class="lang-head"><h3>Español</h3><span class="lang-level lang-level-a2">A2</span></div>
+        <div class="lang-flag">🇪🇸</div>
+        <div class="lang-meta" data-i18n="lang.es.meta">In corso</div>
+        <div class="lang-bar"><div class="lang-bar-fill" style="width:33%"></div></div>
+        <div class="lang-scale"><span>A1</span><span class="lvl">A2</span><span>B1</span><span>B2</span><span>C1</span><span>C2</span></div>
+      </div>
+      <div id="lang-de" class="lang-card reveal">
+        <div class="lang-head"><h3>Deutsch</h3><span class="lang-level lang-level-a2">A2</span></div>
+        <div class="lang-flag">🇩🇪</div>
+        <div class="lang-meta" data-i18n="lang.es.meta">In corso</div>
+        <div class="lang-bar"><div class="lang-bar-fill" style="width:33%"></div></div>
+        <div class="lang-scale"><span>A1</span><span class="lvl">A2</span><span>B1</span><span>B2</span><span>C1</span><span>C2</span></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ============ PROJECTS ============ -->
-  <section id="projects" class="section">
-    <div class="container">
-      <p class="section-label">Progetti</p>
-      <h2>Selected work</h2>
-      <p class="section-intro">
-        Ogni progetto è un esperimento del posizionamento: <strong>AI per le PMI italiane</strong>,
-        <strong>data skills senza accademia</strong>, <strong>Notion per chi lavora davvero</strong>.
-      </p>
-      <div class="cards">
-        <article class="card project">
-          <h3>Reporting automation — R&amp;D pipeline</h3>
-          <p>Pipeline Python che consolida dati da fonti multiple e genera report Excel formattati. <strong>−40% tempo settimanale</strong> di reporting.</p>
-          <div class="tags"><span>Python</span><span>pandas</span><span>openpyxl</span></div>
-          <a href="#" class="card-link">Case study →</a>
-        </article>
-
-        <article class="card project">
-          <h3>Sales analytics dashboard</h3>
-          <p>Dashboard Power BI con KPI di vendita, segmentazione clienti e forecast. Adottata da <strong>3 team</strong> aziendali.</p>
-          <div class="tags"><span>Power BI</span><span>SQL</span><span>DAX</span></div>
-          <a href="#" class="card-link">Case study →</a>
-        </article>
-
-        <article class="card project">
-          <h3>AI-assisted research workflow</h3>
-          <p>Workflow LLM-based per scouting tecnologico in R&amp;D. Tempo di ricerca preliminare: <strong>2 giorni → 3 ore</strong>.</p>
-          <div class="tags"><span>LLM</span><span>Prompt Engineering</span><span>Notion</span></div>
-          <a href="#" class="card-link">Case study →</a>
-        </article>
-
-        <article class="card project">
-          <h3>Notion CRM per freelance</h3>
-          <p>Workspace Notion con database relazionali per gestione clienti, progetti e fatturazione. Setup in 2h, <strong>zero formule rotte</strong>.</p>
-          <div class="tags"><span>Notion</span><span>Database</span><span>Workflow</span></div>
-          <a href="#" class="card-link">Case study →</a>
-        </article>
-      </div>
+<!-- ── Footer / Contact ──────────────────────────────────────── -->
+<section class="content" id="contact">
+  <div class="container">
+    <span class="eyebrow" data-i18n="footer.contact">Contatti</span>
+    <h2 data-i18n="contact.title">Parliamone.</h2>
+    <p class="intro" data-i18n="footer.tag">Cerco uno stage in data analysis, consulenza strategica e digitale o FinTech. Scrivimi: rispondo entro 48h.</p>
+    <div class="contact-links">
+      <a href="mailto:desimonefrancesco1717@gmail.com" class="btn btn-primary">✉ desimonefrancesco1717@gmail.com</a>
+      <a href="https://linkedin.com/in/francesco-de-simone06" target="_blank" rel="noopener" class="btn btn-secondary">in LinkedIn</a>
+      <a href="https://github.com/desimonefrancesco-tech" target="_blank" rel="noopener" class="btn btn-secondary">⌥ GitHub</a>
+      <a href="assets/cv.pdf" download="CV_FrancescoDeSimone.pdf" class="btn btn-secondary cv-link" data-i18n="hero.cta3">↓ Scarica CV</a>
     </div>
-  </section>
+    <p class="contact-place">Reggio nell'Emilia, IT</p>
+  </div>
+</section>
 
-  <!-- ============ LANGUAGES ============ -->
-  <section id="languages" class="section section-alt">
-    <div class="container">
-      <p class="section-label">Lingue</p>
-      <h2>Lingue</h2>
-      <div class="lang-grid">
-        <div class="lang">
-          <h3>Italiano</h3>
-          <p>Madrelingua · C2</p>
-          <div class="bar"><span style="width:100%"></span></div>
-        </div>
-        <div class="lang">
-          <h3>Inglese</h3>
-          <p>B2 certificato (UNIMORE, dic. 2025) · Reading &amp; Listening C1</p>
-          <div class="bar"><span style="width:80%"></span></div>
-        </div>
-      </div>
-    </div>
-  </section>
+<script src="js/graph-data.js"></script>
+<script>
+/* ?mode=2d keeps the flat map; without WebGL the site falls back to it too. */
+const GRAPH_MODE = new URLSearchParams(location.search).get('mode') === '2d' ||
+  !document.createElement('canvas').getContext('webgl') ? '2d' : '3d';
+document.body.classList.add('mode-' + GRAPH_MODE);
+/* ── Portfolio graph (home) ─────────────────────────────────
+   Obsidian-style map: me in the centre, sections around me,
+   their contents around them. Built before the i18n code runs
+   so the labels with data-i18n are captured for IT/EN. */
+(function graph() {
+  if (GRAPH_MODE !== '2d') return;
+  const svg = document.getElementById('graph');
+  const NS = 'http://www.w3.org/2000/svg';
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  <!-- ============ GOALS ============ -->
-  <section id="goals" class="section">
-    <div class="container">
-      <p class="section-label">Obiettivi futuri</p>
-      <h2>Dove sto andando.</h2>
-      <div class="cards">
-        <article class="card goal">
-          <p class="goal-horizon">Breve termine · 12 mesi</p>
-          <h3>Brand &amp; certificazioni</h3>
-          <p>Completare Google Data Analytics e PL-300. Pubblicare 3 case study su LinkedIn. Crescere a 3 post/settimana con engagement rate &gt;3%.</p>
-        </article>
-        <article class="card goal">
-          <p class="goal-horizon">Medio · 1–3 anni</p>
-          <h3>Posizionamento</h3>
-          <p>Laurea in Economia &amp; Management. Certificazione PMP. Transizione verso ruoli di <strong>data &amp; tech consulting</strong> o <strong>product strategy</strong> in FinTech.</p>
-        </article>
-        <article class="card goal">
-          <p class="goal-horizon">Lungo termine</p>
-          <h3>Specializzazione</h3>
-          <p>Costruire una pratica all'incrocio tra <strong>AI, business strategy e innovation</strong> per le PMI italiane — con percorso internazionale.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+  const { MAIN, SUB, CROSS } = window.GRAPH_DATA;
 
-  <!-- ============ CONTACT ============ -->
-  <section id="contact" class="section section-alt">
-    <div class="container contact-box">
-      <p class="section-label">Contatti</p>
-      <h2>Parliamone.</h2>
-      <p class="contact-intro">
-        Sono aperto a opportunità in <strong>data analysis</strong>, <strong>R&amp;D tech</strong>,
-        <strong>consulenza AI</strong> e collaborazioni FinTech.
-        Per i servizi, scrivimi descrivendo il contesto: rispondo entro 48h.
-      </p>
-      <div class="contact-actions">
-        <a class="btn btn-primary" href="mailto:desimonefrancesco1717@gmail.com">📧 Email</a>
-        <a class="btn btn-ghost" href="https://linkedin.com/in/francesco-de-simone06" target="_blank" rel="noopener">in LinkedIn</a>
-        <a class="btn btn-ghost" href="https://github.com/desimonefrancesco-tech" target="_blank" rel="noopener">⌥ GitHub</a>
-        <a class="btn btn-ghost" href="assets/cv.pdf" download>↓ CV PDF</a>
-      </div>
-    </div>
-  </section>
+  const nodes = [{ id: 'me', kind: 'me', x: 0, y: 0, vx: 0, vy: 0 }];
+  MAIN.forEach(([id, key, label]) => nodes.push({ id, kind: 'main', key, label, panel: id }));
+  SUB.forEach(([id, label, parent, target, href]) =>
+    nodes.push({ id, kind: 'sub', label, parent, panel: parent, target, href }));
+  const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
+  const links = [
+    ...MAIN.map(([id]) => ['me', id, 'main']),
+    ...SUB.map(s => [s[2], s[0], 'sub']),
+    ...CROSS.map(([a, b]) => [a, b, 'cross']),
+  ].map(([a, b, kind]) => ({ a: byId[a], b: byId[b], kind }));
+  nodes.forEach(n => { n.nb = new Set([n]); n.links = []; });
+  links.forEach(l => { l.a.nb.add(l.b); l.b.nb.add(l.a); l.a.links.push(l); l.b.links.push(l); });
 
-  <!-- ============ FOOTER ============ -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div>
-        <p class="footer-name">Francesco De Simone</p>
-        <p class="footer-tag">Brand Foundation v1.1 · UNIMORE '27 · maggio 2026</p>
-      </div>
-      <div class="footer-palette" aria-hidden="true">
-        <span style="background:#0A1628"></span>
-        <span style="background:#1A4F8A"></span>
-        <span style="background:#F5820D"></span>
-        <span style="background:#F0F4F8"></span>
-        <span style="background:#6B7280"></span>
-      </div>
-    </div>
-    <div class="container">
-      <p class="footer-copy">© <span id="year"></span> Francesco De Simone · Built with HTML/CSS/JS · Hosted on GitHub Pages</p>
-    </div>
-  </footer>
+  const el = (tag, attrs = {}) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  };
 
-  <script src="js/script.js"></script>
+  // ── DOM
+  const defs = el('defs');
+  const clip = el('clipPath', { id: 'me-clip' });
+  const clipCircle = clip.appendChild(el('circle', { cx: 0, cy: 0 }));
+  defs.append(clip);
+  const gLinks = el('g'), gNodes = el('g');
+  svg.append(defs, gLinks, gNodes);
+  links.forEach(l => { l.el = gLinks.appendChild(el('line', { class: 'g-link g-link-' + l.kind })); });
+
+  let meParts;
+  nodes.forEach(n => {
+    const g = el('g', { class: 'g-node g-' + n.kind });
+    if (n.kind === 'me') {
+      const bg = el('circle', { class: 'me-bg' });
+      const initials = el('text', { class: 'me-initials' });
+      initials.textContent = 'FDS';
+      const ring = el('circle', { class: 'me-ring' });
+      g.append(bg, initials, ring);
+      g.setAttribute('role', 'button');
+      g.setAttribute('tabindex', '0');
+      g.setAttribute('aria-label', 'Francesco De Simone — About');
+      meParts = { bg, initials, ring };
+    } else {
+      n.r = n.kind === 'main' ? 9 : 5;
+      g.append(el('circle', { class: 'hit', r: n.r + 12 }), el('circle', { class: 'dot', r: n.r }));
+      const t = el('text', { y: n.r + (n.kind === 'main' ? 17 : 14) });
+      t.textContent = n.label;
+      if (n.key) t.dataset.i18n = n.key;
+      g.append(t);
+      g.setAttribute('role', n.href ? 'link' : 'button');
+      g.setAttribute('tabindex', '0');
+    }
+    n.el = gNodes.appendChild(g);
+  });
+
+  // ── Layout
+  let W, H, cx, cy, R;
+  function size(initial) {
+    const b = svg.getBoundingClientRect();
+    W = b.width; H = b.height;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const wide = W > 900;
+    cx = wide ? W * 0.64 : W / 2;
+    cy = wide ? H * 0.53 : H * 0.64;
+    R = wide ? Math.min(W * 0.24, H * 0.3, 300) : Math.min(W * 0.36, H * 0.24);
+    const meR = Math.max(34, Math.min(72, R * 0.26));
+    for (const c of [meParts.bg, meParts.ring, clipCircle]) c.setAttribute('r', meR);
+    meParts.initials.style.fontSize = meR * 0.62 + 'px';
+    byId.me.r = meR;
+    if (!initial) return;
+    MAIN.forEach(([id], i) => {
+      const a = -Math.PI / 2 + i * 2 * Math.PI / MAIN.length, n = byId[id];
+      n.angle = a; n.x = cx + R * Math.cos(a); n.y = cy + R * Math.sin(a); n.vx = n.vy = 0;
+    });
+    const count = {};
+    SUB.forEach(([id, , parent]) => {
+      const p = byId[parent], n = byId[id], k = (count[parent] = (count[parent] || 0) + 1);
+      const a = p.angle + (k - 2.5) * 0.55;
+      n.x = p.x + R * 0.42 * Math.cos(a); n.y = p.y + R * 0.42 * Math.sin(a); n.vx = n.vy = 0;
+    });
+  }
+
+  // ── Simulation
+  let drag = null;
+  function tick() {
+    const me = byId.me;
+    me.x = cx; me.y = cy;
+    for (const l of links) {
+      const rest = l.kind === 'main' ? R : l.kind === 'sub' ? R * 0.42 : R * 0.8;
+      const k = l.kind === 'cross' ? 0.0015 : 0.03;
+      const dx = l.b.x - l.a.x, dy = l.b.y - l.a.y, d = Math.hypot(dx, dy) || 1;
+      const f = (d - rest) * k, fx = dx / d * f, fy = dy / d * f;
+      l.a.vx += fx; l.a.vy += fy; l.b.vx -= fx; l.b.vy -= fy;
+    }
+    const rep = R * R * 0.012;
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const a = nodes[i], b = nodes[j];
+        const dx = b.x - a.x, dy = b.y - a.y, d2 = Math.max(dx * dx + dy * dy, 80);
+        const f = rep / d2, d = Math.sqrt(d2);
+        a.vx -= dx / d * f; a.vy -= dy / d * f; b.vx += dx / d * f; b.vy += dy / d * f;
+      }
+    }
+    for (const n of nodes) {
+      if (n === me || n === drag) continue;
+      n.vx += (cx - n.x) * 0.0006 + (reduced ? 0 : (Math.random() - 0.5) * 0.05);
+      n.vy += (cy - n.y) * 0.0006 + (reduced ? 0 : (Math.random() - 0.5) * 0.05);
+      n.vx *= 0.82; n.vy *= 0.82;
+      n.x = Math.min(W - 24, Math.max(24, n.x + n.vx));
+      n.y = Math.min(H - 30, Math.max(70, n.y + n.vy));
+    }
+  }
+  function render() {
+    for (const l of links) {
+      l.el.setAttribute('x1', l.a.x); l.el.setAttribute('y1', l.a.y);
+      l.el.setAttribute('x2', l.b.x); l.el.setAttribute('y2', l.b.y);
+    }
+    for (const n of nodes) n.el.setAttribute('transform', `translate(${n.x},${n.y})`);
+  }
+  function loop() {
+    if (scrollY < innerHeight) { tick(); render(); } // only while the map is on screen
+    requestAnimationFrame(loop);
+  }
+
+  // ── Interaction
+  function highlight(n) {
+    svg.classList.toggle('hovering', !!n);
+    nodes.forEach(m => m.el.classList.toggle('hl', !!n && n.nb.has(m)));
+    links.forEach(l => l.el.classList.toggle('hl', !!n && (l.a === n || l.b === n)));
+  }
+  function activate(n) {
+    if (n.href) {
+      if (n.href.startsWith('http')) window.open(n.href, '_blank', 'noopener');
+      else location.href = n.href;
+    } else {
+      openPanel(n.kind === 'me' ? 'about' : n.panel, n.target, true);
+    }
+  }
+  const point = e => { const b = svg.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  nodes.forEach(n => {
+    const g = n.el;
+    g.addEventListener('pointerenter', () => highlight(n));
+    g.addEventListener('pointerleave', () => { if (!drag) highlight(null); });
+    g.addEventListener('focus', () => highlight(n));
+    g.addEventListener('blur', () => highlight(null));
+    g.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(n); }
+    });
+    g.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      g.setPointerCapture(e.pointerId);
+      const [x0, y0] = point(e);
+      let moved = false;
+      if (n.kind !== 'me') drag = n;
+      svg.classList.add('dragging');
+      const move = ev => {
+        const [x, y] = point(ev);
+        if (Math.hypot(x - x0, y - y0) > 5) moved = true;
+        if (drag === n) { n.x = x; n.y = y; n.vx = n.vy = 0; }
+      };
+      const up = () => {
+        g.removeEventListener('pointermove', move);
+        g.removeEventListener('pointerup', up);
+        g.removeEventListener('pointercancel', up);
+        svg.classList.remove('dragging');
+        drag = null;
+        if (!moved) activate(n);
+      };
+      g.addEventListener('pointermove', move);
+      g.addEventListener('pointerup', up);
+      g.addEventListener('pointercancel', up);
+    });
+  });
+
+  size(true);
+  for (let i = 0; i < 120; i++) tick(); // settle before the first paint
+  render();
+  loop();
+  window.addEventListener('resize', () => size(false));
+})();
+
+/* ── Sections: links and map nodes scroll to them ─────────── */
+const PANELS = new Set([...document.querySelectorAll('section.content')].map(s => s.id));
+const navBar = document.querySelector('nav');
+new ResizeObserver(() => document.documentElement.style.setProperty('--nav-h', navBar.offsetHeight + 'px')).observe(navBar);
+const smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+function openPanel(id, target, push, behavior = smooth) {
+  if (!PANELS.has(id)) return closePanel(push);
+  const sec = document.getElementById(id);
+  const t = target && sec.querySelector(target);
+  if (push) history.replaceState(null, '', '#' + id);
+  if (t) {
+    t.classList.add('visible', 'flash');
+    t.scrollIntoView({ block: 'center', behavior });
+    setTimeout(() => t.classList.remove('flash'), 1800);
+  } else sec.scrollIntoView({ behavior });
+}
+function closePanel(push) {
+  if (push) history.replaceState(null, '', location.pathname + location.search);
+  scrollTo({ top: 0, behavior: smooth });
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  e.preventDefault();
+  const id = a.getAttribute('href').slice(1);
+  id ? openPanel(id, null, true) : closePanel(true);
+});
+const onScroll = () => document.body.classList.toggle('scrolled', scrollY > innerHeight * 0.6);
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+const startId = location.hash.slice(1);
+if (startId) requestAnimationFrame(() => openPanel(startId, null, false, 'auto'));
+/* ── Theme toggle ────────────────────────────────────────── */
+function setTheme(t) {
+  document.body.dataset.theme = t;
+  document.getElementById('theme-icon').textContent = t === 'dark' ? '🌙' : '☀️';
+  document.getElementById('theme-label').textContent = t === 'dark' ? 'Dark' : 'Light';
+}
+function toggleTheme() {
+  const next = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
+  setTheme(next);
+  localStorage.setItem('fds-theme', next);
+}
+
+/* ── Language toggle ──────────────────────────────────────
+   Italian is the text written in the HTML; it is saved at load
+   so switching back from English restores it. */
+const EN = {
+  'nav.about': 'About', 'nav.experience': 'Experience', 'nav.education': 'Education',
+  'nav.portfolio': 'Projects', 'nav.certs': 'Certifications', 'nav.skills': 'Skills',
+  'nav.languages': 'Languages', 'nav.contact': 'Contact',
+  'hero.title1': 'I translate', 'hero.title2': 'data and technology',
+  'hero.title3': 'into business decisions.',
+  'hero.t1': "Business Economics & Management · UNIMORE '27",
+  'hero.t2': 'High School Diploma in Computer Science',
+  'hero.t3': 'Equity Research & Corporate Finance · SFC MoRe',
+  'hero.t4': 'R&D Associate · JEMORE',
+  'hero.cta1': 'My journey →', 'hero.cta2': 'See projects', 'hero.cta3': '↓ Download CV',
+  'about.eye': 'About',
+  'about.title': 'A <span class="accent">hybrid</span> profile,<br>as a <span class="accent">feature</span> not a compromise.',
+  'about.body1': 'I study <strong>Business Economics & Management</strong> at UNIMORE after a high school diploma in <strong class="hl">Computer Science</strong>: I can read both a <strong>balance sheet</strong> and a <strong>dataset</strong>, and I work where the two meet.',
+  'about.body2': 'Today I do <strong>equity research and M&A analysis</strong> in the Corporate Finance & Equity Valuation division of Starting Finance Club MoRe, and I work in <strong>R&D at JEMORE</strong> on analytics, CRM and an AI roadmap.',
+  'about.body3': 'In 2026 I won <strong class="hl">1st and 2nd place</strong> in two innovation hackathons, working on market analysis, business cases and pitches.',
+  'about.body5': '<strong>Interests:</strong> hackathons, debates, startup pitches and company events; startups and entrepreneurship; AI and automation; geopolitics and politics; powerbuilding; biology and human evolution.',
+  'about.body4': '<strong class="hl">I am looking for an internship</strong> in data analysis, strategy and digital consulting for companies and startups, or in FinTech.',
+  'about.side.eye': 'At a glance',
+  'about.side.k1': 'Study:', 'about.side.v1': "Business Economics & Management · UNIMORE '27",
+  'about.side.k2': 'Roles:', 'about.side.v2': 'Research Associate · SFC MoRe — R&D Associate · JEMORE',
+  'about.side.k3': 'Awards:', 'about.side.v3': '1st Talenti@MO · 2nd Call4Ideas (2026)',
+  'about.side.k4': 'Data:', 'about.side.k5': 'Tools:',
+  'about.side.k6': 'Languages:', 'about.side.v6': 'Italian · English B2 cert. · Spanish and German A2',
+  'about.side.k7': 'Based in:', 'about.side.v7': "Reggio nell'Emilia · own car",
+  'exp.eye': 'Professional experience', 'exp.title': 'Where I <span class="accent">applied</span> my skills.',
+  'exp.j1.date': 'Nov. 2026 — present',
+  'exp.j1.role': 'Research Associate — Corporate Finance & Equity Valuation · Modena and Reggio Emilia',
+  'exp.j1.b1': "<strong>M&A:</strong> analysis of DoorDash's acquisition of Instacart (c. $17bn) and of Intesa Sanpaolo's tender and exchange offer for MPS (c. €31bn).",
+  'exp.j1.b2': '<strong>Equity research:</strong> company profiling and multi-year financial statement analysis (revenue, operating income, working capital, equity) with trend comparison.',
+  'exp.j1.b3': '<strong>Market context:</strong> impact of Italian and global macro and sector dynamics on performance and strategy.',
+  'exp.j1.b4': '<strong>Strategy & business model:</strong> analysis by segment and geography, summarised in structured research reports.',
+  'exp.j2.date': 'Apr. 2026 — present',
+  'exp.j2.role': 'R&D Associate · Junior Enterprise UNIMORE · Reggio Emilia',
+  'exp.j2.b1': '<strong>Data & CRM:</strong> multi-sheet Excel customer satisfaction analytics system (NPS and retention KPIs) and a dynamic CRM in Notion.',
+  'exp.j2.b2': '<strong>AI roadmap:</strong> AI roadmap for all JEMORE departments for the JE Italy Acceleration Program (PwC Milan, Oct. 2026).',
+  'exp.j3.date': 'Oct. 2024 — Apr. 2025',
+  'exp.j3.role': 'Business Plan Team Member · Modena',
+  'exp.j3.b1': '<strong>Market & feasibility:</strong> competitor analysis and commercial feasibility of a hybrid racing prototype; target market, value proposition and strategy.',
+  'exp.j3.b2': '<strong>Business plan:</strong> medium-to-long-term vision of the project, presentations and strategic material for the judges.',
+  'exp.j4.date': 'May — Jun. 2023',
+  'exp.j4.tag': 'Internship · 200 hrs · IT & Startup',
+  'exp.j4.role': 'IT Internship & Startup Simulation · Reggio Emilia',
+  'exp.j4.b1': '<strong>IoT & web:</strong> Arduino IoT irrigation system and an e-commerce website.',
+  'exp.j4.b2': '<strong>Startup (CEO):</strong> CEO of the simulated startup "Echosmic": SWOT and market analysis, business plan pitch.',
+  'edu.eye': 'Education', 'edu.title': 'Two disciplines, <span class="accent">one vision</span>.',
+  'edu.u1.date': 'Oct. 2024 — Jul. 2027', 'edu.u1.tag': 'In progress',
+  'edu.u1.h': 'University of Modena and Reggio Emilia (UNIMORE)',
+  'edu.u1.role': "Bachelor's in Business Economics & Management (CLEAM) · Marco Biagi Dept. of Economics",
+  'edu.u1.desc': 'Business economics, corporate management, financial accounting, finance, statistics, commercial law, economics and business management.',
+  'edu.u2.date': 'Nov. — Dec. 2026', 'edu.u2.tag': '60 hrs · in progress',
+  'edu.u2.role': 'Data Analysis & Visualization Tools',
+  'edu.u2.desc': 'Data wrangling, data visualization, Power BI dashboards, data analysis in Python (Pandas, Seaborn).',
+  'edu.u3.date': 'Sep. 2019 — Jun. 2024', 'edu.u3.tag': 'Diploma',
+  'edu.u3.role': "High School Diploma in Computer Science · Reggio nell'Emilia",
+  'edu.u3.desc': 'Programming (Java, C++, SQL), networks, operating systems, databases. Hands-on projects and school IT competitions.',
+  'pf.eye': 'Projects', 'pf.title': 'Projects where <span class="accent">tech + business</span> meet.',
+  'pf.intro': 'Hackathons, financial analyses and work for the associations I am part of.',
+  'pf.first': '1st place', 'pf.second': '2nd place', 'pf.exp': 'Experimental',
+  'pf.p1.m': 'Municipality of Modena · Nov. 2026', 'pf.p1.m2': 'Market analysis',
+  'pf.p1.desc': 'Only economics student in a team of 6: I coordinated the work and analysis choices on market, competitors and pitch for BLUEWET (Sea the Change).',
+  'pf.p2.m': 'Reggio Hub · Oct. 2026',
+  'pf.p2.desc': 'CFO-CMO in a team of 4: market research and business case for an AI platform for product Life Cycle Assessment (LCA).',
+  'pf.p3.title': 'M&A analysis: DoorDash–Instacart and Intesa–MPS',
+  'pf.p3.desc': 'Two deals worth c. $17bn and €31bn: strategic rationale, offer structure, financial statement analysis and market context.',
+  'pf.p6.title': 'Formula Student Hybrid business plan',
+  'pf.p6.desc': 'Market, competitor and commercial feasibility analysis of a hybrid racing prototype, presented to the judges.',
+  'pf.p7.title': 'Arduino IoT irrigation',
+  'pf.p7.desc': 'Automatic irrigation system with humidity sensors and API calls to a remote server, built during the internship.',
+  'pf.p9.m': 'Presented in English',
+  'pf.p9.desc': 'First-year group project: casino business model and pricing strategy, gambling taxation and regulation, and the social cost of gambling addiction.',
+  'pf.p10.title': 'Echosmic: a startup business plan',
+  'pf.p10.desc': 'Simulated startup during my internship: a music social network that matches musicians and manages events. Market, revenue model and a €100,000 initial investment, pitched to company staff acting as investors.',
+  'pf.p11.title': 'Stormy: a social network',
+  'pf.p11.desc': 'Pair project: a social network with lobbies to share posts and content, built with SQL, PHP, HTML and CSS on an API and JSON architecture.',
+  'pf.p8.title': 'From data to the universe',
+  'pf.p8.desc': 'A human figure made of particles that, as you scroll, dissolves into data and becomes a galaxy.',
+  'pf.p8.link': 'Open the experiment →',
+  'certs.eye': 'Certifications', 'certs.title': '11 certifications, <span class="accent">all verifiable</span>.',
+  'certs.details': 'View details →', 'cert.modal.verify': 'Verify credential',
+  'd.nov26': 'Nov. 2026', 'd.may26': 'May 2026', 'd.apr26': 'Apr. 2026', 'd.dec25': 'Dec. 2025',
+  'skills.title': 'The <span class="accent">business</span> + <span class="accent">tech</span> stack.',
+  'skills.c1': 'Economics, Business & Finance', 'skills.c2': 'Data & Tools',
+  'skills.c3': 'Programming', 'skills.c4': 'Digital & Management',
+  'sk.ma': 'M&A Analysis', 'sk.bil': 'Financial Statement Analysis', 'sk.mkt': 'Market & Industry Analysis',
+  'sk.swot': 'SWOT Analysis', 'sk.plan': 'Strategic Planning', 'sk.micro': 'Microeconomics',
+  'sk.sdf': 'Public Finance', 'sk.banks': 'Economics & Management of Banks', 'sk.matfin': 'Financial Mathematics',
+  'sk.genai': 'Generative AI', 'sk.algo': 'Algorithms & Data Structures', 'sk.net': 'Computer Networks',
+  'sk.proc': 'Business Process Analysis', 'sk.ps': 'Analytical problem solving',
+  'sk.comm': 'Fast, effective team communication', 'sk.lead': 'Leadership & resource management',
+  'sk.learn': 'Continuous learning',
+  'lang.eye': 'Languages', 'lang.title': 'Four languages, <span class="accent">one international</span> mindset.',
+  'lang.it.meta': 'Native speaker', 'lang.en.meta': 'CEFR · certified by UNIMORE CLA · Dec. 2025',
+  'lang.es.meta': 'In progress',
+  'footer.tag': "I'm looking for an internship in data analysis, strategy and digital consulting, or FinTech. Write to me: I reply within 48h.",
+  'footer.contact': 'Contact', 'contact.title': "Let's talk.",
+  'home.hint': 'Click a node to open the section · drag them around',
+  'home.hint3d': 'Drag to rotate · click a node to open it · scroll to see everything',
+  'home.list': 'Every item on the map',
+  'panel.back': '↑ Back to the map',
+};
+
+const IT_TEXT = new Map();
+document.querySelectorAll('[data-i18n]').forEach(el => IT_TEXT.set(el, el.innerHTML));
+
+function applyLang(lang) {
+  document.documentElement.lang = lang;
+  document.body.dataset.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const str = lang === 'en' ? EN[el.dataset.i18n] : IT_TEXT.get(el);
+    if (str !== undefined) el.innerHTML = str;
+  });
+  document.querySelectorAll('.cv-link').forEach(a => {
+    a.href = lang === 'en' ? 'assets/cv-en.pdf' : 'assets/cv.pdf';
+    a.download = lang === 'en' ? 'CV_FrancescoDeSimone_EN.pdf' : 'CV_FrancescoDeSimone.pdf';
+  });
+  document.getElementById('lang-flag').textContent = lang === 'it' ? '🇮🇹' : '🇬🇧';
+  document.getElementById('lang-label').textContent = lang.toUpperCase();
+}
+function toggleLang() {
+  const next = document.body.dataset.lang === 'it' ? 'en' : 'it';
+  applyLang(next);
+  localStorage.setItem('fds-lang', next);
+}
+
+/* ── Restore prefs ──────────────────────────────────────── */
+if (localStorage.getItem('fds-theme') === 'dark') setTheme('dark');
+if (localStorage.getItem('fds-lang') === 'en') applyLang('en');
+
+/* ── Cert modal ─────────────────────────────────────────── */
+const CERT_DATA = {
+  'bcg-strategy': {
+    issuer: 'Boston Consulting Group · Forage', title: 'Strategy Consulting Job Simulation',
+    date: { it: 'novembre 2026', en: 'November 2026' },
+    desc: {
+      it: 'Simulazione pratica del lavoro di un consulente strategico BCG: analisi di un caso cliente, analisi finanziaria e di mercato, sintesi delle raccomandazioni.',
+      en: "Hands-on simulation of a BCG strategy consultant's work: client case analysis, financial and market analysis, synthesis of recommendations."
+    },
+    skills: ['Strategy Consulting', 'Financial Analysis', 'Market Analysis', 'Problem Solving'],
+    link: 'https://www.theforage.com/completion-certificates/SKZxezskWgmFjRvj9/4Rfzeut8gXmNwfxXv_SKZxezskWgmFjRvj9_6aef0835593f4a36fe619ecf_1794069823183_completion_certificate.pdf',
+  },
+  'bcg-intro': {
+    issuer: 'Boston Consulting Group · Forage', title: 'Introduction to Strategy Consulting Job Simulation',
+    date: { it: 'novembre 2026', en: 'November 2026' },
+    desc: {
+      it: 'Introduzione al metodo della consulenza strategica BCG: come si struttura un problema di business e come si costruisce una raccomandazione per il cliente.',
+      en: 'Introduction to the BCG strategy consulting method: how to structure a business problem and build a recommendation for the client.'
+    },
+    skills: ['Strategy Consulting', 'Problem Structuring', 'Business Analysis'],
+    link: 'https://www.theforage.com/completion-certificates/SKZxezskWgmFjRvj9/ntTvo6ru6Tq3A2JPq_SKZxezskWgmFjRvj9_6aef0835593f4a36fe619ecf_1794577069213_completion_certificate.pdf',
+  },
+  'claude-cowork': {
+    issuer: 'Anthropic · Claude Academy', title: 'Introduction to Claude Cowork',
+    date: { it: '2026', en: '2026' },
+    desc: {
+      it: 'Corso Anthropic su Claude Cowork: delegare a Claude attività su file e applicazioni del proprio computer e automatizzare flussi di lavoro.',
+      en: 'Anthropic course on Claude Cowork: delegating tasks on files and desktop applications to Claude and automating workflows.'
+    },
+    skills: ['Claude Cowork', 'AI-assisted Workflow', 'Workflow Automation', 'Generative AI'],
+    link: 'https://academy.claude.com/verify/e8d6f0e944399fdb3f8fe7e1aece29c3',
+    id: 'e8d6f0e944399fdb3f8fe7e1aece29c3'
+  },
+  'ai-fluency': {
+    issuer: 'Anthropic · Claude Academy', title: 'AI Fluency for Students',
+    date: { it: 'maggio 2026', en: 'May 2026' },
+    desc: {
+      it: "Percorso ufficiale Anthropic su AI fluency: pensare con l'AI, valutarne i limiti, integrarla nel workflow accademico e professionale in modo critico e produttivo.",
+      en: 'Official Anthropic course on AI fluency: thinking with AI, evaluating its limits, integrating it critically and productively into academic and professional workflows.'
+    },
+    skills: ['AI Fluency', 'Prompt Engineering', 'Critical AI', 'Workflow Integration'],
+    link: 'https://verify.skilljar.com/c/ii2cgefqp4jy',
+    id: 'ii2cgefqp4jy'
+  },
+  'claude-101': {
+    issuer: 'Anthropic · Claude Academy', title: 'Claude 101',
+    date: { it: 'aprile 2026', en: 'April 2026' },
+    desc: {
+      it: "Corso introduttivo a Claude: funzionalità dell'assistente AI, prompt engineering e uso dei modelli LLM in ambito business e tecnico.",
+      en: 'Introductory course on Claude: AI assistant features, prompt engineering and use of LLMs in business and technical contexts.'
+    },
+    skills: ['Claude', 'Prompt Engineering', 'LLM', 'Generative AI'],
+    link: 'https://verify.skilljar.com/c/d5kns788oygv',
+    id: 'd5kns788oygv'
+  },
+  'learnn-design': {
+    issuer: 'Learnn', title: 'Claude Design',
+    date: { it: 'maggio 2026', en: 'May 2026' },
+    desc: {
+      it: "Corso Learnn sull'uso di Claude per la progettazione visiva e la creazione di materiali di design.",
+      en: 'Learnn course on using Claude for visual design and creating design materials.'
+    },
+    skills: ['Claude', 'Generative AI', 'Design'],
+    link: 'https://learnn.com/v/122b0377-6219-4cf8-9a0e-51bc70dd787e/',
+  },
+  'learnn-chat': {
+    issuer: 'Learnn', title: 'Claude Chat & Cowork',
+    date: { it: 'maggio 2026', en: 'May 2026' },
+    desc: {
+      it: "Corso Learnn sull'uso di Claude in chat e in Cowork per produttività e automazione del lavoro.",
+      en: 'Learnn course on using Claude in chat and Cowork for productivity and work automation.'
+    },
+    skills: ['Claude', 'Claude Cowork', 'Prompt Engineering', 'Productivity'],
+    link: 'https://learnn.com/v/8eddb2fc-e5a8-432d-abf3-e82ac729c871/',
+  },
+  'notion-advanced': {
+    issuer: 'Notion Academy', title: 'Notion Advanced Badge',
+    date: { it: 'maggio 2026 · scadenza maggio 2028', en: 'May 2026 · expires May 2028' },
+    desc: {
+      it: 'Certificazione avanzata Notion che attesta competenze nella progettazione di workspace complessi, database relazionali avanzati, automazioni, ottimizzazione dei processi e strutturazione di sistemi scalabili.',
+      en: 'Advanced Notion certification covering complex workspace design, advanced relational databases, automations, process optimization, and scalable system architecture.'
+    },
+    skills: ['Notion', 'Database', 'Project Management', 'Process Optimization'],
+    link: 'https://verify.skilljar.com/c/iexbmkurs5cn',
+    id: 'iexbmkurs5cn'
+  },
+  'notion-workflows': {
+    issuer: 'Notion Academy', title: 'Notion Workflows Badge',
+    date: { it: 'aprile 2026 · scadenza aprile 2028', en: 'April 2026 · expires April 2028' },
+    desc: {
+      it: 'Specializzazione sui workflow automatizzati in Notion: database relazionali, automazioni, knowledge base e workspace scalabili per progetti e operazioni.',
+      en: 'Specialization in automated Notion workflows: relational databases, automations, knowledge bases and scalable workspaces for projects and operations.'
+    },
+    skills: ['Notion', 'Automation', 'Process Design', 'Project Management'],
+    link: 'https://verify.skilljar.com/c/22o3mtnjrazb',
+    id: '22o3mtnjrazb'
+  },
+  'notion-essentials': {
+    issuer: 'Notion Academy', title: 'Notion Essentials Badge',
+    date: { it: 'aprile 2026 · scadenza aprile 2028', en: 'April 2026 · expires April 2028' },
+    desc: {
+      it: 'Fondamentali della piattaforma: contenuti, database e flussi di lavoro digitali. Base per le certificazioni avanzate.',
+      en: 'Platform fundamentals: content, databases and digital workflows. Foundation for the advanced certifications.'
+    },
+    skills: ['Notion', 'Database', 'Project Management'],
+    link: 'https://verify.skilljar.com/c/srw88pnp3629',
+    id: 'srw88pnp3629'
+  },
+  'english-b2': {
+    issuer: 'UNIMORE · CLA', title: 'English B2 (CEFR) — Reading & Listening',
+    date: { it: 'dicembre 2025', en: 'December 2025' },
+    desc: {
+      it: "Open Badge CEFR B2 in comprensione scritta e orale, rilasciato dal Centro Linguistico di Ateneo (CLA) dell'Università di Modena e Reggio Emilia.",
+      en: 'CEFR B2 Open Badge in reading and listening comprehension, issued by the University Language Centre (CLA) of the University of Modena and Reggio Emilia.'
+    },
+    skills: ['Reading B2', 'Listening B2', 'English'],
+    link: 'https://bestr.it/award/show/O5FaUlwURQiTI27UbSWmfQ',
+    id: 'O5FaUlwURQiTI27UbSWmfQ'
+  }
+};
+
+function openCertModal(certId) {
+  const data = CERT_DATA[certId];
+  if (!data) return;
+  const lang = document.body.dataset.lang || 'it';
+  document.getElementById('m-issuer').textContent = data.issuer.toUpperCase();
+  document.getElementById('m-title').textContent = data.title;
+  document.getElementById('m-date').textContent = data.date[lang];
+  document.getElementById('m-desc').textContent = data.desc[lang];
+  document.getElementById('m-skills').innerHTML = data.skills.map(s => `<span>${s}</span>`).join('');
+  document.getElementById('m-link').href = data.link;
+  document.getElementById('m-credid').textContent = data.id || '';
+  document.getElementById('m-idrow').hidden = !data.id;
+  document.getElementById('cert-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.querySelector('.modal-close').focus();
+}
+function closeCertModal() {
+  document.getElementById('cert-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('.cert-card[data-cert]').forEach(card => {
+  card.addEventListener('click', () => openCertModal(card.dataset.cert));
+  card.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCertModal(card.dataset.cert); }
+  });
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  if (document.getElementById('cert-modal').classList.contains('open')) closeCertModal();
+  else if (document.body.classList.contains('scrolled')) closePanel(true);
+});
+
+/* ── Reveal on scroll ───────────────────────────────────── */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
 </body>
 </html>
