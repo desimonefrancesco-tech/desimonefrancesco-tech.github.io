@@ -12,7 +12,7 @@ if (document.body.classList.contains('mode-3d')) init();
 function init() {
   const { MAIN, SUB, CROSS } = window.GRAPH_DATA;
   const box = document.getElementById('graph3d');
-  const narrow = matchMedia('(max-width: 700px)');
+  const narrow = matchMedia('(max-width: 600px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const palette = () => THEMES[document.body.dataset.theme === 'dark' ? 'dark' : 'light'];
   let THEME = palette();
@@ -64,42 +64,71 @@ function init() {
 
   // ── Node objects
   const parts = new Map();
+  // The nav-bar FDS "data" logo, recoloured light, as an image for the centre badge
+  const logo = new Image();
+  {
+    const svg = document.querySelector('.nav-brand-mark svg').cloneNode(true);
+    svg.setAttribute('width', '320'); svg.setAttribute('height', '160');
+    logo.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.outerHTML.replaceAll('currentColor', '#F0F4F8'));
+  }
   function meSprite() {
-    const c = document.createElement('canvas'); c.width = c.height = 256;
+    const S = 512, C = S / 2, R = 196;
+    const c = document.createElement('canvas'); c.width = c.height = S;
     const ctx = c.getContext('2d'), tex = new THREE.CanvasTexture(c);
     tex.colorSpace = THREE.SRGBColorSpace;
     const draw = () => {
-      ctx.clearRect(0, 0, 256, 256);
-      ctx.save(); ctx.beginPath(); ctx.arc(128, 128, 116, 0, Math.PI * 2); ctx.closePath();
-      ctx.fillStyle = THEME.me; ctx.fill(); ctx.clip();
-      ctx.fillStyle = THEME.meText; ctx.font = `700 84px ${THEME.fontDisplay}`;
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('FDS', 128, 134);
-      ctx.restore();
-      ctx.lineWidth = 10; ctx.strokeStyle = THEME.meRing;
-      ctx.beginPath(); ctx.arc(128, 128, 118, 0, Math.PI * 2); ctx.stroke();
+      ctx.clearRect(0, 0, S, S);
+      // soft orange→blue halo
+      const halo = ctx.createRadialGradient(C, C, R * 0.8, C, C, C);
+      halo.addColorStop(0, 'rgba(245,130,13,0.35)'); halo.addColorStop(0.5, 'rgba(104,181,232,0.18)'); halo.addColorStop(1, 'rgba(104,181,232,0)');
+      ctx.fillStyle = halo; ctx.fillRect(0, 0, S, S);
+      // disc: lighter blue at the top-left, deep navy at the edge
+      const disc = ctx.createRadialGradient(C - R * 0.35, C - R * 0.4, R * 0.1, C, C, R);
+      disc.addColorStop(0, '#3C7FC4'); disc.addColorStop(0.6, THEME.me); disc.addColorStop(1, '#0D2A4D');
+      ctx.beginPath(); ctx.arc(C, C, R, 0, Math.PI * 2); ctx.fillStyle = disc; ctx.fill();
+      // ring: orange fading into light blue
+      const ring = ctx.createLinearGradient(C - R, C - R, C + R, C + R);
+      ring.addColorStop(0, '#F5820D'); ring.addColorStop(0.55, '#F5A04D'); ring.addColorStop(1, '#68B5E8');
+      ctx.lineWidth = 16; ctx.strokeStyle = ring;
+      ctx.beginPath(); ctx.arc(C, C, R, 0, Math.PI * 2); ctx.stroke();
+      if (logo.complete && logo.naturalWidth) ctx.drawImage(logo, C - R * 0.78, C - R * 0.39, R * 1.56, R * 0.78);
       tex.needsUpdate = true;
     };
-    document.fonts.ready.then(() => draw());
+    logo.onload = draw;
     draw();
-    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
-    s.scale.set(42, 42, 1);
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
+    s.scale.set(76, 76, 1);
     return s;
   }
+  // Soft glow sprite behind each ball, one shared texture per colour
+  const glowTex = col => {
+    const c = document.createElement('canvas'); c.width = c.height = 64;
+    const ctx = c.getContext('2d'), g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 64, 64);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  };
+  const GLOW = { main: glowTex('rgba(245,130,13,0.75)'), sub: glowTex('rgba(104,181,232,0.7)') };
   function nodeObject(n) {
     const g = new THREE.Group();
     if (n.kind === 'me') { g.add(meSprite()); return g; }
     const r = n.kind === 'main' ? 6 : 3.4;
-    const mat = new THREE.MeshLambertMaterial({
-      color: n.kind === 'main' ? THEME.category : THEME.leaf, transparent: true,
-      emissive: n.kind === 'main' ? THEME.category : THEME.leafGlow, emissiveIntensity: n.kind === 'main' ? 0.35 : 0.25,
+    // Phong: a shiny highlight and darker side give each ball depth
+    const mat = new THREE.MeshPhongMaterial({
+      color: n.kind === 'main' ? THEME.category : THEME.leaf, transparent: true, shininess: 70,
+      specular: n.kind === 'main' ? '#FFE2C2' : '#9FD0F2',
+      emissive: n.kind === 'main' ? THEME.category : THEME.leafGlow, emissiveIntensity: n.kind === 'main' ? 0.25 : 0.18,
     });
-    const ball = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), mat);
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 24), mat);
+    const halo = new THREE.SpriteMaterial({ map: GLOW[n.kind], transparent: true, depthWrite: false, opacity: 0.6 });
+    const glow = new THREE.Sprite(halo); glow.scale.set(r * 5, r * 5, 1);
+    g.add(glow);
     const label = new SpriteText(text(n), n.kind === 'main' ? 8.5 : 6.5, n.kind === 'main' ? THEME.label : THEME.labelSoft);
     label.fontFace = THEME.fontBody; label.fontWeight = n.kind === 'main' ? '700' : '500';
     label.material.depthWrite = false;
     label.position.y = -(r + 5);
     g.add(ball, label);
-    parts.set(n.id, { mat, label, kind: n.kind });
+    parts.set(n.id, { mat, halo, label, kind: n.kind });
     return g;
   }
 
@@ -126,7 +155,7 @@ function init() {
     nodes.forEach(n => {
       const p = parts.get(n.id); if (!p) return;
       const o = !near || near.has(n.id) ? 1 : 0.15;
-      p.mat.opacity = o; p.label.material.opacity = o;
+      p.mat.opacity = o; p.halo.opacity = o * 0.6; p.label.material.opacity = o;
     });
     graph.linkColor(linkColor);
     links.forEach(l => { if (l.kind === 'cross' && l.__lineObj) l.__lineObj.material.opacity = !hover ? 0.18 : lit(l) ? 0.5 : 0.04; });
@@ -143,7 +172,7 @@ function init() {
   }
 
   const graph = ForceGraph3D({ controlType: 'orbit' })(box)
-    .backgroundColor(THEME.bg)
+    .backgroundColor('rgba(0,0,0,0)') // transparent: the particle canvas behind shows through
     .showNavInfo(false)
     .enableNodeDrag(false)
     .nodeThreeObject(nodeObject)
@@ -188,10 +217,52 @@ function init() {
   const rings = [circle(ORBIT)];
   moonRings = MAIN.filter(([cat]) => SUB.some(s => s[2] === cat)).map(([cat]) => [circle(MOON), byId[cat]]);
   rings.push(...moonRings.map(([r]) => r));
+  // ── Background particles: orange and blue dots drifting behind the whole page (fixed layer),
+  // joined by faint lines when two come close (a slow "data" constellation)
+  {
+    const bg = document.createElement('canvas');
+    bg.className = 'graph-particles'; bg.setAttribute('aria-hidden', 'true');
+    document.body.prepend(bg);
+    const ctx = bg.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2);
+    let W = 0, H = 0, P = [];
+    const size = () => {
+      W = bg.offsetWidth; H = bg.offsetHeight;
+      bg.width = W * dpr; bg.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      P = Array.from({ length: Math.min(140, Math.round(W * H / 11000)) }, () => ({
+        x: Math.random() * W, y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3,
+        r: 1 + Math.random() * 1.8, o: Math.random() < 0.4,
+      }));
+    };
+    const frame = () => {
+      const dark = document.body.dataset.theme === 'dark';
+      const blue = dark ? '104,181,232' : '26,79,138', orange = '245,130,13';
+      ctx.clearRect(0, 0, W, H);
+      for (const p of P) {
+        if (!reduced) { p.x += p.vx; p.y += p.vy; }
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+      }
+      ctx.lineWidth = 0.6;
+      for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
+        const a = P[i], b = P[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d > 120) continue;
+        ctx.strokeStyle = `rgba(${a.o && b.o ? orange : blue},${(1 - d / 120) * (dark ? 0.22 : 0.16)})`;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+      for (const p of P) {
+        ctx.fillStyle = `rgba(${p.o ? orange : blue},${dark ? 0.7 : 0.45})`;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      }
+    };
+    const loop = () => { if (!document.hidden) frame(); requestAnimationFrame(loop); };
+    size(); new ResizeObserver(size).observe(bg);
+    loop();
+  }
+
   // Light / dark: the scene follows the site's theme button
   function recolor() {
     THEME = palette();
-    graph.backgroundColor(THEME.bg);
     rings.forEach(r => r.material.color.set(THEME.orbit));
     parts.forEach(p => {
       p.label.color = p.kind === 'main' ? THEME.label : THEME.labelSoft;
@@ -205,7 +276,21 @@ function init() {
   const controls = graph.controls();
   controls.autoRotate = false; // the orbits already turn the whole system
   controls.enableDamping = true;
-  controls.enableZoom = false; // the wheel scrolls the page down to the sections
+  // zoom: pinch, or Ctrl + wheel; a plain wheel still scrolls the page down to the sections
+  controls.enableZoom = true;
+  controls.minDistance = 200; controls.maxDistance = 1500;
+  box.addEventListener('wheel', e => { if (!e.ctrlKey) e.stopPropagation(); }, { capture: true });
+  const zoomBy = k => {
+    const p = graph.camera().position, d = p.length() * k;
+    if (d < controls.minDistance || d > controls.maxDistance) return;
+    graph.cameraPosition({ x: p.x * k, y: p.y * k, z: p.z * k }, undefined, 300);
+  };
+  const zb = document.createElement('div');
+  zb.className = 'graph-zoom';
+  zb.innerHTML = '<button type="button" aria-label="Zoom in">+</button><button type="button" aria-label="Zoom out">−</button>';
+  const [zin, zout] = zb.children;
+  zin.onclick = () => zoomBy(0.8); zout.onclick = () => zoomBy(1.25);
+  box.after(zb);
   graph.renderer().shadowMap.enabled = false; // no shadows anywhere, phones included
   const fit = () => {
     graph.width(box.clientWidth).height(box.clientHeight);
