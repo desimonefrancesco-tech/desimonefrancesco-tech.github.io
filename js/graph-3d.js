@@ -94,7 +94,7 @@ function init() {
       emissive: n.kind === 'main' ? THEME.category : THEME.leafGlow, emissiveIntensity: n.kind === 'main' ? 0.35 : 0.25,
     });
     const ball = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), mat);
-    const label = new SpriteText(text(n), n.kind === 'main' ? 7 : 4.6, n.kind === 'main' ? THEME.label : THEME.labelSoft);
+    const label = new SpriteText(text(n), n.kind === 'main' ? 8.5 : 6.5, n.kind === 'main' ? THEME.label : THEME.labelSoft);
     label.fontFace = THEME.fontBody; label.fontWeight = n.kind === 'main' ? '700' : '500';
     label.material.depthWrite = false;
     label.position.y = -(r + 5);
@@ -211,8 +211,9 @@ function init() {
     graph.width(box.clientWidth).height(box.clientHeight);
     // desktop: fill the box (map is ~0.775·height wide at far=1, about 1.3:1)
     const w = box.clientWidth, h = box.clientHeight;
-    const far = narrow.matches ? 1.12 : Math.max(0.55, 0.775 * h / (0.92 * Math.min(w, h * 1.1)));
-    graph.cameraPosition({ x: 0, y: 430 * far, z: 570 * far });
+    const far = narrow.matches ? 1.12 : Math.max(0.55, 0.775 * h / (0.92 * Math.min(w, h * 1.4)));
+    // flatter view on desktop: the map spreads wider than tall
+    graph.cameraPosition(narrow.matches ? { x: 0, y: 430 * far, z: 570 * far } : { x: 0, y: 300 * far, z: 650 * far });
   };
   fit();
   narrow.addEventListener('change', fit);
