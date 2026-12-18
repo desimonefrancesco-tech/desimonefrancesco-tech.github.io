@@ -209,12 +209,14 @@ function init() {
   graph.renderer().shadowMap.enabled = false; // no shadows anywhere, phones included
   const fit = () => {
     graph.width(box.clientWidth).height(box.clientHeight);
-    const far = narrow.matches ? 1.12 : 1;
+    // desktop: fill the box (map is ~0.775·height wide at far=1, about 1.3:1)
+    const w = box.clientWidth, h = box.clientHeight;
+    const far = narrow.matches ? 1.12 : Math.max(0.55, 0.775 * h / (0.92 * Math.min(w, h * 1.1)));
     graph.cameraPosition({ x: 0, y: 430 * far, z: 570 * far });
   };
   fit();
   narrow.addEventListener('change', fit);
-  addEventListener('resize', () => graph.width(box.clientWidth).height(box.clientHeight));
+  addEventListener('resize', fit);
 
   // ── Keyboard / screen-reader list of every node (all of them, phones included)
   const list = document.getElementById('graph-list');

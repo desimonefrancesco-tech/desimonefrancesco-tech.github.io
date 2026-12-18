@@ -178,7 +178,7 @@
   body.mode-3d .graph-home { background: var(--bg); color: var(--fg); }
   body.mode-3d #graph, body.mode-3d .graph-hint-2d,
   body.mode-2d #graph3d, body.mode-2d .graph-hint-3d, body.mode-2d .graph-list { display: none; }
-  @media (min-width: 901px) { #graph3d { left: 30%; } }
+  @media (min-width: 901px) { #graph3d { left: max(30%, 510px); top: -40px; bottom: 70px; } }
   /* Keyboard list: off screen until a Tab reaches it, then shown bottom-left */
   .graph-list {
     position: absolute; left: 32px; bottom: 48px; z-index: 3;
