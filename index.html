@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- open the CDN connections early and start the entry-screen tubes download before the page parses -->
+<link rel="preconnect" href="https://esm.sh" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/threejs-components@0.0.19/build/cursors/tubes1.min.js">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
 <title>Francesco De Simone</title>
 <meta name="description" content="Francesco De Simone — Finance &amp; Strategy. Research Associate in SFC MoRe e R&amp;D Associate in JEMORE: equity research, M&amp;A e analisi di mercato. Economia Aziendale e Management, UNIMORE.">
@@ -1886,6 +1890,7 @@ if (localStorage.getItem('fds-lang') === 'en') applyLang('en');
     e?.stopPropagation();
     splash.classList.add('gone');
     document.body.classList.remove('splash-on');
+    document.dispatchEvent(new Event('fds:enter')); // wakes the paused 3D map
     setTimeout(() => { app?.dispose?.(); splash.remove(); }, 800);
   };
   splash.querySelector('.splash-enter').addEventListener('click', enter);

@@ -3,7 +3,8 @@
    a small sun of its own with its items circling it. Everything in one plane, turning clockwise.
    Links across sections are faint dashes with signals travelling along them. */
 import * as THREE from 'three';
-import ForceGraph3D from 'https://esm.sh/3d-force-graph@1.81.0?external=three';
+// ?bundle: one file instead of ~40 small dependency requests
+import ForceGraph3D from 'https://esm.sh/3d-force-graph@1.81.0?bundle&external=three';
 import SpriteText from 'https://esm.sh/three-spritetext@1.10.0?external=three';
 import { THEMES } from './graph-theme.js';
 
@@ -217,6 +218,11 @@ function init() {
   const rings = [circle(ORBIT)];
   moonRings = MAIN.filter(([cat]) => SUB.some(s => s[2] === cat)).map(([cat]) => [circle(MOON), byId[cat]]);
   rings.push(...moonRings.map(([r]) => r));
+  // The map waits, paused, behind the entry screen (two WebGL scenes at once made the tubes stutter)
+  if (document.body.classList.contains('splash-on')) {
+    graph.pauseAnimation();
+    document.addEventListener('fds:enter', () => { last = performance.now(); graph.resumeAnimation(); }, { once: true });
+  }
   // ── Background particles: orange and blue dots drifting behind the whole page (fixed layer),
   // joined by faint lines when two come close (a slow "data" constellation)
   {
@@ -255,7 +261,8 @@ function init() {
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
       }
     };
-    const loop = () => { if (!document.hidden) frame(); requestAnimationFrame(loop); };
+    // hidden tab or entry screen still covering the page: draw nothing
+    const loop = () => { if (!document.hidden && !document.body.classList.contains('splash-on')) frame(); requestAnimationFrame(loop); };
     size(); new ResizeObserver(size).observe(bg);
     loop();
   }
