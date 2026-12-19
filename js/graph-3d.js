@@ -69,7 +69,7 @@ function init() {
   {
     const svg = document.querySelector('.nav-brand-mark svg').cloneNode(true);
     svg.setAttribute('width', '320'); svg.setAttribute('height', '160');
-    logo.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.outerHTML.replaceAll('currentColor', '#F0F4F8'));
+    logo.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.outerHTML.replaceAll('currentColor', '#F4F4F5'));
   }
   function meSprite() {
     const S = 512, C = S / 2, R = 196;
@@ -80,15 +80,15 @@ function init() {
       ctx.clearRect(0, 0, S, S);
       // soft orange→blue halo
       const halo = ctx.createRadialGradient(C, C, R * 0.8, C, C, C);
-      halo.addColorStop(0, 'rgba(245,130,13,0.35)'); halo.addColorStop(0.5, 'rgba(104,181,232,0.18)'); halo.addColorStop(1, 'rgba(104,181,232,0)');
+      halo.addColorStop(0, 'rgba(245,130,13,0.35)'); halo.addColorStop(0.5, 'rgba(212,212,216,0.18)'); halo.addColorStop(1, 'rgba(212,212,216,0)');
       ctx.fillStyle = halo; ctx.fillRect(0, 0, S, S);
       // disc: lighter blue at the top-left, deep navy at the edge
       const disc = ctx.createRadialGradient(C - R * 0.35, C - R * 0.4, R * 0.1, C, C, R);
-      disc.addColorStop(0, '#3C7FC4'); disc.addColorStop(0.6, THEME.me); disc.addColorStop(1, '#0D2A4D');
+      disc.addColorStop(0, '#3F3F46'); disc.addColorStop(0.6, THEME.me); disc.addColorStop(1, '#000000');
       ctx.beginPath(); ctx.arc(C, C, R, 0, Math.PI * 2); ctx.fillStyle = disc; ctx.fill();
       // ring: orange fading into light blue
       const ring = ctx.createLinearGradient(C - R, C - R, C + R, C + R);
-      ring.addColorStop(0, '#F5820D'); ring.addColorStop(0.55, '#F5A04D'); ring.addColorStop(1, '#68B5E8');
+      ring.addColorStop(0, '#F5820D'); ring.addColorStop(0.55, '#F5A04D'); ring.addColorStop(1, '#D4D4D8');
       ctx.lineWidth = 16; ctx.strokeStyle = ring;
       ctx.beginPath(); ctx.arc(C, C, R, 0, Math.PI * 2); ctx.stroke();
       if (logo.complete && logo.naturalWidth) ctx.drawImage(logo, C - R * 0.78, C - R * 0.39, R * 1.56, R * 0.78);
@@ -108,7 +108,7 @@ function init() {
     ctx.fillStyle = g; ctx.fillRect(0, 0, 64, 64);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
   };
-  const GLOW = { main: glowTex('rgba(245,130,13,0.75)'), sub: glowTex('rgba(104,181,232,0.7)') };
+  const GLOW = { main: glowTex('rgba(245,130,13,0.75)'), sub: glowTex('rgba(212,212,216,0.7)') };
   function nodeObject(n) {
     const g = new THREE.Group();
     if (n.kind === 'me') { g.add(meSprite()); return g; }
@@ -116,7 +116,7 @@ function init() {
     // Phong: a shiny highlight and darker side give each ball depth
     const mat = new THREE.MeshPhongMaterial({
       color: n.kind === 'main' ? THEME.category : THEME.leaf, transparent: true, shininess: 70,
-      specular: n.kind === 'main' ? '#FFE2C2' : '#9FD0F2',
+      specular: n.kind === 'main' ? '#FFE2C2' : '#E4E4E7',
       emissive: n.kind === 'main' ? THEME.category : THEME.leafGlow, emissiveIntensity: n.kind === 'main' ? 0.25 : 0.18,
     });
     const ball = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 24), mat);
@@ -236,7 +236,7 @@ function init() {
     };
     const frame = () => {
       const dark = document.body.dataset.theme === 'dark';
-      const blue = dark ? '104,181,232' : '26,79,138', orange = '245,130,13';
+      const blue = dark ? '212,212,216' : '17,17,17', orange = '245,130,13';
       ctx.clearRect(0, 0, W, H);
       for (const p of P) {
         if (!reduced) { p.x += p.vx; p.y += p.vy; }
@@ -278,7 +278,7 @@ function init() {
   controls.enableDamping = true;
   // zoom: pinch, or Ctrl + wheel; a plain wheel still scrolls the page down to the sections
   controls.enableZoom = true;
-  controls.minDistance = 200; controls.maxDistance = 1500;
+  controls.minDistance = 90; controls.maxDistance = 1500;
   box.addEventListener('wheel', e => { if (!e.ctrlKey) e.stopPropagation(); }, { capture: true });
   const zoomBy = k => {
     const p = graph.camera().position, d = p.length() * k;
@@ -292,17 +292,29 @@ function init() {
   zin.onclick = () => zoomBy(0.8); zout.onclick = () => zoomBy(1.25);
   box.after(zb);
   graph.renderer().shadowMap.enabled = false; // no shadows anywhere, phones included
+  const intro = document.querySelector('.graph-intro');
   const fit = () => {
+    // desktop: the map fills the whole screen but is centred in the space right of the glass intro
+    // panel: the box runs past the right edge by the panel's width (hidden by the hero's overflow)
+    const home = box.parentElement;
+    const panel = !narrow.matches && getComputedStyle(intro).position === 'absolute' && intro.offsetParent
+      ? intro.getBoundingClientRect().right - home.getBoundingClientRect().left : 0;
+    box.style.right = panel ? -panel + 'px' : '';
     graph.width(box.clientWidth).height(box.clientHeight);
-    // desktop: fill the box (map is ~0.775·height wide at far=1, about 1.3:1)
     const w = box.clientWidth, h = box.clientHeight;
-    const far = narrow.matches ? 1.12 : Math.max(0.55, 0.775 * h / (0.92 * Math.min(w, h * 1.4)));
+    // fill the free space (map is ~0.775·height wide at far=1, about 1.3:1)
+    const free = w - 2 * panel;
+    const far = narrow.matches ? 1.12 : Math.max(0.55, 0.775 * h / (0.82 * Math.min(free, h * 1.4)));
     // flatter view on desktop: the map spreads wider than tall
     graph.cameraPosition(narrow.matches ? { x: 0, y: 430 * far, z: 570 * far } : { x: 0, y: 300 * far, z: 650 * far });
   };
   fit();
   narrow.addEventListener('change', fit);
   addEventListener('resize', fit);
+  // Glass intro panel: close it to see only the map, reopen it from the corner button
+  const toggleIntro = closed => { document.body.classList.toggle('intro-closed', closed); fit(); };
+  document.querySelector('.intro-close').addEventListener('click', () => toggleIntro(true));
+  document.querySelector('.intro-open').addEventListener('click', () => toggleIntro(false));
 
   // ── Keyboard / screen-reader list of every node (all of them, phones included)
   const list = document.getElementById('graph-list');
