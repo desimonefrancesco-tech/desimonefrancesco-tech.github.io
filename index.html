@@ -932,6 +932,15 @@
     .reveal { opacity: 1; transform: none; transition: none; }
   }
 </style>
+<style>
+  /* Neon accents: glowing orange lines and edges only (no glowing text or buttons) */
+  body[data-theme="dark"] nav { box-shadow: 0 1px 0 rgba(245,130,13,.45), 0 6px 24px -8px rgba(245,130,13,.35); }
+  body[data-theme="dark"] .graph-intro { box-shadow: 0 0 0 1px rgba(245,130,13,.3), 0 0 40px rgba(245,130,13,.12); }
+  body[data-theme="dark"] .side-card { border-color: rgba(245,130,13,.3); box-shadow: 0 0 22px rgba(245,130,13,.12); }
+  .timeline::before { width: 2px; background: var(--orange); box-shadow: 0 0 6px rgba(245,130,13,.9), 0 0 18px rgba(245,130,13,.5); }
+  .timeline-item::before { box-shadow: 0 0 0 1px var(--orange), 0 0 10px rgba(245,130,13,.8); }
+  body[data-theme="light"] .timeline::before { box-shadow: 0 0 6px rgba(245,130,13,.45); }
+</style>
 <script type="importmap">{ "imports": { "three": "https://esm.sh/three@0.187.0", "three/": "https://esm.sh/three@0.187.0/" } }</script>
 <script>
   // If the 3D libraries (esm.sh) fail or never draw, fall back to the 2D map
