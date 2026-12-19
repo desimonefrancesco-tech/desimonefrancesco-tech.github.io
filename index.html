@@ -35,7 +35,7 @@
 
   /* ── Theme tokens ───────────────────────────────────────── */
   body[data-theme="dark"] {
-    --bg:          #0B0B0C;
+    --bg:          #000000;
     --bg-elev:     rgba(255,255,255,0.035);
     --bg-elev-2:   rgba(255,255,255,0.06);
     --fg:          #F4F4F5;
@@ -192,7 +192,10 @@
     transition: opacity 700ms ease, visibility 700ms;
   }
   #splash.gone { opacity: 0; visibility: hidden; }
-  #splash-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  /* the tubes' lights tint the dark background brown: contrast crushes that glow to pure black
+     and keeps the bright tubes */
+  #splash-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none;
+    filter: brightness(0.9) contrast(1.7); }
   .splash-content, .splash-hint { z-index: 1; }
   /* everything on the entry screen is white: only the tubes carry the orange and blue */
   #splash .eyebrow, #splash h1, #splash h1 .accent { color: #fff; }
@@ -229,7 +232,7 @@
     color: #fff; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.3);
   }
   #splash.light { background: #fff; color: #0B0B0C; }
-  #splash.light #splash-canvas { filter: invert(1) hue-rotate(180deg); }
+  #splash.light #splash-canvas { filter: brightness(0.9) contrast(1.7) invert(1) hue-rotate(180deg); }
   #splash.light .eyebrow, #splash.light h1, #splash.light h1 .accent, #splash.light .splash-sub { color: #0B0B0C; text-shadow: none; }
   #splash.light .splash-hint { color: rgba(11,11,12,0.6); }
   #splash.light .splash-enter { background: rgba(255,255,255,0.6); color: #0B0B0C; border-color: rgba(11,11,12,0.2); }
@@ -376,6 +379,12 @@
     padding: 96px 32px 72px;
     border-top: 0.5px solid var(--border);
   }
+  /* text-heavy sections sit on a flat colour so the moving particles don't distract;
+     About fades into it from the map above */
+  body[data-theme="dark"]  { --bg-solid: #000000; }
+  body[data-theme="light"] { --bg-solid: #F6F6F7; }
+  section.content.solid { background: var(--bg-solid); }
+  #about.solid { background: linear-gradient(to bottom, transparent, var(--bg-solid) 160px); }
   .container { max-width: 1080px; margin: 0 auto; }
   section h2 {
     font-size: clamp(32px, 4vw, 48px);
@@ -855,6 +864,19 @@
     border: 1px solid rgba(245,130,13,0.4); letter-spacing: 0.04em;
   }
   a.portfolio-card { display: block; color: inherit; }
+  /* cover picture across the top of the card, edge to edge */
+  .pf-cover {
+    display: block; width: calc(100% + 56px); margin: -28px -28px 20px; height: 160px;
+    object-fit: cover; border-radius: 16px 16px 0 0; border-bottom: 0.5px solid var(--border);
+    /* toned down so the bright covers don't shout; full colour on hover */
+    filter: saturate(0.7) brightness(0.88); transition: filter 300ms ease;
+  }
+  .pf-cover.pale { filter: saturate(0.7) brightness(0.72) contrast(1.05); } /* mostly-white covers */
+  .portfolio-card:hover .pf-cover { filter: none; }
+  .portfolio-card:has(.pf-cover) .pf-badge { z-index: 1; background: rgba(0,0,0,0.7); backdrop-filter: blur(6px); }
+  .portfolio-card .num { font-size: 40px; }
+  /* two-column grid: cards without a cover start their text at the same height as those with one */
+  @media (min-width: 901px) { .portfolio-card:not(:has(.pf-cover)) { padding-top: 180px; } }
   [hidden] { display: none !important; }
   /* narrow windows and phones: name and tags first, the map under them */
   @media (max-width: 900px) {
@@ -1028,7 +1050,7 @@
 <button class="panel-close" id="panel-close" type="button" onclick="closePanel(true)" data-i18n="panel.back">↑ Torna alla mappa</button>
 
 <!-- ── About ─────────────────────────────────────────────────── -->
-<section class="content" id="about">
+<section class="content solid" id="about">
   <div class="container">
     <div class="about-layout">
       <div class="about-main reveal">
@@ -1061,7 +1083,7 @@
 </section>
 
 <!-- ── Experience ────────────────────────────────────────────── -->
-<section class="content" id="experience">
+<section class="content solid" id="experience">
   <div class="container">
     <span class="eyebrow" data-i18n="exp.eye">Percorso professionale</span>
     <h2 data-i18n="exp.title">Dove ho <span class="accent">applicato</span> le competenze.</h2>
@@ -1121,7 +1143,7 @@
 </section>
 
 <!-- ── Education ─────────────────────────────────────────────── -->
-<section class="content" id="education">
+<section class="content solid" id="education">
   <div class="container">
     <span class="eyebrow" data-i18n="edu.eye">Formazione</span>
     <h2 data-i18n="edu.title">Due discipline, <span class="accent">una visione</span>.</h2>
@@ -1165,6 +1187,7 @@
     <p class="intro" data-i18n="pf.intro">Hackathon, analisi finanziarie e lavori per le associazioni in cui sono attivo.</p>
     <div class="portfolio-grid">
       <div id="pf-bluewet" class="portfolio-card reveal">
+        <img class="pf-cover pale" src="assets/img/projects/bluewet.jpg" alt="BLUEWET, Team 2 — Hackathon Talenti@MO" loading="lazy" style="object-position: center 62%">
         <span class="pf-badge" data-i18n="pf.first">1° classificato</span>
         <div class="num">01</div>
         <h3>BLUEWET — Hackathon Talenti@MO</h3>
@@ -1172,6 +1195,7 @@
         <p data-i18n="pf.p1.desc">Unico economista in un team di 6: ho coordinato il lavoro e le scelte di analisi su mercato, competitor e pitch per BLUEWET (Sea the Change).</p>
       </div>
       <div id="pf-cyclemind" class="portfolio-card reveal">
+        <img class="pf-cover pale" src="assets/img/projects/cyclemind.jpg" alt="Logo CycleMind — Measure more. Impact less." loading="lazy" style="object-position: center">
         <span class="pf-badge" data-i18n="pf.second">2° classificato</span>
         <div class="num">02</div>
         <h3>CycleMind — Call4Ideas Hackathon</h3>
@@ -1179,6 +1203,7 @@
         <p data-i18n="pf.p2.desc">CFO-CMO in un team di 4: ricerca di mercato e business case per una piattaforma AI per l'analisi LCA (Life Cycle Assessment) di prodotto.</p>
       </div>
       <div id="pf-ma" class="portfolio-card reveal">
+        <img class="pf-cover" src="assets/img/projects/ma-doordash.jpg" alt="Copertina del report M&amp;A DoorDash–Instacart, SFC MoRe" loading="lazy" style="object-position: center 47%">
         <div class="num">03</div>
         <h3 data-i18n="pf.p3.title">Analisi M&amp;A: DoorDash–Instacart e Intesa–MPS</h3>
         <div class="pf-meta"><span>SFC MoRe</span><span>M&amp;A</span><span>Equity research</span></div>
@@ -1191,18 +1216,21 @@
         <p data-i18n="pf.p6.desc">Analisi di mercato, competitor e fattibilità commerciale di un prototipo ibrido da competizione, con presentazione ai giudici.</p>
       </div>
       <div id="pf-gambling" class="portfolio-card reveal">
+        <img class="pf-cover" src="assets/img/projects/gambling.jpg" alt="The Business of Gambling, UNIMORE" loading="lazy" style="object-position: center">
         <div class="num">05</div>
         <h3>The Business of Gambling</h3>
         <div class="pf-meta"><span>UNIMORE</span><span data-i18n="pf.p9.m">Presentazione in inglese</span><span>Policy</span></div>
         <p data-i18n="pf.p9.desc">Progetto di gruppo del primo anno: modello di business e strategia di prezzo dei casinò, tassazione e regolamentazione del gioco, costo sociale della ludopatia.</p>
       </div>
       <div id="pf-echosmic" class="portfolio-card reveal">
+        <img class="pf-cover" src="assets/img/projects/echosmic.jpg" alt="Logo Echosmic" loading="lazy" style="object-position: center 12%">
         <div class="num">06</div>
         <h3 data-i18n="pf.p10.title">Echosmic: business plan di una startup</h3>
         <div class="pf-meta"><span>Errevi System</span><span>CEO</span><span>Business plan</span></div>
         <p data-i18n="pf.p10.desc">Startup simulata durante il PCTO: un social musicale che fa incontrare musicisti e gestisce eventi. Mercato, modello di ricavi e investimento iniziale di 100.000 €, presentati a dipendenti dell'azienda nel ruolo di investitori.</p>
       </div>
       <div id="pf-stormy" class="portfolio-card reveal">
+        <img class="pf-cover" src="assets/img/projects/stormy.jpg" alt="Project work Stormy, IIS Blaise Pascal" loading="lazy" style="object-position: center">
         <div class="num">07</div>
         <h3 data-i18n="pf.p11.title">Stormy: social network</h3>
         <div class="pf-meta"><span>IIS Blaise Pascal</span><span>PHP · SQL</span><span>API · JSON</span></div>
@@ -1319,7 +1347,7 @@
 </div>
 
 <!-- ── Skills Stack ─────────────────────────────────────────── -->
-<section class="content" id="skills">
+<section class="content solid" id="skills">
   <div class="container">
     <span class="eyebrow">Skills Stack</span>
     <h2 data-i18n="skills.title">Lo stack <span class="accent">business</span> + <span class="accent">tecnico</span>.</h2>
