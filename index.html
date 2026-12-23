@@ -207,16 +207,27 @@
   #splash {
     position: fixed; inset: 0; z-index: 1000; background: #000; color: #fff;
     display: flex; align-items: center; justify-content: center; cursor: pointer;
-    transition: opacity 700ms ease, visibility 700ms;
+    transition: opacity 700ms ease, background-color 700ms ease;
   }
-  #splash.gone { opacity: 0; visibility: hidden; }
+  #splash.gone { background: transparent; pointer-events: none; }
+  #splash.gone.plain { opacity: 0; } /* nowhere to fly to, or reduced motion: just a fade */
+  #splash-canvas, #splash .eyebrow, .splash-sub, .splash-enter, .splash-hint { transition: opacity 300ms ease; }
+  #splash #splash-canvas { transition-duration: 700ms; }
+  #splash.gone :is(#splash-canvas, .eyebrow, .splash-sub, .splash-enter, .splash-hint) { opacity: 0; animation: none; }
+  /* the flying name and buttons land here */
+  body.entering :is(.graph-intro h1, #lang-toggle, #theme-toggle) { visibility: hidden; transition: none; }
+  body.entering #graph3d { animation: map-in 1100ms cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes map-in { from { opacity: 0; scale: 0.55; } }
   /* the tubes' lights tint the dark background brown: contrast crushes that glow to pure black
      and keeps the bright tubes */
   #splash-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none;
-    filter: brightness(0.9) contrast(1.7); }
+    filter: brightness(0.8) contrast(1.7); }
   .splash-content, .splash-hint { z-index: 1; }
-  /* everything on the entry screen is white: only the tubes carry the orange and blue */
-  #splash .eyebrow, #splash h1, #splash h1 .accent { color: #fff; }
+  /* white text, with the surname in orange as on the map page */
+  #splash .eyebrow, #splash h1 { color: #fff; }
+  #splash h1 .accent { color: var(--orange-lg); }
+  :is(#splash, .graph-intro) h1 .nw { display: inline-block; }
+  #splash .graph-particles { z-index: 0; }
   .splash-content { position: relative; text-align: center; padding: 0 24px; pointer-events: none; }
   .splash-content h1 {
     font-size: clamp(44px, 8vw, 104px); font-weight: 700; margin: 14px 0 12px; line-height: 1.02;
@@ -244,18 +255,20 @@
   @keyframes splash-pulse { 50% { opacity: 0.35; } }
   /* White version: the tubes canvas is inverted (black → white) and hue-rotated back,
      so orange stays orange and blue stays blue; the text turns navy */
-  .splash-mode {
-    position: absolute; top: 22px; right: 22px; z-index: 2; cursor: pointer;
+  .splash-tools { position: absolute; top: 22px; right: 22px; z-index: 2; display: flex; gap: 8px; }
+  .splash-tools button {
+    min-height: 44px; min-width: 44px; cursor: pointer; white-space: nowrap;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     font: 600 12px 'DM Sans', sans-serif; padding: 8px 14px; border-radius: 999px;
     color: #fff; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.3);
   }
   #splash.light { background: #fff; color: #0B0B0C; }
   #splash.light #splash-canvas { filter: brightness(0.9) contrast(1.7) invert(1) hue-rotate(180deg); }
-  #splash.light .eyebrow, #splash.light h1, #splash.light h1 .accent, #splash.light .splash-sub { color: #0B0B0C; text-shadow: none; }
+  #splash.light .eyebrow, #splash.light h1, #splash.light .splash-sub { color: #0B0B0C; text-shadow: none; }
   #splash.light .splash-hint { color: rgba(11,11,12,0.6); }
   #splash.light .splash-enter { background: rgba(255,255,255,0.6); color: #0B0B0C; border-color: rgba(11,11,12,0.2); }
   #splash.light .splash-enter:hover { border-color: #0B0B0C; }
-  #splash.light .splash-mode { color: #0B0B0C; background: rgba(11,11,12,0.05); border-color: rgba(11,11,12,0.25); }
+  #splash.light .splash-tools button { color: #0B0B0C; background: rgba(11,11,12,0.05); border-color: rgba(11,11,12,0.25); }
 
   /* Desktop: the map fills the whole first screen above the hint row; the intro sits on a
      glass panel over it, and can be closed to leave only the map */
@@ -380,8 +393,8 @@
   @property --beam { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
   @keyframes beam-spin { to { --beam: 360deg; } }
   /* only on the white elements: not on orange buttons, the map or the language cards */
-  .nav-tools .pill, .btn-secondary, .portfolio-card, .cert-card { position: relative; }
-  .nav-tools .pill::before, .btn-secondary::before, .portfolio-card::before, .cert-card::before {
+  .btn-secondary, .portfolio-card, .cert-card { position: relative; }
+  .btn-secondary::before, .portfolio-card::before, .cert-card::before {
     content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
     border-radius: inherit; padding: 2px;
     background: conic-gradient(from var(--beam), transparent 0 30%, var(--orange) 40%, #fff 50%, var(--blue) 60%, transparent 70%);
@@ -962,10 +975,13 @@
      in the site's orange / blue. "Esplora" fades it out onto the map home. ── -->
 <div id="splash" role="dialog" aria-label="Benvenuto">
   <canvas id="splash-canvas" aria-hidden="true"></canvas>
-  <button type="button" class="splash-mode" aria-label="Cambia sfondo">☀ Bianco</button>
+  <div class="splash-tools">
+    <button type="button" class="splash-lang" aria-label="Cambia lingua">IT</button>
+    <button type="button" class="splash-mode" aria-label="Cambia sfondo"><span>☀</span><span class="splash-word">Bianco</span></button>
+  </div>
   <div class="splash-content">
     <span class="eyebrow">Portfolio · CV</span>
-    <h1>Francesco <span class="accent nw">De Simone</span></h1>
+    <h1><span class="nw">Francesco</span> <span class="accent nw">De Simone</span></h1>
     <p class="splash-sub" data-i18n="splash.sub">Business, dati e AI: la mappa di quello che faccio.</p>
     <button type="button" class="btn btn-primary splash-enter" data-i18n="splash.enter">Esplora →</button>
   </div>
@@ -1035,7 +1051,7 @@
       <span id="lang-label">IT</span>
     </button>
     <button class="pill" id="theme-toggle" onclick="toggleTheme()" aria-label="Cambia tema">
-      <span id="theme-icon">☀️</span><span id="theme-label">Light</span>
+      <span id="theme-icon">☀</span><span id="theme-label">Bianco</span>
     </button>
     <button class="pill nav-toggle" id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
       <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1h16M1 7h16M1 13h16"/></svg>
@@ -1058,7 +1074,7 @@
       <span class="eyebrow">Portfolio</span>
       <button type="button" class="intro-close" data-i18n="home.introClose">✕ Solo mappa</button>
     </div>
-    <h1>Francesco <span class="accent nw">De Simone</span></h1>
+    <h1><span class="nw">Francesco</span> <span class="accent nw">De Simone</span></h1>
     <div class="hero-tags">
       <span class="hero-tag" data-i18n="hero.t1">Economia Aziendale e Management · UNIMORE '27</span>
       <span class="hero-tag" data-i18n="hero.t2">Diploma in Informatica</span>
@@ -1741,8 +1757,21 @@ if (startId) requestAnimationFrame(() => openPanel(startId, null, false, 'auto')
 /* ── Theme toggle ────────────────────────────────────────── */
 function setTheme(t) {
   document.body.dataset.theme = t;
-  document.getElementById('theme-icon').textContent = t === 'dark' ? '🌙' : '☀️';
-  document.getElementById('theme-label').textContent = t === 'dark' ? 'Dark' : 'Light';
+  labelTools();
+}
+// The top buttons, the same on the entry screen and in the menu bar: they name the colour you switch to
+function labelTools() {
+  const dark = document.body.dataset.theme === 'dark', en = document.body.dataset.lang === 'en';
+  const icon = dark ? '☀' : '☾', label = dark ? (en ? 'White' : 'Bianco') : (en ? 'Black' : 'Nero');
+  document.getElementById('theme-icon').textContent = icon;
+  document.getElementById('theme-label').textContent = label;
+  document.getElementById('lang-label').textContent = en ? 'EN' : 'IT';
+  const splash = document.getElementById('splash');
+  if (!splash) return;
+  splash.classList.toggle('light', !dark);
+  const [i, word] = splash.querySelectorAll('.splash-mode span');
+  i.textContent = icon; word.textContent = label;
+  splash.querySelector('.splash-lang').textContent = en ? 'EN' : 'IT';
 }
 function toggleTheme() {
   const next = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -1877,7 +1906,7 @@ function applyLang(lang) {
     a.href = lang === 'en' ? 'assets/cv-en.pdf' : 'assets/cv.pdf';
     a.download = lang === 'en' ? 'CV_FrancescoDeSimone_EN.pdf' : 'CV_FrancescoDeSimone.pdf';
   });
-  document.getElementById('lang-label').textContent = lang.toUpperCase();
+  labelTools();
 }
 function toggleLang() {
   const next = document.body.dataset.lang === 'it' ? 'en' : 'it';
@@ -1904,7 +1933,7 @@ if (localStorage.getItem('fds-lang') === 'en') applyLang('en');
     .then(m => {
       if (!splash.isConnected) return;
       app = m.default(document.getElementById('splash-canvas'), {
-        tubes: { colors: SETS[0][0], lights: { intensity: 200, colors: SETS[0][1] } },
+        tubes: { colors: SETS[0][0], lights: { intensity: 110, colors: SETS[0][1] } },
       });
     })
     .catch(() => {}); // no tubes: the dark screen, the name and the button still work
@@ -1915,21 +1944,48 @@ if (localStorage.getItem('fds-lang') === 'en') applyLang('en');
   });
   const enter = e => {
     e?.stopPropagation();
-    splash.classList.add('gone');
+    if (splash.classList.contains('gone')) return;
+    scrollTo({ top: 0, behavior: 'instant' });
     document.body.classList.remove('splash-on');
+    const words = [...splash.querySelectorAll('h1 .nw')], spots = [...document.querySelectorAll('.graph-intro h1 .nw')];
+    const fly = smooth === 'smooth' && spots[0].offsetWidth > 0;
+    const timing = { duration: 1000, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'forwards' };
+    if (fly) {
+      // the two buttons: position, size and colours, so the text is never stretched (measured first, then moved)
+      const btns = [['.splash-lang', '#lang-toggle'], ['.splash-mode', '#theme-toggle']].map(([a, b]) =>
+        [a, b].map(q => { const el = document.querySelector(q); return { el, r: el.getBoundingClientRect(), c: getComputedStyle(el) }; }));
+      const look = ({ r, c }) => ({ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px',
+        color: c.color, backgroundColor: c.backgroundColor, borderColor: c.borderColor });
+      const moves = btns.map(([from, to]) => [from.el, [look(from), look(to)]]);
+      moves.forEach(([el, frames]) => {
+        Object.assign(el.style, { position: 'fixed', boxSizing: 'border-box', padding: 0, minWidth: 0, minHeight: 0 });
+        el.animate(frames, timing);
+      });
+      if (!document.getElementById('theme-label').offsetWidth) {
+        const word = splash.querySelector('.splash-word');
+        word.style.overflow = 'hidden';
+        word.animate([{ width: word.offsetWidth + 'px', opacity: 1 }, { opacity: 0, offset: 0.5 }, { width: 0, marginLeft: '-6px', opacity: 0 }], timing);
+      }
+    }
+    if (fly) words.forEach((w, i) => {
+      const from = w.getBoundingClientRect(), to = spots[i].getBoundingClientRect();
+      const x = to.left + to.width / 2 - from.left - from.width / 2, y = to.top + to.height / 2 - from.top - from.height / 2;
+      w.animate({ transform: ['none', `translate(${x}px, ${y}px) scale(${to.width / from.width})`] }, timing);
+    });
+    splash.classList.add('gone'); splash.classList.toggle('plain', !fly);
+    document.body.classList.toggle('entering', fly);
     document.dispatchEvent(new Event('fds:enter')); // wakes the paused 3D map
-    setTimeout(() => { app?.dispose?.(); splash.remove(); }, 800);
+    setTimeout(() => {
+      app?.dispose?.();
+      const dots = splash.querySelector('.graph-particles');
+      if (dots) document.body.prepend(dots);
+      splash.remove(); document.body.classList.remove('entering');
+    }, 1150);
   };
   splash.querySelector('.splash-enter').addEventListener('click', enter);
-  // Black / white: the same choice as the site's theme button
-  const modeBtn = splash.querySelector('.splash-mode');
-  const setMode = light => {
-    splash.classList.toggle('light', light);
-    const en = document.body.dataset.lang === 'en';
-    modeBtn.textContent = light ? (en ? '☾ Black' : '☾ Nero') : (en ? '☀ White' : '☀ Bianco');
-  };
-  setMode(document.body.dataset.theme === 'light');
-  modeBtn.addEventListener('click', e => { e.stopPropagation(); toggleTheme(); setMode(document.body.dataset.theme === 'light'); });
+  // the same choices as in the menu bar; stopPropagation: a click elsewhere changes the tubes' colours
+  splash.querySelector('.splash-mode').addEventListener('click', e => { e.stopPropagation(); toggleTheme(); });
+  splash.querySelector('.splash-lang').addEventListener('click', e => { e.stopPropagation(); toggleLang(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && splash.isConnected) enter(); });
   splash.querySelector('.splash-enter').focus({ preventScroll: true });
 })();

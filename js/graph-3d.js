@@ -220,12 +220,15 @@ function init() {
   rings.push(...moonRings.map(([r]) => r));
   // The map runs only while it can be seen: paused behind the entry screen (two WebGL scenes at
   // once made the tubes stutter) and once you have scrolled past it
-  let onScreen = true;
+  let onScreen = true, drawn = false;
   const wake = () => {
+    if (!drawn) return;
     if (!onScreen || document.body.classList.contains('splash-on')) return graph.pauseAnimation();
     last = performance.now(); graph.resumeAnimation();
   };
-  wake();
+  // the first drawing takes ~350ms: done now, behind the entry screen, so the click on Esplora stays smooth
+  const firstDraw = () => { drawn = graph.renderer().info.render.frame > 0; drawn ? wake() : setTimeout(firstDraw, 100); };
+  setTimeout(firstDraw, 400);
   document.addEventListener('fds:enter', wake, { once: true });
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; wake(); }).observe(box);
   // ── Background particles: orange and blue dots drifting behind the whole page (fixed layer),
@@ -233,7 +236,9 @@ function init() {
   {
     const bg = document.createElement('canvas');
     bg.className = 'graph-particles'; bg.setAttribute('aria-hidden', 'true');
-    document.body.prepend(bg);
+    // on the entry screen they float over the tubes; it hands them back to the page when it closes
+    const tubes = document.getElementById('splash-canvas');
+    tubes ? tubes.after(bg) : document.body.prepend(bg);
     const ctx = bg.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2);
     let W = 0, H = 0, P = [];
     const size = () => {
@@ -266,8 +271,8 @@ function init() {
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
       }
     };
-    // hidden tab or entry screen still covering the page: draw nothing
-    const loop = () => { if (!document.hidden && !document.body.classList.contains('splash-on')) frame(); requestAnimationFrame(loop); };
+    // hidden tab: draw nothing
+    const loop = () => { if (!document.hidden) frame(); requestAnimationFrame(loop); };
     size(); new ResizeObserver(size).observe(bg);
     loop();
   }
