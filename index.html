@@ -209,14 +209,24 @@
     display: flex; align-items: center; justify-content: center; cursor: pointer;
     transition: opacity 700ms ease, background-color 700ms ease;
   }
-  #splash.gone { background: transparent; pointer-events: none; }
+  #splash.gone { pointer-events: none; }
+  /* blended, so its black (or white) disappears and only the trail, the name and the buttons stay over the page */
+  #splash.gone:not(.plain) { mix-blend-mode: screen; }
+  #splash.light.gone:not(.plain) { mix-blend-mode: multiply; }
+  /* soft edges: the turning canvas would show where it cuts the glow */
+  #splash.gone #splash-canvas { -webkit-mask: linear-gradient(to right, transparent, #000 22% 78%, transparent), linear-gradient(transparent, #000 22% 78%, transparent); -webkit-mask-composite: source-in;
+    mask: linear-gradient(to right, transparent, #000 22% 78%, transparent) intersect, linear-gradient(transparent, #000 22% 78%, transparent); }
   #splash.gone.plain { opacity: 0; } /* nowhere to fly to, or reduced motion: just a fade */
-  #splash-canvas, #splash .eyebrow, .splash-sub, .splash-enter, .splash-hint { transition: opacity 300ms ease; }
-  #splash #splash-canvas { transition-duration: 700ms; }
-  #splash.gone :is(#splash-canvas, .eyebrow, .splash-sub, .splash-enter, .splash-hint) { opacity: 0; animation: none; }
+  #splash .eyebrow, .splash-sub, .splash-enter, .splash-hint { transition: opacity 300ms ease; }
+  #splash.gone :is(.eyebrow, .splash-sub, .splash-enter, .splash-hint) { opacity: 0; animation: none; }
   /* the flying name and buttons land here */
   body.entering :is(.graph-intro h1, #lang-toggle, #theme-toggle) { visibility: hidden; transition: none; }
   body.entering #graph3d { animation: map-in 1100ms cubic-bezier(.2,.7,.2,1) both; }
+  body.entering :is(nav, .graph-intro) { animation: fade-in 700ms ease both; }
+  @keyframes fade-in { from { opacity: 0; } }
+  /* the ring around the logo lights up when the trail reaches it */
+  .ring-glow { position: absolute; border-radius: 50%; pointer-events: none; z-index: 2; opacity: 0;
+    box-shadow: 0 0 14px 3px #F5820D, 0 0 60px 18px rgba(245,130,13,.55), inset 0 0 22px 4px rgba(245,130,13,.8); }
   @keyframes map-in { from { opacity: 0; scale: 0.55; } }
   /* the tubes' lights tint the dark background brown: contrast crushes that glow to pure black
      and keeps the bright tubes */
@@ -1972,6 +1982,19 @@ if (localStorage.getItem('fds-lang') === 'en') applyLang('en');
       const x = to.left + to.width / 2 - from.left - from.width / 2, y = to.top + to.height / 2 - from.top - from.height / 2;
       w.animate({ transform: ['none', `translate(${x}px, ${y}px) scale(${to.width / from.width})`] }, timing);
     });
+    // the trail winds up into the ring around the logo, which lights up for a moment
+    const ring = fly && document.getElementById('graph3d').ring?.();
+    if (fly) document.getElementById('splash-canvas').animate(ring
+      ? [{ transform: 'none', opacity: 1 }, { opacity: 1, offset: 0.85 },
+         { transform: `translate(${ring.x - innerWidth / 2}px, ${ring.y - innerHeight / 2}px) rotate(150deg) scale(.05)`, opacity: 0 }]
+      : { opacity: [1, 0] }, { duration: 850, easing: 'cubic-bezier(.5,0,.6,.6)', fill: 'forwards' });
+    if (ring) {
+      const home = document.getElementById('home'), h = home.getBoundingClientRect(), glow = document.createElement('div');
+      glow.className = 'ring-glow';
+      Object.assign(glow.style, { left: ring.x - h.left - ring.r + 'px', top: ring.y - h.top - ring.r + 'px', width: 2 * ring.r + 'px', height: 2 * ring.r + 'px' });
+      home.append(glow);
+      glow.animate({ opacity: [0, 1, 0], scale: [0.9, 1.06, 1.15] }, { duration: 1100, delay: 680, easing: 'ease-out' }).onfinish = () => glow.remove();
+    }
     splash.classList.add('gone'); splash.classList.toggle('plain', !fly);
     document.body.classList.toggle('entering', fly);
     document.dispatchEvent(new Event('fds:enter')); // wakes the paused 3D map

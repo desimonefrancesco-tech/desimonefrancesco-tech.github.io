@@ -229,6 +229,12 @@ function init() {
   // the first drawing takes ~350ms: done now, behind the entry screen, so the click on Esplora stays smooth
   const firstDraw = () => { drawn = graph.renderer().info.render.frame > 0; drawn ? wake() : setTimeout(firstDraw, 100); };
   setTimeout(firstDraw, 400);
+  // where the ring around the logo is on screen (the light trail of the entry screen ends in it)
+  box.ring = () => {
+    const at = v => graph.graph2ScreenCoords(v.x, v.y, v.z), b = box.getBoundingClientRect();
+    const c = at(new THREE.Vector3()), e = at(new THREE.Vector3(76 * 196 / 512, 0, 0).applyQuaternion(graph.camera().quaternion));
+    return { x: b.left + c.x, y: b.top + c.y, r: Math.hypot(e.x - c.x, e.y - c.y) };
+  };
   document.addEventListener('fds:enter', wake, { once: true });
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; wake(); }).observe(box);
   // ── Background particles: orange and blue dots drifting behind the whole page (fixed layer),
