@@ -25,7 +25,7 @@ function init() {
   const all = [{ id: 'me', kind: 'me', label: 'Francesco De Simone', depth: 0, fx: 0, fy: 0, fz: 0 }];
   MAIN.forEach(([id, key, label]) => all.push({ id, kind: 'main', key, label, category: id, depth: 1 }));
   SUB.forEach(([id, label, category, content, href]) =>
-    all.push({ id, kind: 'sub', label, category, content, href, depth: 2 }));
+    all.push({ id, kind: 'sub', key: 'map.' + id, label, category, content, href, depth: 2 }));
   // Sections evenly spaced around me; each section's items evenly spaced around it.
   const byId = Object.fromEntries(all.map(n => [n.id, n]));
   MAIN.forEach(([cat], i) => {
@@ -218,11 +218,16 @@ function init() {
   const rings = [circle(ORBIT)];
   moonRings = MAIN.filter(([cat]) => SUB.some(s => s[2] === cat)).map(([cat]) => [circle(MOON), byId[cat]]);
   rings.push(...moonRings.map(([r]) => r));
-  // The map waits, paused, behind the entry screen (two WebGL scenes at once made the tubes stutter)
-  if (document.body.classList.contains('splash-on')) {
-    graph.pauseAnimation();
-    document.addEventListener('fds:enter', () => { last = performance.now(); graph.resumeAnimation(); }, { once: true });
-  }
+  // The map runs only while it can be seen: paused behind the entry screen (two WebGL scenes at
+  // once made the tubes stutter) and once you have scrolled past it
+  let onScreen = true;
+  const wake = () => {
+    if (!onScreen || document.body.classList.contains('splash-on')) return graph.pauseAnimation();
+    last = performance.now(); graph.resumeAnimation();
+  };
+  wake();
+  document.addEventListener('fds:enter', wake, { once: true });
+  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; wake(); }).observe(box);
   // ── Background particles: orange and blue dots drifting behind the whole page (fixed layer),
   // joined by faint lines when two come close (a slow "data" constellation)
   {
@@ -283,6 +288,7 @@ function init() {
   const controls = graph.controls();
   controls.autoRotate = false; // the orbits already turn the whole system
   controls.enableDamping = true;
+  graph.renderer().domElement.style.touchAction = 'pan-y'; // a finger moving up/down still scrolls the page
   // zoom: pinch, or Ctrl + wheel; a plain wheel still scrolls the page down to the sections
   controls.enableZoom = true;
   controls.minDistance = 90; controls.maxDistance = 1500;
@@ -300,6 +306,7 @@ function init() {
   box.after(zb);
   graph.renderer().shadowMap.enabled = false; // no shadows anywhere, phones included
   const intro = document.querySelector('.graph-intro');
+  let fitted = '';
   const fit = () => {
     // desktop: the map fills the whole screen but is centred in the space right of the glass intro
     // panel: the box runs past the right edge by the panel's width (hidden by the hero's overflow)
@@ -311,13 +318,15 @@ function init() {
     const w = box.clientWidth, h = box.clientHeight;
     // fill the free space (map is ~0.775·height wide at far=1, about 1.3:1)
     const free = w - 2 * panel;
-    const far = narrow.matches ? 1.12 : Math.max(0.55, 0.775 * h / (0.82 * Math.min(free, h * 1.4)));
+    fitted = w + 'x' + h;
+    const far = narrow.matches ? 1.3 : Math.max(0.55, 0.775 * h / (0.82 * Math.min(free, h * 1.4)));
     // flatter view on desktop: the map spreads wider than tall
     graph.cameraPosition(narrow.matches ? { x: 0, y: 430 * far, z: 570 * far } : { x: 0, y: 300 * far, z: 650 * far });
   };
   fit();
   narrow.addEventListener('change', fit);
-  addEventListener('resize', fit);
+  // phones fire resize when the address bar hides: refit only if the map's box really changed
+  addEventListener('resize', () => { if (fitted !== box.clientWidth + 'x' + box.clientHeight) fit(); });
   // Glass intro panel: close it to see only the map, reopen it from the corner button
   const toggleIntro = closed => { document.body.classList.toggle('intro-closed', closed); fit(); };
   document.querySelector('.intro-close').addEventListener('click', () => toggleIntro(true));

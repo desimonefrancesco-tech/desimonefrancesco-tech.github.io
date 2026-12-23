@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/threejs-components@0.0.19/build/cursors/tubes1.min.js">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
-<title>Francesco De Simone</title>
+<title>Francesco De Simone · Finance &amp; Strategy</title>
 <meta name="description" content="Francesco De Simone — Finance &amp; Strategy. Research Associate in SFC MoRe e R&amp;D Associate in JEMORE: equity research, M&amp;A e analisi di mercato. Economia Aziendale e Management, UNIMORE.">
 <meta name="author" content="Francesco De Simone">
 <meta name="theme-color" content="#000000">
@@ -47,7 +47,7 @@
     --bg-elev-2:   rgba(255,255,255,0.06);
     --fg:          #F4F4F5;
     --fg-2:        #A1A1AA;
-    --fg-3:        #71717A;
+    --fg-3:        #8A8A93;
     --border:      rgba(240,244,248,0.12);
     --border-2:    rgba(240,244,248,0.22);
     --orange:      #F5820D;
@@ -193,6 +193,10 @@
   body.mode-2d #graph3d, body.mode-2d .graph-hint-3d, body.mode-2d .graph-list { display: none; }
   /* ── Entry screen (always dark navy, the tubes glow on it) */
   body.splash-on { overflow: hidden; }
+  body.splash-on > :not(#splash) { visibility: hidden; } /* Tab and screen readers stay on the entry screen */
+  /* hints differ by input: mouse or finger */
+  @media (hover: none) { .mouse-only { display: none !important; } }
+  @media (hover: hover) { .touch-only { display: none !important; } }
   #splash {
     position: fixed; inset: 0; z-index: 1000; background: #000; color: #fff;
     display: flex; align-items: center; justify-content: center; cursor: pointer;
@@ -378,7 +382,7 @@
     -webkit-mask-composite: xor; mask-composite: exclude;
     animation: beam-spin 3s linear infinite;
   }
-  @media (prefers-reduced-motion: reduce) { *::before { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; } .splash-hint { display: none; } }
 
   /* ── Section base */
   section.content {
@@ -690,28 +694,25 @@
   /* ── Cert modal */
   .modal-backdrop {
     position: fixed; inset: 0; z-index: 200;
-    background: rgba(6, 13, 26, 0.65);
+    background: rgba(0, 0, 0, 0.65);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    display: flex; align-items: center; justify-content: center;
-    padding: 24px;
-    opacity: 0; pointer-events: none;
-    transition: opacity 240ms ease;
+    align-items: center; justify-content: center;
+    padding: 24px; border: 0; color: var(--fg);
+    width: 100%; height: 100%; max-width: none; max-height: none; overflow-y: auto;
   }
-  .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+  .modal-backdrop[open] { display: flex; animation: modal-in 240ms ease; }
+  @keyframes modal-in { from { opacity: 0; } }
   body[data-theme="light"] .modal-backdrop { background: rgba(11,11,12,0.35); }
   .modal {
     background: var(--bg);
     border: 0.5px solid var(--border-2);
     border-radius: 16px;
-    max-width: 560px; width: 100%;
+    max-width: 560px; width: 100%; margin: auto;
     padding: 36px;
     position: relative;
     box-shadow: 0 30px 60px rgba(0,0,0,0.4), 0 0 40px rgba(245,130,13,0.08);
-    transform: translateY(20px) scale(0.96);
-    transition: transform 320ms cubic-bezier(.25,.46,.45,.94);
   }
-  .modal-backdrop.open .modal { transform: none; }
   .modal-close {
     position: absolute; top: 16px; right: 16px;
     background: transparent; border: 0.5px solid var(--border-2);
@@ -807,7 +808,6 @@
     padding: 28px;
     position: relative; overflow: hidden;
     transition: all 280ms cubic-bezier(.25,.46,.45,.94);
-    cursor: pointer;
   }
   .portfolio-card:hover {
     border-color: var(--orange);
@@ -953,6 +953,12 @@
 </head>
 <body data-theme="light" data-lang="it">
 
+<script>
+  // Saved theme, otherwise the system's; set here so the page never flashes the other one
+  document.body.dataset.theme = localStorage.getItem('fds-theme') ||
+    (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script>
+
 <!-- ── Entry screen: neon tubes that follow the cursor (threejs-components "tubes" by Kevin Levron),
      in the site's orange / blue. "Esplora" fades it out onto the map home. ── -->
 <div id="splash" role="dialog" aria-label="Benvenuto">
@@ -964,7 +970,8 @@
     <p class="splash-sub" data-i18n="splash.sub">Business, dati e AI: la mappa di quello che faccio.</p>
     <button type="button" class="btn btn-primary splash-enter" data-i18n="splash.enter">Esplora →</button>
   </div>
-  <p class="splash-hint" data-i18n="splash.hint">Muovi il mouse · clicca per cambiare i colori</p>
+  <p class="splash-hint mouse-only" data-i18n="splash.hint">Muovi il mouse · clicca per cambiare i colori</p>
+  <p class="splash-hint touch-only" data-i18n="splash.hintTouch">Tocca per cambiare i colori</p>
 </div>
 <script>
   // A link straight to a section (#contact…) skips the entry screen
@@ -1033,6 +1040,7 @@
   </div>
 </nav>
 
+<main>
 <!-- ── Hero ──────────────────────────────────────────────────── -->
 <section class="graph-home" id="home">
   <svg id="graph" aria-label="Mappa del portfolio: clicca un nodo per aprire la sezione"></svg>
@@ -1059,7 +1067,8 @@
       <a href="#contact" class="btn btn-secondary" data-i18n="nav.contact">Contatti</a>
     </div>
   </div>
-  <p class="graph-hint graph-hint-3d" data-i18n="home.hint3d">Trascina per ruotare · +/− o Ctrl + rotella per lo zoom · clicca un nodo per andare alla sezione · scorri per vedere tutto</p>
+  <p class="graph-hint graph-hint-3d touch-only" data-i18n="home.hintTouch">Trascina di lato per ruotare · pizzica per lo zoom · tocca un nodo per andare alla sezione</p>
+  <p class="graph-hint graph-hint-3d mouse-only" data-i18n="home.hint3d">Trascina per ruotare · +/− o Ctrl + rotella per lo zoom · clicca un nodo per andare alla sezione · scorri per vedere tutto</p>
   <p class="graph-hint graph-hint-2d" data-i18n="home.hint">Clicca un nodo per aprire la sezione · trascinali per spostarli</p>
 </section>
 
@@ -1347,9 +1356,9 @@
 </section>
 
 <!-- ── Cert Modal ────────────────────────────────────────── -->
-<div class="modal-backdrop" id="cert-modal" onclick="if(event.target===this)closeCertModal()">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
-    <button class="modal-close" onclick="closeCertModal()" aria-label="Chiudi">✕</button>
+<dialog class="modal-backdrop" id="cert-modal" aria-labelledby="m-title" onclick="if(event.target===this)this.close()" onclose="document.body.style.overflow=''">
+  <div class="modal">
+    <button class="modal-close" onclick="this.closest('dialog').close()" aria-label="Chiudi">✕</button>
     <div class="m-issuer" id="m-issuer"></div>
     <h3 id="m-title"></h3>
     <span class="m-date" id="m-date"></span>
@@ -1360,7 +1369,7 @@
     </a>
     <div class="m-id" id="m-idrow">ID <code id="m-credid"></code></div>
   </div>
-</div>
+</dialog>
 
 <!-- ── Skills Stack ─────────────────────────────────────────── -->
 <section class="content solid" id="skills">
@@ -1492,6 +1501,8 @@
   </div>
 </section>
 
+</main>
+
 <script src="js/graph-data.js"></script>
 <script>
 /* ?mode=2d keeps the flat map; without WebGL the site falls back to it too. */
@@ -1513,7 +1524,7 @@ document.body.classList.add('mode-' + GRAPH_MODE);
   const nodes = [{ id: 'me', kind: 'me', x: 0, y: 0, vx: 0, vy: 0 }];
   MAIN.forEach(([id, key, label]) => nodes.push({ id, kind: 'main', key, label, panel: id }));
   SUB.forEach(([id, label, parent, target, href]) =>
-    nodes.push({ id, kind: 'sub', label, parent, panel: parent, target, href }));
+    nodes.push({ id, kind: 'sub', key: 'map.' + id, label, parent, panel: parent, target, href }));
   const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
   const links = [
     ...MAIN.map(([id]) => ['me', id, 'main']),
@@ -1741,13 +1752,11 @@ const EN = {
   'nav.about': 'About', 'nav.experience': 'Experience', 'nav.education': 'Education',
   'nav.portfolio': 'Projects', 'nav.certs': 'Certifications', 'nav.skills': 'Skills',
   'nav.languages': 'Languages', 'nav.contact': 'Contact',
-  'hero.title1': 'I translate', 'hero.title2': 'data and technology',
-  'hero.title3': 'into business decisions.',
   'hero.t1': "Business Economics & Management · UNIMORE '27",
   'hero.t2': 'High School Diploma in Computer Science',
   'hero.t3': 'Equity Research & Corporate Finance · SFC MoRe',
   'hero.t4': 'R&D Associate · JEMORE',
-  'hero.cta1': 'My journey →', 'hero.cta2': 'See projects', 'hero.cta3': '↓ Download CV',
+  'hero.cta3': '↓ Download CV',
   'about.eye': 'About',
   'about.title': 'A <span class="accent">hybrid</span> profile,<br>as a <span class="accent">feature</span> not a compromise.',
   'about.body1': 'I study <strong>Business Economics & Management</strong> at UNIMORE after a high school diploma in <strong class="hl">Computer Science</strong>: I can read both a <strong>balance sheet</strong> and a <strong>dataset</strong>, and I work where the two meet.',
@@ -1835,6 +1844,11 @@ const EN = {
   'footer.contact': 'Contact', 'contact.title': "Let's talk.",
   'home.hint': 'Click a node to open the section · drag them around',
   'home.hint3d': 'Drag to rotate · +/− or Ctrl + wheel to zoom · click a node to jump to its section · scroll to see everything',
+  'home.hintTouch': 'Drag sideways to rotate · pinch to zoom · tap a node to jump to its section',
+  'splash.hintTouch': 'Tap to change the colours',
+  'map.ab-profile': 'Business + Computer Science', 'map.ab-hack': 'Hackathons 1st · 2nd',
+  'map.ab-interests': 'Interests', 'map.ab-stage': 'Looking for an internship',
+  'map.bluewet': 'BLUEWET · 1st', 'map.cyclemind': 'CycleMind · 2nd', 'map.meta': 'Metamorphosis',
   'home.introOpen': '☰ Show profile',
   'home.introClose': '✕ Map only',
   'splash.sub': 'Business, data and AI: a map of what I do.',
@@ -1868,7 +1882,7 @@ function toggleLang() {
 }
 
 /* ── Restore prefs ──────────────────────────────────────── */
-if (localStorage.getItem('fds-theme') === 'dark') setTheme('dark');
+setTheme(document.body.dataset.theme);
 if (localStorage.getItem('fds-lang') === 'en') applyLang('en');
 
 /* ── Entry screen: tubes in the brand colours; a click picks the next orange/blue mix ── */
@@ -1882,7 +1896,7 @@ if (localStorage.getItem('fds-lang') === 'en') applyLang('en');
     [['#E06A00', '#FFFFFF', '#FF9A3C'], ['#FF9A3C', '#D4D4D8', '#F5820D', '#FFFFFF']],
   ];
   let app, set = 0;
-  import('https://cdn.jsdelivr.net/npm/threejs-components@0.0.19/build/cursors/tubes1.min.js')
+  if (smooth === 'smooth') import('https://cdn.jsdelivr.net/npm/threejs-components@0.0.19/build/cursors/tubes1.min.js')
     .then(m => {
       if (!splash.isConnected) return;
       app = m.default(document.getElementById('splash-canvas'), {
@@ -1903,15 +1917,15 @@ if (localStorage.getItem('fds-lang') === 'en') applyLang('en');
     setTimeout(() => { app?.dispose?.(); splash.remove(); }, 800);
   };
   splash.querySelector('.splash-enter').addEventListener('click', enter);
-  // Black / white: starts from the site's saved theme, otherwise from the system's
+  // Black / white: the same choice as the site's theme button
   const modeBtn = splash.querySelector('.splash-mode');
   const setMode = light => {
     splash.classList.toggle('light', light);
-    modeBtn.textContent = light ? '☾ Nero' : '☀ Bianco';
+    const en = document.body.dataset.lang === 'en';
+    modeBtn.textContent = light ? (en ? '☾ Black' : '☾ Nero') : (en ? '☀ White' : '☀ Bianco');
   };
-  const saved = localStorage.getItem('fds-theme');
-  setMode(saved ? saved === 'light' : !matchMedia('(prefers-color-scheme: dark)').matches);
-  modeBtn.addEventListener('click', e => { e.stopPropagation(); setMode(!splash.classList.contains('light')); });
+  setMode(document.body.dataset.theme === 'light');
+  modeBtn.addEventListener('click', e => { e.stopPropagation(); toggleTheme(); setMode(document.body.dataset.theme === 'light'); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && splash.isConnected) enter(); });
   splash.querySelector('.splash-enter').focus({ preventScroll: true });
 })();
@@ -2049,13 +2063,8 @@ function openCertModal(certId) {
   document.getElementById('m-link').href = data.link;
   document.getElementById('m-credid').textContent = data.id || '';
   document.getElementById('m-idrow').hidden = !data.id;
-  document.getElementById('cert-modal').classList.add('open');
+  document.getElementById('cert-modal').showModal();
   document.body.style.overflow = 'hidden';
-  document.querySelector('.modal-close').focus();
-}
-function closeCertModal() {
-  document.getElementById('cert-modal').classList.remove('open');
-  document.body.style.overflow = '';
 }
 document.querySelectorAll('.cert-card[data-cert]').forEach(card => {
   card.addEventListener('click', () => openCertModal(card.dataset.cert));
@@ -2065,8 +2074,8 @@ document.querySelectorAll('.cert-card[data-cert]').forEach(card => {
 });
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
-  if (document.getElementById('cert-modal').classList.contains('open')) closeCertModal();
-  else if (document.body.classList.contains('scrolled')) closePanel(true);
+  // an open certificate closes by itself (native dialog)
+  if (!document.getElementById('cert-modal').open && document.body.classList.contains('scrolled')) closePanel(true);
 });
 
 /* ── Reveal on scroll ───────────────────────────────────── */
