@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio · Francesco De Simone</title>
+<meta name="description" content="Progetti, esperienze, studi e certificazioni di Francesco De Simone.">
+<link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="pagina.css">
+</head>
+<body>
+<script src="js/pagina.js"></script>
+<script src="js/schede.js"></script>
+<header>
+  <a id="back" href="index.html"></a>
+  <button type="button" id="lang">IT</button>
+</header>
+<main id="main"></main>
+<script>
+  // shortcut: one page draws every entry, so link previews all show the same title; make static pages if entries get shared one by one
+  const id = new URLSearchParams(location.search).get('id');
+  const entry = Object.hasOwn(SCHEDE, id) && SCHEDE[id];
+  if (!entry) location.replace('index.html');
+  const skills = SKILLS.filter(s => s.from.includes(id));
+  function render() {
+    if (!entry) return;
+    const type = TYPES[entry.type], back = document.getElementById('back');
+    back.textContent = '← ' + t(type);
+    back.href = 'index.html#' + type[2];
+    document.title = t(entry.title) + ' · Francesco De Simone';
+    const links = [...(entry.links || []), ...(entry.verify ? [[['Verifica credenziale ↗', 'Verify credential ↗'], entry.verify]] : [])];
+    document.getElementById('main').innerHTML = `
+      <h1>${t(entry.title)}</h1>
+      <p class="meta">${t(entry.meta)}</p>
+      <p class="lead">${t(entry.lead)}</p>
+      ${links.map(([label, url]) => `<a class="button" href="${url}" target="_blank" rel="noopener">${t(label)}</a>`).join('')}
+      ${entry.img ? `<img class="cover" src="${entry.img}" alt="">` : ''}
+      ${entry.facts ? `<dl class="facts">${entry.facts.map(([it, eng, dIt, dEn]) => `<div><dt>${t([dIt, dEn])}</dt><dd>${t([it, eng])}</dd></div>`).join('')}</dl>` : ''}
+      ${entry.body.map(([title, text]) => `<section><h2>${t(title)}</h2><p>${t(text)}</p></section>`).join('')}
+      <section><h2>${t(['Competenze usate', 'Skills used'])}</h2>
+        <ul class="chips">${skills.map(s => `<li>${t(s.name)}</li>`).join('')}</ul></section>`;
+  }
+</script>
+</body>
+</html>

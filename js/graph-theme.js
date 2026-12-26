@@ -36,3 +36,5 @@ export const THEMES = {
     orbit: '#111111',
   },
 };
+// phones get one 3D object behind the whole page (same condition in scenes.css)
+export const PHONE = matchMedia('(max-width: 600px), (max-width: 950px) and (pointer: coarse)').matches;

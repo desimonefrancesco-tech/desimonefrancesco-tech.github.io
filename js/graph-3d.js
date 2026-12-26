@@ -6,7 +6,7 @@ import * as THREE from 'three';
 // ?bundle: one file instead of ~40 small dependency requests
 import ForceGraph3D from 'https://esm.sh/3d-force-graph@1.81.0?bundle&external=three';
 import SpriteText from 'https://esm.sh/three-spritetext@1.10.0?external=three';
-import { THEMES } from './graph-theme.js';
+import { THEMES, PHONE } from './graph-theme.js';
 
 if (document.body.classList.contains('mode-3d')) init();
 
@@ -167,8 +167,7 @@ function init() {
     if (n.kind === 'me') return openPanel('about', null, true);
     if (n.href) return n.href.startsWith('http') ? window.open(n.href, '_blank', 'noopener') : (location.href = n.href);
     const cert = n.category === 'certs' && n.content && n.content.match(/data-cert="([^"]+)"/);
-    const certLink = cert && typeof CERT_DATA !== 'undefined' && CERT_DATA[cert[1]] && CERT_DATA[cert[1]].link;
-    if (certLink) return window.open(certLink, '_blank', 'noopener');
+    if (cert) return void (location.href = 'scheda.html?id=' + cert[1]);
     openPanel(n.kind === 'main' ? n.id : n.category, n.content, true);
   }
 
@@ -223,7 +222,7 @@ function init() {
   let onScreen = true, drawn = false;
   const wake = () => {
     if (!drawn) return;
-    if (!onScreen || document.body.classList.contains('splash-on')) return graph.pauseAnimation();
+    if (!onScreen || box.style.opacity === '0' || document.body.classList.contains('splash-on')) return graph.pauseAnimation();
     last = performance.now(); graph.resumeAnimation();
   };
   // the first drawing takes ~350ms: done now, behind the entry screen, so the click on Esplora stays smooth
@@ -235,11 +234,31 @@ function init() {
     const c = at(new THREE.Vector3()), e = at(new THREE.Vector3(76 * 196 / 512, 0, 0).applyQuaternion(graph.camera().quaternion));
     return { x: b.left + c.x, y: b.top + c.y, r: Math.hypot(e.x - c.x, e.y - c.y) };
   };
+  // the map as lines in pixels inside its box: js/scenes.js takes them apart when you scroll
+  box.map = () => {
+    const at = (x, y, z) => { const p = graph.graph2ScreenCoords(x, y, z); return [p.x, p.y, 0]; }, b = box.getBoundingClientRect(), ring = box.ring(), out = [];
+    const side = new THREE.Vector3(1, 0, 0).applyQuaternion(graph.camera().quaternion), pos = Object.fromEntries(nodes.map(n => [n.id, at(n.x, n.y, n.z)]));
+    const size = (n, r) => at(n.x + side.x * r, n.y + side.y * r, n.z + side.z * r)[0] - pos[n.id][0];
+    for (const l of links) {
+      const a = byId[idOf(l.source)], z = byId[idOf(l.target)], cross = l.kind === 'cross';
+      out.push({ a: pos[a.id], b: pos[z.id], o: l.kind === 'main' ? 1 : 0, l: cross ? 0.15 : 0.5, r1: cross ? 0 : size(z, z.kind === 'main' ? 6 : 3.4) });
+    }
+    const loop = (n, point, look) => { for (let i = 0; i < n; i++) out.push({ a: point(i / n * Math.PI * 2), b: point((i + 1) / n * Math.PI * 2), ...look }); };
+    loop(96, q => at(Math.cos(q) * ORBIT, 0, Math.sin(q) * ORBIT), { o: 0, l: 0.4 });
+    moonRings.forEach(([, m]) => loop(48, q => at(m.x + Math.cos(q) * MOON, 0, m.z + Math.sin(q) * MOON), { o: 0, l: 0.4 }));
+    loop(64, q => [ring.x - b.left + Math.cos(q) * ring.r, ring.y - b.top + Math.sin(q) * ring.r, 0], { o: 1, l: 1 });
+    return out;
+  };
+  box.node = id => { // where a planet is inside the box, and how big it looks
+    const n = byId[id], side = new THREE.Vector3(6, 0, 0).applyQuaternion(graph.camera().quaternion), p = graph.graph2ScreenCoords(n.x, n.y, n.z), q = graph.graph2ScreenCoords(n.x + side.x, n.y + side.y, n.z + side.z);
+    return { x: p.x, y: p.y, r: Math.hypot(q.x - p.x, q.y - p.y) };
+  };
+  box.wake = wake; // js/scenes.js: once the map has come apart its own drawing rests
   document.addEventListener('fds:enter', wake, { once: true });
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; wake(); }).observe(box);
   // ── Background particles: orange and blue dots drifting behind the whole page (fixed layer),
-  // joined by faint lines when two come close (a slow "data" constellation)
-  {
+  // joined by faint lines when two come close (a slow "data" constellation). Not on phones: one moving thing is enough
+  if (!PHONE) {
     const bg = document.createElement('canvas');
     bg.className = 'graph-particles'; bg.setAttribute('aria-hidden', 'true');
     // on the entry screen they float over the tubes; it hands them back to the page when it closes

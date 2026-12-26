@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://esm.sh" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/threejs-components@0.0.19/build/cursors/tubes1.min.js">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@1&display=swap">
 <title>Francesco De Simone · Finance &amp; Strategy</title>
 <meta name="description" content="Francesco De Simone — Finance &amp; Strategy. Research Associate in SFC MoRe e R&amp;D Associate in JEMORE: equity research, M&amp;A e analisi di mercato. Economia Aziendale e Management, UNIMORE.">
 <meta name="author" content="Francesco De Simone">
@@ -159,7 +159,7 @@
   .graph-intro a { pointer-events: auto; }
   .graph-intro .eyebrow { display: block; }
   .graph-intro h1 { font-size: clamp(38px, 5vw, 66px); font-weight: 700; margin: 14px 0 22px; }
-  .graph-intro h1 .accent { color: var(--orange-lg); }
+  .graph-intro h1 .surname { color: var(--orange-lg); }
   .graph-hint {
     position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
     margin: 0; pointer-events: none; text-align: center; width: max-content; max-width: 90vw;
@@ -235,7 +235,7 @@
   .splash-content, .splash-hint { z-index: 1; }
   /* white text, with the surname in orange as on the map page */
   #splash .eyebrow, #splash h1 { color: #fff; }
-  #splash h1 .accent { color: var(--orange-lg); }
+  #splash h1 .surname { color: var(--orange-lg); }
   :is(#splash, .graph-intro) h1 .nw { display: inline-block; }
   #splash .graph-particles { z-index: 0; }
   .splash-content { position: relative; text-align: center; padding: 0 24px; pointer-events: none; }
@@ -351,6 +351,11 @@
   }
   .flash { animation: flash 1.8s ease; border-radius: 12px; }
   .contact-links { display: flex; flex-wrap: wrap; gap: 12px; }
+  /* ── Shapes made of nodes: beside the title, above it on small screens */
+  .contact-art { display: block; width: calc(100% + 64px); margin: 0 -32px; height: clamp(260px, 40vh, 420px); }
+  #contact { padding: 24px 32px 32px; text-align: center; overflow: hidden; }
+  #contact .container > :is(.eyebrow, h2, p) { margin-left: auto; margin-right: auto; }
+  #contact .contact-links { justify-content: center; }
   .contact-place { color: var(--fg-3); font-size: 14px; margin-top: 24px; }
   .hero-tags {
     display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px;
@@ -449,11 +454,11 @@
     display: grid; grid-template-columns: 1.45fr 1fr; gap: 60px;
     align-items: start;
   }
-      .about-main .eyebrow {
+      .about-head .eyebrow {
         display: block;
         margin-bottom: 24px;
       }
-  .about-main h2 {
+  .about-head h2 {
     font-size: clamp(34px, 4vw, 50px);
     line-height: 1.1;
     margin-bottom: 36px;
@@ -711,112 +716,6 @@
   .cert-card:hover .cert-details { gap: 10px; }
   .certs-all-btn { margin-top: 28px; }
 
-  /* ── Cert modal */
-  .modal-backdrop {
-    position: fixed; inset: 0; z-index: 200;
-    background: rgba(0, 0, 0, 0.65);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    align-items: center; justify-content: center;
-    padding: 24px; border: 0; color: var(--fg);
-    width: 100%; height: 100%; max-width: none; max-height: none; overflow-y: auto;
-  }
-  .modal-backdrop[open] { display: flex; animation: modal-in 240ms ease; }
-  @keyframes modal-in { from { opacity: 0; } }
-  body[data-theme="light"] .modal-backdrop { background: rgba(11,11,12,0.35); }
-  .modal {
-    background: var(--bg);
-    border: 0.5px solid var(--border-2);
-    border-radius: 16px;
-    max-width: 560px; width: 100%; margin: auto;
-    padding: 36px;
-    position: relative;
-    box-shadow: 0 30px 60px rgba(0,0,0,0.4), 0 0 40px rgba(245,130,13,0.08);
-  }
-  .modal-close {
-    position: absolute; top: 16px; right: 16px;
-    background: transparent; border: 0.5px solid var(--border-2);
-    color: var(--fg-2);
-    width: 32px; height: 32px; border-radius: 50%;
-    cursor: pointer; font-size: 16px; line-height: 1;
-    display: flex; align-items: center; justify-content: center;
-    transition: all 180ms ease;
-  }
-  .modal-close:hover { color: var(--orange); border-color: var(--orange); }
-  .modal .m-issuer {
-    font-family: 'JetBrains Mono', monospace; font-size: 11px;
-    color: var(--orange-ink); letter-spacing: 0.12em; text-transform: uppercase;
-    font-weight: 700;
-    margin-bottom: 14px;
-  }
-  .modal h3 {
-    font-size: 28px; line-height: 1.15;
-    margin: 0 0 8px 0;
-  }
-  .modal .m-date {
-    font-family: 'JetBrains Mono', monospace; font-size: 13px;
-    color: var(--fg-2); margin-bottom: 24px;
-    display: block;
-  }
-  .modal .m-section {
-    margin: 22px 0 0;
-    font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
-    text-transform: uppercase; color: var(--fg-3);
-  }
-  .modal .m-desc {
-    color: var(--fg-2); font-size: 14px; line-height: 1.65;
-    margin: 8px 0 0;
-  }
-  .modal .m-skills {
-    display: flex; flex-wrap: wrap; gap: 8px;
-    margin: 8px 0 0;
-  }
-  .modal .m-skills span {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px; font-weight: 500;
-    padding: 5px 11px; border-radius: 6px;
-    background: rgba(245,130,13,0.08);
-    color: var(--orange-ink);
-    border: 1px solid rgba(245,130,13,0.4);
-  }
-  body[data-theme="light"] .modal .m-skills span {
-    background: rgba(245,130,13,0.08);
-    border-color: rgba(245,130,13,0.45);
-  }
-  .modal .m-link {
-    display: inline-flex; align-items: center; gap: 8px;
-    margin-top: 28px;
-    color: #0B0B0C; font-weight: 700;
-    font-size: 13px;
-    padding: 12px 22px; border-radius: 10px;
-    background: var(--orange);
-    border: none;
-    transition: all 200ms ease;
-    box-shadow: 0 2px 8px rgba(245,130,13,0.3);
-  }
-  .modal .m-link:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 0 18px rgba(245,130,13,0.45), 0 4px 12px rgba(245,130,13,0.32);
-    color: #0B0B0C;
-  }
-  .modal .m-id {
-    display: flex; align-items: center; gap: 10px;
-    margin-top: 22px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px; color: var(--fg-3);
-    letter-spacing: 0.08em; text-transform: uppercase;
-  }
-  .modal .m-id code {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    padding: 3px 9px; border-radius: 4px;
-    background: var(--bg-elev);
-    border: 0.5px solid var(--border-2);
-    color: var(--fg);
-    letter-spacing: 0.04em; text-transform: none;
-    font-weight: 500;
-  }
-
   /* ── Portfolio */
   .portfolio-grid {
     display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
@@ -875,12 +774,17 @@
     color: var(--fg-2); font-size: 14px;
     line-height: 1.6; margin: 0 0 16px 0;
   }
-  .portfolio-card .pf-link {
+  .cover-link { color: inherit; }
+  .cover-link::after { content: ''; position: absolute; inset: 0; z-index: 2; } /* the whole block is clickable */
+  .cover-link:focus-visible { outline: none; }
+  .cover-link:focus-visible::after { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 16px; }
+  .pf-link {
     color: var(--orange-ink); font-size: 13px; font-weight: 600;
     display: inline-flex; align-items: center; gap: 4px;
     transition: gap 200ms ease;
   }
-  .portfolio-card:hover .pf-link { gap: 10px; }
+  :is(.portfolio-card, .timeline-item):hover .pf-link { gap: 10px; }
+  .timeline-item .pf-link { margin-top: 8px; }
 
   /* ── Project badges */
   .pf-badge {
@@ -957,13 +861,13 @@
 <style>
   /* Neon accents: glowing orange lines and edges only (no glowing text or buttons) */
   body[data-theme="dark"] nav { box-shadow: 0 1px 0 rgba(245,130,13,.45), 0 6px 24px -8px rgba(245,130,13,.35); }
-  body[data-theme="dark"] .graph-intro { box-shadow: 0 0 0 1px rgba(245,130,13,.3), 0 0 40px rgba(245,130,13,.12); }
+  @media (min-width: 901px) { body[data-theme="dark"] .graph-intro { box-shadow: 0 0 0 1px rgba(245,130,13,.3), 0 0 40px rgba(245,130,13,.12); } }
   body[data-theme="dark"] .side-card { border-color: rgba(245,130,13,.3); box-shadow: 0 0 22px rgba(245,130,13,.12); }
   .timeline::before { width: 2px; background: var(--orange); box-shadow: 0 0 6px rgba(245,130,13,.9), 0 0 18px rgba(245,130,13,.5); }
   .timeline-item::before { box-shadow: 0 0 0 1px var(--orange), 0 0 10px rgba(245,130,13,.8); }
   body[data-theme="light"] .timeline::before { box-shadow: 0 0 6px rgba(245,130,13,.45); }
 </style>
-<script type="importmap">{ "imports": { "three": "https://esm.sh/three@0.187.0", "three/": "https://esm.sh/three@0.187.0/" } }</script>
+<script type="importmap">{ "imports": { "three": "https://esm.sh/three@0.187.0", "three/webgpu": "./js/no-webgpu.js", "three/": "https://esm.sh/three@0.187.0/" } }</script>
 <script>
   // If the 3D libraries (esm.sh) fail or never draw, fall back to the 2D map
   function toFlat() { if (!/mode=2d/.test(location.search)) location.replace(location.pathname + '?mode=2d' + location.hash); }
@@ -972,6 +876,7 @@
   }, 8000));
 </script>
 <script type="module" src="js/graph-3d.js" onerror="toFlat()"></script>
+<link rel="stylesheet" href="scenes.css">
 </head>
 <body data-theme="light" data-lang="it">
 
@@ -990,8 +895,8 @@
     <button type="button" class="splash-mode" aria-label="Cambia sfondo"><span>☀</span><span class="splash-word">Bianco</span></button>
   </div>
   <div class="splash-content">
-    <span class="eyebrow">Portfolio · CV</span>
-    <h1><span class="nw">Francesco</span> <span class="accent nw">De Simone</span></h1>
+    <span class="eyebrow kicker">Portfolio</span>
+    <h1><span class="nw">Francesco</span> <span class="surname nw">De Simone</span></h1>
     <p class="splash-sub" data-i18n="splash.sub">Business, dati e AI: la mappa di quello che faccio.</p>
     <button type="button" class="btn btn-primary splash-enter" data-i18n="splash.enter">Esplora →</button>
   </div>
@@ -1073,7 +978,7 @@
 <!-- ── Hero ──────────────────────────────────────────────────── -->
 <section class="graph-home" id="home">
   <svg id="graph" aria-label="Mappa del portfolio: clicca un nodo per aprire la sezione"></svg>
-  <div id="graph3d" aria-hidden="true"></div>
+  <div id="graph3d" data-scene="map" aria-hidden="true"></div>
   <div id="graph-list" class="graph-list" role="navigation" aria-label="Mappa del portfolio">
     <h2 data-i18n="home.list">Tutte le voci della mappa</h2>
     <ul></ul>
@@ -1081,10 +986,10 @@
   <button type="button" class="intro-open" data-i18n="home.introOpen">☰ Mostra profilo</button>
   <div class="graph-intro">
     <div class="intro-top">
-      <span class="eyebrow">Portfolio</span>
+      <span class="eyebrow kicker">Portfolio</span>
       <button type="button" class="intro-close" data-i18n="home.introClose">✕ Solo mappa</button>
     </div>
-    <h1><span class="nw">Francesco</span> <span class="accent nw">De Simone</span></h1>
+    <h1><span class="nw">Francesco</span> <span class="surname nw">De Simone</span></h1>
     <div class="hero-tags">
       <span class="hero-tag" data-i18n="hero.t1">Economia Aziendale e Management · UNIMORE '27</span>
       <span class="hero-tag" data-i18n="hero.t2">Diploma in Informatica</span>
@@ -1101,15 +1006,44 @@
   <p class="graph-hint graph-hint-2d" data-i18n="home.hint">Clicca un nodo per aprire la sezione · trascinali per spostarli</p>
 </section>
 
-<button class="panel-close" id="panel-close" type="button" onclick="closePanel(true)" data-i18n="panel.back">↑ Torna alla mappa</button>
+<div class="how-far" aria-hidden="true"></div>
+<div class="steer">
+  <button class="panel-close back" type="button" data-i18n="steer.back">Indietro</button>
+  <button class="panel-close next" type="button" data-i18n="steer.next">Avanti</button>
+  <button class="panel-close list" type="button" popovertarget="index" data-i18n="steer.index">Percorsi</button>
+  <button class="panel-close" id="panel-close" type="button" onclick="closePanel(true)" data-i18n="panel.back">Torna alla mappa</button>
+</div>
+<div id="index" role="navigation" popover>
+  <a href="#terra" data-i18n="say.earth.eye">Da dove parto</a>
+  <a href="#cellula" data-i18n="say.cell.eye">Più da vicino</a>
+  <a href="#about" data-i18n="nav.about">About</a>
+  <a href="#volto" data-i18n="index.me">Il mio volto</a>
+  <a href="#scrivania" data-i18n="say.desk.eye">La mia scrivania</a>
+  <a href="#experience" data-i18n="nav.experience">Percorso</a>
+  <a href="#education" data-i18n="nav.education">Formazione</a>
+  <a href="#portfolio" data-i18n="nav.portfolio">Progetti</a>
+  <a href="#certs" data-i18n="nav.certs">Certificazioni</a>
+  <a href="#skills" data-i18n="nav.skills">Skills</a>
+  <a href="#languages" data-i18n="nav.languages">Lingue</a>
+  <a href="#mano" data-i18n="say.reach.eye">Il prossimo passo</a>
+  <a href="#contact" data-i18n="nav.contact">Contatti</a>
+</div>
+
+<!-- ── The journey: scroll space for the zoom from the map into the Earth, the sea and the DNA (js/scenes.js) -->
+<div class="journey" data-scene="nucleus dna">
+  <div class="say" id="terra" data-stop="-.2" data-show="-.55 .15"><span class="eyebrow" data-i18n="say.earth.eye">Da dove parto</span><p data-i18n="say.earth">Reggio nell'Emilia, <span class="accent">Italia</span>.</p></div>
+  <div class="say" id="cellula" data-stop="1" data-show=".65 1.3"><span class="eyebrow" data-i18n="say.cell.eye">Più da vicino</span><p data-i18n="say.cell">Di cosa <span class="accent">sono fatto</span>.</p></div>
+</div>
 
 <!-- ── About ─────────────────────────────────────────────────── -->
-<section class="content solid" id="about">
+<section class="content solid scene-center" id="about">
   <div class="container">
+    <div class="about-head reveal">
+      <span class="eyebrow" data-i18n="about.eye">About</span>
+      <h2 data-i18n="about.title">Il profilo <span class="accent">ibrido</span>,<br>come <span class="accent">feature</span> non come compromesso.</h2>
+    </div>
     <div class="about-layout">
       <div class="about-main reveal">
-        <span class="eyebrow" data-i18n="about.eye">About</span>
-        <h2 data-i18n="about.title">Il profilo <span class="accent">ibrido</span>,<br>come <span class="accent">feature</span> non come compromesso.</h2>
         <div class="about-body">
           <p data-i18n="about.body4"><strong class="hl">Cerco uno stage</strong> in data analysis, consulenza strategica e digitale per aziende e startup, o in ambito FinTech.</p>
           <p data-i18n="about.body1">Studio <strong>Economia Aziendale e Management</strong> a UNIMORE dopo un diploma in <strong class="hl">Informatica</strong>: so leggere sia un <strong>bilancio</strong> che un <strong>dataset</strong>, e mi muovo dove le due cose si incontrano.</p>
@@ -1136,9 +1070,17 @@
   </div>
 </section>
 
-<!-- ── Experience ────────────────────────────────────────────── -->
-<section class="content solid" id="experience">
+<!-- ── The room: the DNA behind About unwinds into the portrait, then the eye moves away: its room, and after it the city -->
+<div class="stage long" data-scene="self room">
+  <div class="say" id="volto" data-stop=".35" data-show=".02 .75"><span class="eyebrow" data-i18n="say.me.eye">Francesco De Simone</span><p data-i18n="say.me">Questo <span class="accent">sono io</span>:<br>metà economia,<br>metà informatica.</p></div>
+  <div class="say" id="scrivania" data-stop="1.5" data-show="1.1 2.05"><span class="eyebrow" data-i18n="say.desk.eye">La mia scrivania</span><p data-i18n="say.desk">Qui leggo <span class="accent">bilanci</span> e <span class="accent">dataset</span>.</p></div>
+</div>
+
+<!-- ── Experience, then Education: on a wide page you walk to the right from one to the other (js/scenes.js, `walk`) -->
+<div class="walk">
+<section class="content solid scene-right" id="experience">
   <div class="container">
+    <canvas class="scene" data-scene="skyline" data-shape="skyline" aria-hidden="true"></canvas>
     <span class="eyebrow" data-i18n="exp.eye">Percorso professionale</span>
     <h2 data-i18n="exp.title">Dove ho <span class="accent">applicato</span> le competenze.</h2>
     <div class="timeline">
@@ -1147,7 +1089,7 @@
           <span class="timeline-date" data-i18n="exp.j1.date">nov. 2026 — presente</span>
           <span class="timeline-tag">Corporate Finance · Equity Research</span>
         </div>
-        <h3>Starting Finance Club MoRe (SFC MoRe)</h3>
+        <h3><a class="cover-link" href="scheda.html?id=sfc">Starting Finance Club MoRe (SFC MoRe)</a></h3>
         <div class="role" data-i18n="exp.j1.role">Research Associate — Corporate Finance &amp; Equity Valuation · Modena e Reggio Emilia</div>
         <ul>
           <li data-i18n="exp.j1.b1"><strong>M&amp;A:</strong> analisi dell'acquisizione di Instacart da parte di DoorDash (circa 17 mld $) e dell'OPAS di Intesa Sanpaolo su MPS (circa 31 mld €).</li>
@@ -1155,50 +1097,55 @@
           <li data-i18n="exp.j1.b3"><strong>Contesto di mercato:</strong> impatto delle dinamiche macro e di settore, italiane e globali, su performance e strategia.</li>
           <li data-i18n="exp.j1.b4"><strong>Strategia e business model:</strong> analisi per segmento e area geografica, sintetizzata in report di ricerca strutturati.</li>
         </ul>
+        <span class="pf-link" data-i18n="more">Scopri di più →</span>
       </div>
       <div id="exp-jemore" class="timeline-item reveal">
         <div class="timeline-meta">
           <span class="timeline-date" data-i18n="exp.j2.date">apr. 2026 — presente</span>
           <span class="timeline-tag">Innovation · R&amp;D</span>
         </div>
-        <h3>JEMORE</h3>
+        <h3><a class="cover-link" href="scheda.html?id=jemore">JEMORE</a></h3>
         <div class="role" data-i18n="exp.j2.role">R&amp;D Associate · Junior Enterprise UNIMORE · Reggio Emilia</div>
         <ul>
           <li data-i18n="exp.j2.b1"><strong>Data &amp; CRM:</strong> sistema Excel multi-foglio di customer satisfaction analytics (KPI di NPS e retention) e CRM dinamico su Notion.</li>
           <li data-i18n="exp.j2.b2"><strong>Roadmap AI:</strong> roadmap AI di tutte le aree di JEMORE per il JE Italy Acceleration Program (PwC Milano, ott. 2026).</li>
         </ul>
+        <span class="pf-link" data-i18n="more">Scopri di più →</span>
       </div>
       <div id="exp-mmr" class="timeline-item reveal">
         <div class="timeline-meta">
           <span class="timeline-date" data-i18n="exp.j3.date">ott. 2024 — apr. 2025</span>
           <span class="timeline-tag">Formula Student · Hybrid</span>
         </div>
-        <h3>MoRe Modena Racing</h3>
+        <h3><a class="cover-link" href="scheda.html?id=mmr">MoRe Modena Racing</a></h3>
         <div class="role" data-i18n="exp.j3.role">Business Plan Team Member · Modena</div>
         <ul>
           <li data-i18n="exp.j3.b1"><strong>Mercato e fattibilità:</strong> analisi dei competitor e della fattibilità commerciale di un prototipo ibrido da competizione; target, value proposition e strategia.</li>
           <li data-i18n="exp.j3.b2"><strong>Business plan:</strong> visione di medio-lungo termine del progetto, presentazioni e materiale strategico per i giudici.</li>
         </ul>
+        <span class="pf-link" data-i18n="more">Scopri di più →</span>
       </div>
       <div id="exp-errevi" class="timeline-item reveal">
         <div class="timeline-meta">
           <span class="timeline-date" data-i18n="exp.j4.date">mag. — giu. 2023</span>
           <span class="timeline-tag" data-i18n="exp.j4.tag">PCTO · 200 ore · IT &amp; Startup</span>
         </div>
-        <h3>Errevi System</h3>
+        <h3><a class="cover-link" href="scheda.html?id=errevi">Errevi System</a></h3>
         <div class="role" data-i18n="exp.j4.role">PCTO IT &amp; Simulazione Startup · Reggio Emilia</div>
         <ul>
           <li data-i18n="exp.j4.b1"><strong>IoT e web:</strong> sistema di irrigazione IoT con Arduino e sito e-commerce.</li>
           <li data-i18n="exp.j4.b2"><strong>Startup (CEO):</strong> CEO della startup simulata "Echosmic": analisi SWOT e di mercato, pitch del business plan.</li>
         </ul>
+        <span class="pf-link" data-i18n="more">Scopri di più →</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ── Education ─────────────────────────────────────────────── -->
-<section class="content solid" id="education">
+<div class="walk-next">
+<section class="content solid scene-left" id="education">
   <div class="container">
+    <div class="scene" data-scene="campus" aria-hidden="true"></div>
     <span class="eyebrow" data-i18n="edu.eye">Formazione</span>
     <h2 data-i18n="edu.title">Due discipline, <span class="accent">una visione</span>.</h2>
     <div class="timeline">
@@ -1207,35 +1154,42 @@
           <span class="timeline-date" data-i18n="edu.u1.date">ott. 2024 — lug. 2027</span>
           <span class="timeline-tag" data-i18n="edu.u1.tag">In corso</span>
         </div>
-        <h3 data-i18n="edu.u1.h">Università di Modena e Reggio Emilia (UNIMORE)</h3>
+        <h3><a class="cover-link" href="scheda.html?id=unimore" data-i18n="edu.u1.h">Università di Modena e Reggio Emilia (UNIMORE)</a></h3>
         <div class="role" data-i18n="edu.u1.role">Laurea triennale in Economia Aziendale e Management (CLEAM) · Dip. Economia Marco Biagi</div>
         <p data-i18n="edu.u1.desc">Economia aziendale, gestione d'impresa, ragioneria, finanza, statistica, diritto commerciale, economia e gestione delle imprese.</p>
+        <span class="pf-link" data-i18n="more">Scopri di più →</span>
       </div>
       <div id="edu-datalab" class="timeline-item reveal">
         <div class="timeline-meta">
           <span class="timeline-date" data-i18n="edu.u2.date">nov. — dic. 2026</span>
-          <span class="timeline-tag" data-i18n="edu.u2.tag">60 ore · in corso</span>
+          <span class="timeline-tag" data-i18n="edu.u2.tag">60 ore · completato</span>
         </div>
-        <h3>Fondazione Aldini Valeriani · Data Lab</h3>
+        <h3><a class="cover-link" href="scheda.html?id=datalab">Fondazione Aldini Valeriani · Data Lab</a></h3>
         <div class="role" data-i18n="edu.u2.role">Strumenti di Data Analysis e Visualization</div>
         <p data-i18n="edu.u2.desc">Data wrangling, data visualization, dashboard con Power BI, analisi dati in Python (Pandas, Seaborn).</p>
+        <span class="pf-link" data-i18n="more">Scopri di più →</span>
       </div>
       <div id="edu-pascal" class="timeline-item reveal">
         <div class="timeline-meta">
           <span class="timeline-date" data-i18n="edu.u3.date">set. 2019 — giu. 2024</span>
           <span class="timeline-tag" data-i18n="edu.u3.tag">Diploma</span>
         </div>
-        <h3>I.I.S. Blaise Pascal</h3>
+        <h3><a class="cover-link" href="scheda.html?id=pascal">I.I.S. Blaise Pascal</a></h3>
         <div class="role" data-i18n="edu.u3.role">Diploma di Maturità in Informatica · Reggio nell'Emilia</div>
         <p data-i18n="edu.u3.desc">Programmazione (Java, C++, SQL), reti, sistemi operativi, database. Progetti pratici e competizioni informatiche scolastiche.</p>
+        <span class="pf-link" data-i18n="more">Scopri di più →</span>
       </div>
     </div>
   </div>
 </section>
 
+</div>
+</div>
+
 <!-- ── Portfolio ─────────────────────────────────────────────── -->
-<section class="content" id="portfolio">
+<section class="content scene-right" id="portfolio">
   <div class="container">
+    <canvas class="scene" data-scene="candles heart" data-shape="candles" aria-hidden="true"></canvas>
     <span class="eyebrow" data-i18n="pf.eye">Progetti</span>
     <h2 data-i18n="pf.title">Progetti dove <span class="accent">tech + business</span> si incontrano.</h2>
     <p class="intro" data-i18n="pf.intro">Hackathon, analisi finanziarie e lavori per le associazioni in cui sono attivo.</p>
@@ -1244,61 +1198,69 @@
         <img class="pf-cover pale" src="assets/img/projects/bluewet.jpg" alt="BLUEWET, Team 2 — Hackathon Talenti@MO" loading="lazy" style="object-position: center 62%">
         <span class="pf-badge" data-i18n="pf.first">1° classificato</span>
         <div class="num">01</div>
-        <h3>BLUEWET — Hackathon Talenti@MO</h3>
+        <h3><a class="cover-link" href="scheda.html?id=bluewet">BLUEWET — Hackathon Talenti@MO</a></h3>
         <div class="pf-meta"><span data-i18n="pf.p1.m">Comune di Modena · nov. 2026</span><span data-i18n="pf.p1.m2">Analisi di mercato</span><span>Pitch</span></div>
         <p data-i18n="pf.p1.desc">Unico economista in un team di 6: ho coordinato il lavoro e le scelte di analisi su mercato, competitor e pitch per BLUEWET (Sea the Change).</p>
+        <span class="pf-link" data-i18n="more">Scopri di più →</span>
       </div>
       <div id="pf-cyclemind" class="portfolio-card reveal">
         <img class="pf-cover pale" src="assets/img/projects/cyclemind.jpg" alt="Logo CycleMind — Measure more. Impact less." loading="lazy" style="object-position: center">
         <span class="pf-badge" data-i18n="pf.second">2° classificato</span>
         <div class="num">02</div>
-        <h3>CycleMind — Call4Ideas Hackathon</h3>
+        <h3><a class="cover-link" href="scheda.html?id=cyclemind">CycleMind — Call4Ideas Hackathon</a></h3>
         <div class="pf-meta"><span data-i18n="pf.p2.m">Reggio Hub · ott. 2026</span><span>Business case</span><span>AI</span></div>
         <p data-i18n="pf.p2.desc">CFO-CMO in un team di 4: ricerca di mercato e business case per una piattaforma AI per l'analisi LCA (Life Cycle Assessment) di prodotto.</p>
+        <span class="pf-link" data-i18n="more">Scopri di più →</span>
       </div>
       <div id="pf-ma" class="portfolio-card reveal">
         <img class="pf-cover" src="assets/img/projects/ma-doordash.jpg" alt="Copertina del report M&amp;A DoorDash–Instacart, SFC MoRe" loading="lazy" style="object-position: center 47%">
         <div class="num">03</div>
-        <h3 data-i18n="pf.p3.title">Analisi M&amp;A: DoorDash–Instacart e Intesa–MPS</h3>
+        <h3><a class="cover-link" href="caso-doordash.html" data-i18n="pf.p3.title">Analisi M&amp;A: DoorDash–Instacart e Intesa–MPS</a></h3>
         <div class="pf-meta"><span>SFC MoRe</span><span>M&amp;A</span><span>Equity research</span></div>
         <p data-i18n="pf.p3.desc">Due operazioni da circa 17 mld $ e 31 mld €: razionale strategico, struttura dell'offerta, analisi di bilancio e contesto di mercato.</p>
+        <span class="pf-link" data-i18n="pf.p3.link">Leggi il caso DoorDash–Instacart →</span>
       </div>
       <div id="pf-mmr" class="portfolio-card reveal">
         <!-- a race track -->
         <svg class="pf-cover" viewBox="0 0 520 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M150 130H370C420 130 430 90 400 72S350 50 372 34 330 14 300 34 250 84 215 70 190 26 150 28 90 60 96 92 120 130 150 130Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M230 130H370C420 130 430 90 400 72" fill="none" stroke="#F5820D" stroke-width="3" stroke-linecap="round"/><g fill="#F5820D"><circle cx="230" cy="130" r="5"/><circle cx="400" cy="72" r="5"/><circle cx="300" cy="34" r="5"/><circle cx="215" cy="70" r="5"/><circle cx="96" cy="92" r="5"/></g></svg>
         <div class="num">04</div>
-        <h3 data-i18n="pf.p6.title">Business plan Formula Student Hybrid</h3>
+        <h3><a class="cover-link" href="scheda.html?id=mmr" data-i18n="pf.p6.title">Business plan Formula Student Hybrid</a></h3>
         <div class="pf-meta"><span>MoRe Modena Racing</span><span>Business plan</span></div>
         <p data-i18n="pf.p6.desc">Analisi di mercato, competitor e fattibilità commerciale di un prototipo ibrido da competizione, con presentazione ai giudici.</p>
+        <span class="pf-link" data-i18n="more">Scopri di più →</span>
       </div>
       <div id="pf-gambling" class="portfolio-card reveal">
         <img class="pf-cover" src="assets/img/projects/gambling.jpg" alt="The Business of Gambling, UNIMORE" loading="lazy" style="object-position: center">
         <div class="num">05</div>
-        <h3>The Business of Gambling</h3>
+        <h3><a class="cover-link" href="scheda.html?id=gambling">The Business of Gambling</a></h3>
         <div class="pf-meta"><span>UNIMORE</span><span data-i18n="pf.p9.m">Presentazione in inglese</span><span>Policy</span></div>
         <p data-i18n="pf.p9.desc">Progetto di gruppo del primo anno: modello di business e strategia di prezzo dei casinò, tassazione e regolamentazione del gioco, costo sociale della ludopatia.</p>
+        <span class="pf-link" data-i18n="more">Scopri di più →</span>
       </div>
       <div id="pf-echosmic" class="portfolio-card reveal">
         <img class="pf-cover" src="assets/img/projects/echosmic.jpg" alt="Logo Echosmic" loading="lazy" style="object-position: center 12%">
         <div class="num">06</div>
-        <h3 data-i18n="pf.p10.title">Echosmic: business plan di una startup</h3>
+        <h3><a class="cover-link" href="scheda.html?id=echosmic" data-i18n="pf.p10.title">Echosmic: business plan di una startup</a></h3>
         <div class="pf-meta"><span>Errevi System</span><span>CEO</span><span>Business plan</span></div>
         <p data-i18n="pf.p10.desc">Startup simulata durante il PCTO: un social musicale che fa incontrare musicisti e gestisce eventi. Mercato, modello di ricavi e investimento iniziale di 100.000 €, presentati a dipendenti dell'azienda nel ruolo di investitori.</p>
+        <span class="pf-link" data-i18n="more">Scopri di più →</span>
       </div>
       <div id="pf-stormy" class="portfolio-card reveal">
         <img class="pf-cover" src="assets/img/projects/stormy.jpg" alt="Project work Stormy, IIS Blaise Pascal" loading="lazy" style="object-position: center">
         <div class="num">07</div>
-        <h3 data-i18n="pf.p11.title">Stormy: social network</h3>
+        <h3><a class="cover-link" href="scheda.html?id=stormy" data-i18n="pf.p11.title">Stormy: social network</a></h3>
         <div class="pf-meta"><span>IIS Blaise Pascal</span><span>PHP · SQL</span><span>API · JSON</span></div>
         <p data-i18n="pf.p11.desc">Project work in coppia: un social network con lobby per condividere post e contenuti, costruito in SQL, PHP, HTML e CSS su un'architettura ad API con JSON.</p>
+        <span class="pf-link" data-i18n="more">Scopri di più →</span>
       </div>
       <div id="pf-iot" class="portfolio-card reveal">
         <!-- soil humidity over time: it waters each time the line falls to the threshold -->
         <svg class="pf-cover" viewBox="0 0 520 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M20 108H500" stroke="#F5820D" stroke-width="1.5" stroke-dasharray="4 5" opacity=".8"/><path d="M40 46L96 66L152 92L208 112L248 54L304 72L360 94L410 112L446 56L490 68" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><g fill="#D4D4D8"><circle cx="40" cy="46" r="3.5"/><circle cx="96" cy="66" r="3.5"/><circle cx="152" cy="92" r="3.5"/><circle cx="208" cy="112" r="3.5"/><circle cx="248" cy="54" r="3.5"/><circle cx="304" cy="72" r="3.5"/><circle cx="360" cy="94" r="3.5"/><circle cx="410" cy="112" r="3.5"/><circle cx="446" cy="56" r="3.5"/><circle cx="490" cy="68" r="3.5"/></g><g fill="#F5820D"><circle cx="208" cy="112" r="6.5"/><circle cx="410" cy="112" r="6.5"/></g></svg>
         <div class="num">08</div>
-        <h3 data-i18n="pf.p7.title">Irrigazione IoT con Arduino</h3>
+        <h3><a class="cover-link" href="scheda.html?id=iot" data-i18n="pf.p7.title">Irrigazione IoT con Arduino</a></h3>
         <div class="pf-meta"><span>Errevi System</span><span>Arduino</span><span>IoT</span></div>
         <p data-i18n="pf.p7.desc">Sistema di irrigazione automatico con sensori di umidità e chiamate API a server remoto, sviluppato durante il PCTO.</p>
+        <span class="pf-link" data-i18n="more">Scopri di più →</span>
       </div>
       <a class="portfolio-card reveal" href="metamorfosi.html">
         <!-- a galaxy of dots -->
@@ -1315,100 +1277,100 @@
 </section>
 
 <!-- ── Certifications ────────────────────────────────────────── -->
-<section class="content" id="certs">
+<section class="content titled" id="certs">
   <div class="container">
     <span class="eyebrow" data-i18n="certs.eye">Certificazioni</span>
-    <h2 data-i18n="certs.title">11 certificazioni, <span class="accent">tutte verificabili</span>.</h2>
+    <h2 data-i18n="certs.title">13 certificazioni, <span class="accent">tutte verificabili</span>.</h2>
+    <div class="cert-climb"><div class="cert-window"><div class="cert-spine">
+    <div class="scene" data-scene="spine" aria-hidden="true"></div>
     <div class="cert-grid">
-      <div class="cert-card reveal" data-cert="bcg-strategy" tabindex="0" role="button">
+      <a class="cert-card reveal" style="--i:1" data-cert="datalab" href="scheda.html?id=datalab">
+        <span class="cert-issuer">Fondazione Aldini Valeriani</span>
+        <h3>Strumenti di Data Analysis e Visualization</h3>
+        <span class="cert-date" data-i18n="d.dec26">dic. 2026</span>
+        <span class="cert-details" data-i18n="certs.details">Vedi dettagli →</span>
+      </a>
+      <a class="cert-card reveal" style="--i:2" data-cert="ai-framework" href="scheda.html?id=ai-framework">
+        <span class="cert-issuer">Anthropic · Claude Academy</span>
+        <h3>AI Fluency: Framework and Foundations</h3>
+        <span class="cert-date" data-i18n="d.dec26">dic. 2026</span>
+        <span class="cert-details" data-i18n="certs.details">Vedi dettagli →</span>
+      </a>
+      <a class="cert-card reveal" style="--i:3" data-cert="bcg-strategy" href="scheda.html?id=bcg-strategy">
         <span class="cert-issuer">BCG · Forage</span>
         <h3>Strategy Consulting Job Simulation</h3>
         <span class="cert-date" data-i18n="d.nov26">nov. 2026</span>
         <span class="cert-details" data-i18n="certs.details">Vedi dettagli →</span>
-      </div>
-      <div class="cert-card reveal" data-cert="bcg-intro" tabindex="0" role="button">
+      </a>
+      <a class="cert-card reveal" style="--i:4" data-cert="bcg-intro" href="scheda.html?id=bcg-intro">
         <span class="cert-issuer">BCG · Forage</span>
         <h3>Introduction to Strategy Consulting Job Simulation</h3>
         <span class="cert-date" data-i18n="d.nov26">nov. 2026</span>
         <span class="cert-details" data-i18n="certs.details">Vedi dettagli →</span>
-      </div>
-      <div class="cert-card reveal" data-cert="claude-cowork" tabindex="0" role="button">
+      </a>
+      <a class="cert-card reveal" style="--i:5" data-cert="claude-cowork" href="scheda.html?id=claude-cowork">
         <span class="cert-issuer">Anthropic · Claude Academy</span>
         <h3>Introduction to Claude Cowork</h3>
-        <span class="cert-date">2026</span>
+        <span class="cert-date" data-i18n="d.dec26">dic. 2026</span>
         <span class="cert-details" data-i18n="certs.details">Vedi dettagli →</span>
-      </div>
-      <div class="cert-card reveal" data-cert="ai-fluency" tabindex="0" role="button">
+      </a>
+      <a class="cert-card reveal" style="--i:6" data-cert="ai-fluency" href="scheda.html?id=ai-fluency">
         <span class="cert-issuer">Anthropic · Claude Academy</span>
         <h3>AI Fluency for Students</h3>
         <span class="cert-date" data-i18n="d.may26">mag. 2026</span>
         <span class="cert-details" data-i18n="certs.details">Vedi dettagli →</span>
-      </div>
-      <div class="cert-card reveal" data-cert="claude-101" tabindex="0" role="button">
+      </a>
+      <a class="cert-card reveal" style="--i:7" data-cert="claude-101" href="scheda.html?id=claude-101">
         <span class="cert-issuer">Anthropic · Claude Academy</span>
         <h3>Claude 101</h3>
         <span class="cert-date" data-i18n="d.apr26">apr. 2026</span>
         <span class="cert-details" data-i18n="certs.details">Vedi dettagli →</span>
-      </div>
-      <div class="cert-card reveal" data-cert="learnn-design" tabindex="0" role="button">
+      </a>
+      <a class="cert-card reveal" style="--i:8" data-cert="learnn-design" href="scheda.html?id=learnn-design">
         <span class="cert-issuer">Learnn</span>
         <h3>Claude Design</h3>
         <span class="cert-date" data-i18n="d.may26">mag. 2026</span>
         <span class="cert-details" data-i18n="certs.details">Vedi dettagli →</span>
-      </div>
-      <div class="cert-card reveal" data-cert="learnn-chat" tabindex="0" role="button">
+      </a>
+      <a class="cert-card reveal" style="--i:9" data-cert="learnn-chat" href="scheda.html?id=learnn-chat">
         <span class="cert-issuer">Learnn</span>
         <h3>Claude Chat &amp; Cowork</h3>
         <span class="cert-date" data-i18n="d.may26">mag. 2026</span>
         <span class="cert-details" data-i18n="certs.details">Vedi dettagli →</span>
-      </div>
-      <div class="cert-card reveal" data-cert="notion-advanced" tabindex="0" role="button">
+      </a>
+      <a class="cert-card reveal" style="--i:10" data-cert="notion-advanced" href="scheda.html?id=notion-advanced">
         <span class="cert-issuer">Notion Academy</span>
         <h3>Notion Advanced Badge</h3>
         <span class="cert-date" data-i18n="d.may26">mag. 2026</span>
         <span class="cert-details" data-i18n="certs.details">Vedi dettagli →</span>
-      </div>
-      <div class="cert-card reveal" data-cert="notion-workflows" tabindex="0" role="button">
+      </a>
+      <a class="cert-card reveal" style="--i:11" data-cert="notion-workflows" href="scheda.html?id=notion-workflows">
         <span class="cert-issuer">Notion Academy</span>
         <h3>Notion Workflows Badge</h3>
         <span class="cert-date" data-i18n="d.apr26">apr. 2026</span>
         <span class="cert-details" data-i18n="certs.details">Vedi dettagli →</span>
-      </div>
-      <div class="cert-card reveal" data-cert="notion-essentials" tabindex="0" role="button">
+      </a>
+      <a class="cert-card reveal" style="--i:12" data-cert="notion-essentials" href="scheda.html?id=notion-essentials">
         <span class="cert-issuer">Notion Academy</span>
         <h3>Notion Essentials Badge</h3>
         <span class="cert-date" data-i18n="d.apr26">apr. 2026</span>
         <span class="cert-details" data-i18n="certs.details">Vedi dettagli →</span>
-      </div>
-      <div class="cert-card reveal" data-cert="english-b2" tabindex="0" role="button">
+      </a>
+      <a class="cert-card reveal" style="--i:13" data-cert="english-b2" href="scheda.html?id=english-b2">
         <span class="cert-issuer">UNIMORE · CLA</span>
         <h3>English B2 (CEFR) — Reading &amp; Listening</h3>
         <span class="cert-date" data-i18n="d.dec25">dic. 2025</span>
         <span class="cert-details" data-i18n="certs.details">Vedi dettagli →</span>
-      </div>
+      </a>
     </div>
+  </div></div></div>
   </div>
 </section>
 
-<!-- ── Cert Modal ────────────────────────────────────────── -->
-<dialog class="modal-backdrop" id="cert-modal" aria-labelledby="m-title" onclick="if(event.target===this)this.close()" onclose="document.body.style.overflow=''">
-  <div class="modal">
-    <button class="modal-close" onclick="this.closest('dialog').close()" aria-label="Chiudi">✕</button>
-    <div class="m-issuer" id="m-issuer"></div>
-    <h3 id="m-title"></h3>
-    <span class="m-date" id="m-date"></span>
-    <p class="m-desc" id="m-desc"></p>
-    <div class="m-skills" id="m-skills"></div>
-    <a href="#" class="m-link" id="m-link" target="_blank" rel="noopener">
-      <span data-i18n="cert.modal.verify">Verifica credenziale</span> ↗
-    </a>
-    <div class="m-id" id="m-idrow">ID <code id="m-credid"></code></div>
-  </div>
-</dialog>
-
 <!-- ── Skills Stack ─────────────────────────────────────────── -->
-<section class="content solid" id="skills">
+<section class="content solid scene-left" id="skills">
   <div class="container">
+    <div class="scene" data-scene="brain" aria-hidden="true"></div>
     <span class="eyebrow">Skills Stack</span>
     <h2 data-i18n="skills.title">Lo stack <span class="accent">business</span> + <span class="accent">tecnico</span>.</h2>
     <div class="skills-grid">
@@ -1437,6 +1399,7 @@
           <span class="skill-pill star">Microsoft Excel</span>
           <span class="skill-pill star">Power BI</span>
           <span class="skill-pill star">Python · Pandas · Seaborn</span>
+          <span class="skill-pill" data-i18n="sk.stat">Statistica applicata · JASP</span>
           <span class="skill-pill">SQL / MySQL</span>
           <span class="skill-pill">PowerPoint</span>
           <span class="skill-pill">Claude · Claude Cowork</span>
@@ -1483,8 +1446,9 @@
 </section>
 
 <!-- ── Languages ─────────────────────────────────────────────── -->
-<section class="content" id="languages">
+<section class="content scene-left" id="languages">
   <div class="container">
+    <div class="scene" data-scene="guide" aria-hidden="true"></div>
     <span class="eyebrow" data-i18n="lang.eye">Lingue</span>
     <h2 data-i18n="lang.title">Italiano e inglese, <span class="accent">più due in corso</span>.</h2>
     <div class="lang-grid">
@@ -1516,11 +1480,17 @@
   </div>
 </section>
 
+<!-- ── The person: scroll space where the bust forms, before the hands -->
+<div class="stage" data-scene="reach">
+  <div class="say low" id="mano" data-stop=".5" data-show=".12 .95"><span class="eyebrow" data-i18n="say.reach.eye">Il prossimo passo</span><p data-i18n="say.reach">Ti tendo <span class="accent">la mano</span>.</p></div>
+</div>
+
 <!-- ── Footer / Contact ──────────────────────────────────────── -->
-<section class="content" id="contact">
+<section class="content solid" id="contact">
+  <canvas class="contact-art" data-scene="hands" data-shape="hands" aria-hidden="true"></canvas>
   <div class="container">
     <span class="eyebrow" data-i18n="footer.contact">Contatti</span>
-    <h2 data-i18n="contact.title">Parliamone.</h2>
+    <h2 data-i18n="contact.title"><span class="accent">Parliamone</span>.</h2>
     <p class="intro" data-i18n="footer.tag">Cerco uno stage in data analysis, consulenza strategica e digitale o FinTech. Scrivimi: rispondo entro 48h.</p>
     <div class="contact-links">
       <a href="mailto:desimonefrancesco1717@gmail.com" class="btn btn-primary">desimonefrancesco1717@gmail.com</a>
@@ -1529,6 +1499,7 @@
       <a href="assets/cv.pdf" download="CV_FrancescoDeSimone.pdf" class="btn btn-secondary cv-link" data-i18n="hero.cta3">↓ Scarica CV</a>
     </div>
     <p class="contact-place">Reggio nell'Emilia, IT</p>
+    <details class="end-credit"><summary data-i18n="end.credits">Crediti</summary><span data-i18n="end.credit">Cuore e cervello, rielaborati da: </span><a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D, © The Database Center for Life Science, CC BY 4.0</a></details>
   </div>
 </section>
 
@@ -1742,11 +1713,11 @@ function openPanel(id, target, push, behavior = smooth) {
   const sec = document.getElementById(id);
   const t = target && sec.querySelector(target);
   if (push) history.replaceState(null, '', '#' + id);
-  if (t) {
-    t.classList.add('visible', 'flash');
-    t.scrollIntoView({ block: 'center', behavior });
-    setTimeout(() => t.classList.remove('flash'), 1800);
-  } else sec.scrollIntoView({ behavior });
+  if (t) { t.classList.add('visible', 'flash'); setTimeout(() => t.classList.remove('flash'), 1800); }
+  const walk = sec.closest('.walk.sideways');
+  if (walk) walk.show(sec, t, behavior);
+  else if (t) t.scrollIntoView({ block: 'center', behavior });
+  else sec.scrollIntoView({ behavior });
 }
 function closePanel(push) {
   if (push) history.replaceState(null, '', location.pathname + location.search);
@@ -1759,7 +1730,9 @@ document.addEventListener('click', e => {
   const id = a.getAttribute('href').slice(1);
   id ? openPanel(id, null, true) : closePanel(true);
 });
-const onScroll = () => document.body.classList.toggle('scrolled', scrollY > innerHeight * 0.6);
+const onScroll = () => {
+  document.body.classList.toggle('scrolled', scrollY > innerHeight * 0.6);
+};
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 const startId = location.hash.slice(1);
@@ -1801,6 +1774,11 @@ const EN = {
   'hero.t3': 'Equity Research & Corporate Finance · SFC MoRe',
   'hero.t4': 'R&D Associate · JEMORE',
   'hero.cta3': '↓ Download CV',
+  'say.earth.eye': 'Where I start from', 'say.earth': 'Reggio nell\'Emilia, <span class="accent">Italy</span>.',
+  'say.cell.eye': 'A closer look', 'say.cell': 'What I am <span class="accent">made of</span>.',
+  'say.me.eye': 'Francesco De Simone', 'say.me': 'This <span class="accent">is me</span>:<br>half business, half computer science.',
+  'say.desk.eye': 'My desk', 'say.desk': 'Where I read <span class="accent">balance sheets</span> and <span class="accent">datasets</span>.',
+  'say.reach.eye': 'The next step', 'say.reach': 'I am <span class="accent">reaching out</span>.',
   'about.eye': 'About',
   'about.title': 'A <span class="accent">hybrid</span> profile,<br>as a <span class="accent">feature</span> not a compromise.',
   'about.body1': 'I study <strong>Business Economics & Management</strong> at UNIMORE after a high school diploma in <strong class="hl">Computer Science</strong>: I can read both a <strong>balance sheet</strong> and a <strong>dataset</strong>, and I work where the two meet.',
@@ -1840,7 +1818,7 @@ const EN = {
   'edu.u1.h': 'University of Modena and Reggio Emilia (UNIMORE)',
   'edu.u1.role': "Bachelor's in Business Economics & Management (CLEAM) · Marco Biagi Dept. of Economics",
   'edu.u1.desc': 'Business economics, corporate management, financial accounting, finance, statistics, commercial law, economics and business management.',
-  'edu.u2.date': 'Nov. — Dec. 2026', 'edu.u2.tag': '60 hrs · in progress',
+  'edu.u2.date': 'Nov. — Dec. 2026', 'edu.u2.tag': '60 hrs · completed',
   'edu.u2.role': 'Data Analysis & Visualization Tools',
   'edu.u2.desc': 'Data wrangling, data visualization, Power BI dashboards, data analysis in Python (Pandas, Seaborn).',
   'edu.u3.date': 'Sep. 2019 — Jun. 2024', 'edu.u3.tag': 'Diploma',
@@ -1854,6 +1832,7 @@ const EN = {
   'pf.p2.m': 'Reggio Hub · Oct. 2026',
   'pf.p2.desc': 'CFO-CMO in a team of 4: market research and business case for an AI platform for product Life Cycle Assessment (LCA).',
   'pf.p3.title': 'M&A analysis: DoorDash–Instacart and Intesa–MPS',
+  'pf.p3.link': 'Read the DoorDash–Instacart case →',
   'pf.p3.desc': 'Two deals worth c. $17bn and €31bn: strategic rationale, offer structure, financial statement analysis and market context.',
   'pf.p6.title': 'Formula Student Hybrid business plan',
   'pf.p6.desc': 'Market, competitor and commercial feasibility analysis of a hybrid racing prototype, presented to the judges.',
@@ -1868,16 +1847,17 @@ const EN = {
   'pf.p8.title': 'From data to the universe',
   'pf.p8.desc': 'A human figure made of particles that, as you scroll, dissolves into data and becomes a galaxy.',
   'pf.p8.link': 'Open the experiment →',
-  'certs.eye': 'Certifications', 'certs.title': '11 certifications, <span class="accent">all verifiable</span>.',
-  'certs.details': 'View details →', 'cert.modal.verify': 'Verify credential',
-  'd.nov26': 'Nov. 2026', 'd.may26': 'May 2026', 'd.apr26': 'Apr. 2026', 'd.dec25': 'Dec. 2025',
+  'certs.eye': 'Certifications', 'certs.title': '13 certifications, <span class="accent">all verifiable</span>.',
+  'certs.details': 'View details →', 'more': 'Find out more →',
+  'd.dec26': 'Dec. 2026', 'd.nov26': 'Nov. 2026', 'd.may26': 'May 2026', 'd.apr26': 'Apr. 2026', 'd.dec25': 'Dec. 2025',
+  'end.credits': 'Credits', 'end.credit': 'Heart and brain, adapted from: ',
   'skills.title': 'The <span class="accent">business</span> + <span class="accent">tech</span> stack.',
   'skills.c1': 'Economics, Business & Finance', 'skills.c2': 'Data & Tools',
   'skills.c3': 'Programming', 'skills.c4': 'Digital & Management',
   'sk.ma': 'M&A Analysis', 'sk.bil': 'Financial Statement Analysis', 'sk.mkt': 'Market & Industry Analysis',
   'sk.swot': 'SWOT Analysis', 'sk.plan': 'Strategic Planning', 'sk.micro': 'Microeconomics',
   'sk.sdf': 'Public Finance', 'sk.banks': 'Economics & Management of Banks', 'sk.matfin': 'Financial Mathematics',
-  'sk.genai': 'Generative AI', 'sk.algo': 'Algorithms & Data Structures', 'sk.net': 'Computer Networks',
+  'sk.genai': 'Generative AI', 'sk.stat': 'Applied Statistics · JASP', 'sk.algo': 'Algorithms & Data Structures', 'sk.net': 'Computer Networks',
   'sk.proc': 'Business Process Analysis', 'sk.ps': 'Analytical problem solving',
   'sk.comm': 'Fast, effective team communication', 'sk.lead': 'Leadership & resource management',
   'sk.learn': 'Continuous learning',
@@ -1885,7 +1865,7 @@ const EN = {
   'lang.it.meta': 'Native speaker', 'lang.en.meta': 'CEFR · certified by UNIMORE CLA · Dec. 2025',
   'lang.es.meta': 'In progress',
   'footer.tag': "I'm looking for an internship in data analysis, strategy and digital consulting, or FinTech. Write to me: I reply within 48h.",
-  'footer.contact': 'Contact', 'contact.title': "Let's talk.",
+  'footer.contact': 'Contact', 'contact.title': 'Let\'s <span class="accent">talk</span>.',
   'home.hint': 'Click a node to open the section · drag them around',
   'home.hint3d': 'Drag to rotate · +/− or Ctrl + wheel to zoom · click a node to jump to its section · scroll to see everything',
   'home.hintTouch': 'Drag sideways to rotate · pinch to zoom · tap a node to jump to its section',
@@ -1899,7 +1879,8 @@ const EN = {
   'splash.enter': 'Explore →',
   'splash.hint': 'Move the mouse · click to change the colours',
   'home.list': 'Every item on the map',
-  'panel.back': '↑ Back to the map',
+  'steer.back': 'Back', 'steer.next': 'Next', 'steer.index': 'All stops', 'index.me': 'My face',
+  'panel.back': 'Back to the map',
 };
 
 const IT_TEXT = new Map();
@@ -2013,152 +1994,9 @@ if (localStorage.getItem('fds-lang') === 'en') applyLang('en');
   splash.querySelector('.splash-enter').focus({ preventScroll: true });
 })();
 
-/* ── Cert modal ─────────────────────────────────────────── */
-const CERT_DATA = {
-  'bcg-strategy': {
-    issuer: 'Boston Consulting Group · Forage', title: 'Strategy Consulting Job Simulation',
-    date: { it: 'novembre 2026', en: 'November 2026' },
-    desc: {
-      it: 'Simulazione pratica del lavoro di un consulente strategico BCG: analisi di un caso cliente, analisi finanziaria e di mercato, sintesi delle raccomandazioni.',
-      en: "Hands-on simulation of a BCG strategy consultant's work: client case analysis, financial and market analysis, synthesis of recommendations."
-    },
-    skills: ['Strategy Consulting', 'Financial Analysis', 'Market Analysis', 'Problem Solving'],
-    link: 'https://www.theforage.com/completion-certificates/SKZxezskWgmFjRvj9/4Rfzeut8gXmNwfxXv_SKZxezskWgmFjRvj9_6aef0835593f4a36fe619ecf_1794069823183_completion_certificate.pdf',
-  },
-  'bcg-intro': {
-    issuer: 'Boston Consulting Group · Forage', title: 'Introduction to Strategy Consulting Job Simulation',
-    date: { it: 'novembre 2026', en: 'November 2026' },
-    desc: {
-      it: 'Introduzione al metodo della consulenza strategica BCG: come si struttura un problema di business e come si costruisce una raccomandazione per il cliente.',
-      en: 'Introduction to the BCG strategy consulting method: how to structure a business problem and build a recommendation for the client.'
-    },
-    skills: ['Strategy Consulting', 'Problem Structuring', 'Business Analysis'],
-    link: 'https://www.theforage.com/completion-certificates/SKZxezskWgmFjRvj9/ntTvo6ru6Tq3A2JPq_SKZxezskWgmFjRvj9_6aef0835593f4a36fe619ecf_1794577069213_completion_certificate.pdf',
-  },
-  'claude-cowork': {
-    issuer: 'Anthropic · Claude Academy', title: 'Introduction to Claude Cowork',
-    date: { it: '2026', en: '2026' },
-    desc: {
-      it: 'Corso Anthropic su Claude Cowork: delegare a Claude attività su file e applicazioni del proprio computer e automatizzare flussi di lavoro.',
-      en: 'Anthropic course on Claude Cowork: delegating tasks on files and desktop applications to Claude and automating workflows.'
-    },
-    skills: ['Claude Cowork', 'AI-assisted Workflow', 'Workflow Automation', 'Generative AI'],
-    link: 'https://academy.claude.com/verify/e8d6f0e944399fdb3f8fe7e1aece29c3',
-    id: 'e8d6f0e944399fdb3f8fe7e1aece29c3'
-  },
-  'ai-fluency': {
-    issuer: 'Anthropic · Claude Academy', title: 'AI Fluency for Students',
-    date: { it: 'maggio 2026', en: 'May 2026' },
-    desc: {
-      it: "Percorso ufficiale Anthropic su AI fluency: pensare con l'AI, valutarne i limiti, integrarla nel workflow accademico e professionale in modo critico e produttivo.",
-      en: 'Official Anthropic course on AI fluency: thinking with AI, evaluating its limits, integrating it critically and productively into academic and professional workflows.'
-    },
-    skills: ['AI Fluency', 'Prompt Engineering', 'Critical AI', 'Workflow Integration'],
-    link: 'https://verify.skilljar.com/c/ii2cgefqp4jy',
-    id: 'ii2cgefqp4jy'
-  },
-  'claude-101': {
-    issuer: 'Anthropic · Claude Academy', title: 'Claude 101',
-    date: { it: 'aprile 2026', en: 'April 2026' },
-    desc: {
-      it: "Corso introduttivo a Claude: funzionalità dell'assistente AI, prompt engineering e uso dei modelli LLM in ambito business e tecnico.",
-      en: 'Introductory course on Claude: AI assistant features, prompt engineering and use of LLMs in business and technical contexts.'
-    },
-    skills: ['Claude', 'Prompt Engineering', 'LLM', 'Generative AI'],
-    link: 'https://verify.skilljar.com/c/d5kns788oygv',
-    id: 'd5kns788oygv'
-  },
-  'learnn-design': {
-    issuer: 'Learnn', title: 'Claude Design',
-    date: { it: 'maggio 2026', en: 'May 2026' },
-    desc: {
-      it: "Corso Learnn sull'uso di Claude per la progettazione visiva e la creazione di materiali di design.",
-      en: 'Learnn course on using Claude for visual design and creating design materials.'
-    },
-    skills: ['Claude', 'Generative AI', 'Design'],
-    link: 'https://learnn.com/v/122b0377-6219-4cf8-9a0e-51bc70dd787e/',
-  },
-  'learnn-chat': {
-    issuer: 'Learnn', title: 'Claude Chat & Cowork',
-    date: { it: 'maggio 2026', en: 'May 2026' },
-    desc: {
-      it: "Corso Learnn sull'uso di Claude in chat e in Cowork per produttività e automazione del lavoro.",
-      en: 'Learnn course on using Claude in chat and Cowork for productivity and work automation.'
-    },
-    skills: ['Claude', 'Claude Cowork', 'Prompt Engineering', 'Productivity'],
-    link: 'https://learnn.com/v/8eddb2fc-e5a8-432d-abf3-e82ac729c871/',
-  },
-  'notion-advanced': {
-    issuer: 'Notion Academy', title: 'Notion Advanced Badge',
-    date: { it: 'maggio 2026 · scadenza maggio 2028', en: 'May 2026 · expires May 2028' },
-    desc: {
-      it: 'Certificazione avanzata Notion che attesta competenze nella progettazione di workspace complessi, database relazionali avanzati, automazioni, ottimizzazione dei processi e strutturazione di sistemi scalabili.',
-      en: 'Advanced Notion certification covering complex workspace design, advanced relational databases, automations, process optimization, and scalable system architecture.'
-    },
-    skills: ['Notion', 'Database', 'Project Management', 'Process Optimization'],
-    link: 'https://verify.skilljar.com/c/iexbmkurs5cn',
-    id: 'iexbmkurs5cn'
-  },
-  'notion-workflows': {
-    issuer: 'Notion Academy', title: 'Notion Workflows Badge',
-    date: { it: 'aprile 2026 · scadenza aprile 2028', en: 'April 2026 · expires April 2028' },
-    desc: {
-      it: 'Specializzazione sui workflow automatizzati in Notion: database relazionali, automazioni, knowledge base e workspace scalabili per progetti e operazioni.',
-      en: 'Specialization in automated Notion workflows: relational databases, automations, knowledge bases and scalable workspaces for projects and operations.'
-    },
-    skills: ['Notion', 'Automation', 'Process Design', 'Project Management'],
-    link: 'https://verify.skilljar.com/c/22o3mtnjrazb',
-    id: '22o3mtnjrazb'
-  },
-  'notion-essentials': {
-    issuer: 'Notion Academy', title: 'Notion Essentials Badge',
-    date: { it: 'aprile 2026 · scadenza aprile 2028', en: 'April 2026 · expires April 2028' },
-    desc: {
-      it: 'Fondamentali della piattaforma: contenuti, database e flussi di lavoro digitali. Base per le certificazioni avanzate.',
-      en: 'Platform fundamentals: content, databases and digital workflows. Foundation for the advanced certifications.'
-    },
-    skills: ['Notion', 'Database', 'Project Management'],
-    link: 'https://verify.skilljar.com/c/srw88pnp3629',
-    id: 'srw88pnp3629'
-  },
-  'english-b2': {
-    issuer: 'UNIMORE · CLA', title: 'English B2 (CEFR) — Reading & Listening',
-    date: { it: 'dicembre 2025', en: 'December 2025' },
-    desc: {
-      it: "Open Badge CEFR B2 in comprensione scritta e orale, rilasciato dal Centro Linguistico di Ateneo (CLA) dell'Università di Modena e Reggio Emilia.",
-      en: 'CEFR B2 Open Badge in reading and listening comprehension, issued by the University Language Centre (CLA) of the University of Modena and Reggio Emilia.'
-    },
-    skills: ['Reading B2', 'Listening B2', 'English'],
-    link: 'https://bestr.it/award/show/O5FaUlwURQiTI27UbSWmfQ',
-    id: 'O5FaUlwURQiTI27UbSWmfQ'
-  }
-};
-
-function openCertModal(certId) {
-  const data = CERT_DATA[certId];
-  if (!data) return;
-  const lang = document.body.dataset.lang || 'it';
-  document.getElementById('m-issuer').textContent = data.issuer.toUpperCase();
-  document.getElementById('m-title').textContent = data.title;
-  document.getElementById('m-date').textContent = data.date[lang];
-  document.getElementById('m-desc').textContent = data.desc[lang];
-  document.getElementById('m-skills').innerHTML = data.skills.map(s => `<span>${s}</span>`).join('');
-  document.getElementById('m-link').href = data.link;
-  document.getElementById('m-credid').textContent = data.id || '';
-  document.getElementById('m-idrow').hidden = !data.id;
-  document.getElementById('cert-modal').showModal();
-  document.body.style.overflow = 'hidden';
-}
-document.querySelectorAll('.cert-card[data-cert]').forEach(card => {
-  card.addEventListener('click', () => openCertModal(card.dataset.cert));
-  card.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCertModal(card.dataset.cert); }
-  });
-});
 document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape') return;
-  // an open certificate closes by itself (native dialog)
-  if (!document.getElementById('cert-modal').open && document.body.classList.contains('scrolled')) closePanel(true);
+  if (e.key !== 'Escape' || document.querySelector('#index:popover-open')) return; // there it only closes the index
+  if (document.body.classList.contains('scrolled')) closePanel(true);
 });
 
 /* ── Phone menu ─────────────────────────────────────────── */
@@ -2189,5 +2027,16 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
 <!-- visit counter (GoatCounter: no cookies, no personal data) -->
 <script data-goatcounter="https://francescodesimone.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script type="module" src="js/scenes.js" onerror="flatShapes()"></script>
+<script src="js/tappe.js"></script>
+<script src="js/photo-hands.js"></script>
+<script src="js/node-shapes.js"></script>
+<script>
+  // without WebGL the towers, candles and hands are still drawn, on their own canvases
+  function flatShapes() {
+    document.body.classList.add('no-scenes');
+    document.querySelectorAll('canvas[data-shape]').forEach(c => nodeShape(c, c.dataset.shape, smooth !== 'smooth'));
+  }
+</script>
 </body>
 </html>
