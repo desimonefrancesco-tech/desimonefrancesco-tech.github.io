@@ -9,7 +9,7 @@
       if (!el.offsetHeight) continue; // without the pictures there are no words about them
       if (el.dataset.stop) { list.push({ y: top(el.parentElement) + el.dataset.stop * H, id: el.id }); continue; }
       const climb = el.querySelector('.cert-climb.climbing'); if (climb) { list.push({ y: top(el), id: el.id }, { y: top(climb) + .76 * H, id: el.id }); continue; } // the title, then the whole spine with its cards
-      const start = walk?.contains(el) ? walk.topOf(el) : top(el), rest = el.offsetHeight - H - .9 * parseFloat(getComputedStyle(el).paddingBottom), small = rest <= .1 * H, y = start + (small ? Math.max(0, rest) : 0), parts = small ? 0 : Math.ceil(rest / (.75 * H)); // a few hidden lines are not worth a stop
+      const start = walk?.contains(el) ? walk.topOf(el) : top(el), pad = getComputedStyle(el), rest = el.offsetHeight - H - parseFloat(pad.paddingBottom) + 76 /* the last line stops above the buttons */, small = rest <= Math.max(0, parseFloat(pad.paddingTop) - 72), y = start + (small ? Math.max(0, rest) : 0), parts = small ? 0 : Math.ceil(rest / (.75 * H)); // one stop if the title stays below the bar
       for (let i = 0; i <= parts; i++) list.push({ y: y + (parts && rest * i / parts), id: el.id });
       if (walk && el.id === 'education') list.push({ y: y + el.offsetHeight + .22 * H, id: el.id }); // the whole city, before the projects
     }
