@@ -127,6 +127,9 @@ section.content { scroll-margin-top: calc(var(--nav-h, 72px) + 10px); border-top
 .say.low { left: 56%; top: auto; bottom: 17vh; max-width: 480px; }
 .say p { margin: 10px 0 0; font-size: clamp(26px, 2.6vw, 42px); font-weight: 600; line-height: 1.08; letter-spacing: -.04em; color: var(--fg); text-shadow: 0 0 14px var(--bg), 0 0 14px var(--bg); }
 .say .accent { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.12em; letter-spacing: -.02em; color: var(--orange-lg); }
+.say .more { margin-top: 16px; font-size: clamp(16px, 1.15vw, 20px); font-weight: 400; line-height: 1.5; letter-spacing: 0; color: var(--fg-2); }
+.say .part { display: block; margin-top: 10px; padding-top: 10px; border-top: 1px solid color-mix(in srgb, var(--fg) 14%, transparent); }
+.say .part b { display: block; font-size: 13px; font-weight: 600; color: var(--orange-lg); }
 @media (max-width: 999px), (max-height: 619px) { .say, .say.low { left: 24px; right: 24px; top: auto; bottom: 92px; max-width: 480px; } }
 @media (max-width: 999px), (max-height: 619px) { .fibres-on #contact::before { display: none; } .fibres-on section.content#contact { justify-content: flex-start; padding-top: 46vh; } }
 .end-credit { margin: 12px auto 0; max-width: 420px; font-size: 11px; color: var(--fg-3); }

@@ -1031,8 +1031,8 @@
 
 <!-- ── The journey: scroll space for the zoom from the map into the Earth, the sea and the DNA (js/scenes.js) -->
 <div class="journey" data-scene="nucleus dna">
-  <div class="say" id="terra" data-stop="-.2" data-show="-.55 .15"><span class="eyebrow" data-i18n="say.earth.eye">Da dove parto</span><p data-i18n="say.earth">Reggio nell'Emilia, <span class="accent">Italia</span>.</p></div>
-  <div class="say" id="cellula" data-stop="1" data-show=".65 1.3"><span class="eyebrow" data-i18n="say.cell.eye">Più da vicino</span><p data-i18n="say.cell">Di cosa <span class="accent">sono fatto</span>.</p></div>
+  <div class="say" id="terra" data-stop="-.2" data-show="-.55 .15"><span class="eyebrow" data-i18n="say.earth.eye">Da dove parto</span><p data-i18n="say.earth">Reggio nell'Emilia, <span class="accent">Italia</span>.</p><p class="more" data-i18n="say.earth.more">Casa mia è qui. Studio a UNIMORE, parlo inglese e me la cavo con spagnolo e tedesco.</p></div>
+  <div class="say" id="cellula" data-stop="1" data-show=".65 1.3"><span class="eyebrow" data-i18n="say.cell.eye">Più da vicino</span><p data-i18n="say.cell">Di cosa <span class="accent">sono fatto</span>.</p><p class="more" data-i18n="say.cell.more">Come una cellula: ogni parte ha il suo compito.<span class="part"><b>Nucleo</b> Economia Aziendale e Management</span><span class="part"><b>DNA</b> Informatica, dal diploma</span><span class="part"><b>Energia</b> Hackathon, debate e startup</span></p></div>
 </div>
 
 <!-- ── About ─────────────────────────────────────────────────── -->
@@ -1072,8 +1072,8 @@
 
 <!-- ── The room: the DNA behind About unwinds into the portrait, then the eye moves away: its room, and after it the city -->
 <div class="stage long" data-scene="self room">
-  <div class="say" id="volto" data-stop=".35" data-show=".02 .75"><span class="eyebrow" data-i18n="say.me.eye">Francesco De Simone</span><p data-i18n="say.me">Questo <span class="accent">sono io</span>:<br>metà economia,<br>metà informatica.</p></div>
-  <div class="say" id="scrivania" data-stop="1.5" data-show="1.1 2.05"><span class="eyebrow" data-i18n="say.desk.eye">La mia scrivania</span><p data-i18n="say.desk">Qui leggo <span class="accent">bilanci</span> e <span class="accent">dataset</span>.</p></div>
+  <div class="say" id="volto" data-stop=".35" data-show=".02 .75"><span class="eyebrow" data-i18n="say.me.eye">Francesco De Simone</span><p data-i18n="say.me">Questo <span class="accent">sono io</span>:<br>metà economia,<br>metà informatica.</p><p class="more" data-i18n="say.me.more">Dopo il diploma in Informatica ho scelto Economia Aziendale. Mi muovo dove numeri e tecnologia si incontrano.</p></div>
+  <div class="say" id="scrivania" data-stop="1.5" data-show="1.1 2.05"><span class="eyebrow" data-i18n="say.desk.eye">La mia scrivania</span><p data-i18n="say.desk">Qui leggo <span class="accent">bilanci</span> e <span class="accent">dataset</span>.</p><p class="more" data-i18n="say.desk.more">Equity research e analisi M&amp;A con Starting Finance Club MoRe, analytics e CRM in JEMORE. Lavoro con Excel, SQL, Power BI e Python.</p></div>
 </div>
 
 <!-- ── Experience, then Education: on a wide page you walk to the right from one to the other (js/scenes.js, `walk`) -->
@@ -1482,7 +1482,7 @@
 
 <!-- ── The person: scroll space where the bust forms, before the hands -->
 <div class="stage" data-scene="reach">
-  <div class="say low" id="mano" data-stop=".5" data-show=".12 .95"><span class="eyebrow" data-i18n="say.reach.eye">Il prossimo passo</span><p data-i18n="say.reach">Ti tendo <span class="accent">la mano</span>.</p></div>
+  <div class="say low" id="mano" data-stop=".5" data-show=".12 .95"><span class="eyebrow" data-i18n="say.reach.eye">Il prossimo passo</span><p data-i18n="say.reach">Ti tendo <span class="accent">la mano</span>.</p><p class="more" data-i18n="say.reach.more">Cerco uno stage in data analysis, consulenza o FinTech. Se pensi che possa esserti utile, scrivimi.</p></div>
 </div>
 
 <!-- ── Footer / Contact ──────────────────────────────────────── -->
@@ -1774,10 +1774,15 @@ const EN = {
   'hero.t3': 'Equity Research & Corporate Finance · SFC MoRe',
   'hero.t4': 'R&D Associate · JEMORE',
   'hero.cta3': '↓ Download CV',
+  'say.earth.more': 'This is home. I study at UNIMORE, speak English and get by in Spanish and German.',
   'say.earth.eye': 'Where I start from', 'say.earth': 'Reggio nell\'Emilia, <span class="accent">Italy</span>.',
+  'say.cell.more': 'Like a cell: every part has its job.<span class="part"><b>Nucleus</b> Business and Management</span><span class="part"><b>DNA</b> Computer science, since high school</span><span class="part"><b>Energy</b> Hackathons, debate and startups</span>',
   'say.cell.eye': 'A closer look', 'say.cell': 'What I am <span class="accent">made of</span>.',
+  'say.me.more': 'After a computer science diploma I chose Business. I work where numbers and technology meet.',
   'say.me.eye': 'Francesco De Simone', 'say.me': 'This <span class="accent">is me</span>:<br>half business, half computer science.',
+  'say.desk.more': 'Equity research and M&amp;A analysis with Starting Finance Club MoRe, analytics and CRM at JEMORE. I work with Excel, SQL, Power BI and Python.',
   'say.desk.eye': 'My desk', 'say.desk': 'Where I read <span class="accent">balance sheets</span> and <span class="accent">datasets</span>.',
+  'say.reach.more': 'I am looking for an internship in data analysis, consulting or FinTech. If you think I could help, write to me.',
   'say.reach.eye': 'The next step', 'say.reach': 'I am <span class="accent">reaching out</span>.',
   'about.eye': 'About',
   'about.title': 'A <span class="accent">hybrid</span> profile,<br>as a <span class="accent">feature</span> not a compromise.',
