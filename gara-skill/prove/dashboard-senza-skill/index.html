@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quota Reale: i tuoi risparmi nel 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&family=Gabarito:wght@500;700;800&display=swap">
+<style>
+:root{
+  --ink:#12352c; --muted:#4d655d; --line:#d5dfda; --mist:#f0f5f2;
+  --sun:#ffd23f; --real:#2a5fd0; --keep:#15835a; --spent:#a3b9af; --bad:#bf2f17; --bad-bg:#fdebe6;
+  --num:"Gabarito","Trebuchet MS",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:5.5rem;-webkit-text-size-adjust:100%}
+body{font:400 1.0625rem/1.5 Figtree,Verdana,system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3,.n{font-family:var(--num);line-height:1.1;text-wrap:balance}
+.n{font-weight:700;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.i{width:1.35em;height:1.35em;fill:currentColor;flex:none}
+.wrap{width:min(100% - 2rem,77rem);margin-inline:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:.5rem}
+
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem 1rem;padding-block:1rem}
+.logo{font:800 1.5rem/1 var(--num);letter-spacing:-.01em}
+.es{color:var(--muted);font-size:1rem}
+
+/* 1. Saldo */
+.hero{background:var(--sun);border-radius:2rem;padding:1.5rem 1.25rem;display:grid;gap:1.75rem}
+.hero h1{font-size:1.375rem;font-weight:700}
+.hero h1 .n{display:block;font-weight:800;font-size:clamp(4.25rem,19vw,8rem);letter-spacing:-.045em;line-height:.95;margin-top:.25rem}
+.reale{border-top:2px solid var(--ink);margin-top:1.25rem;padding-top:1rem}
+.reale h2{font-size:1.125rem}
+.reale .n{font-size:2.5rem;letter-spacing:-.02em}
+.reale p:last-child{margin-top:.4rem;max-width:34em}
+.storia{background:#fff;border-radius:1.25rem;padding:1.25rem 1rem 1rem;min-width:0}
+.storia h2{font-size:1.25rem}
+.leg{display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;list-style:none;padding:0;margin:.5rem 0;font-size:1rem}
+.leg li{display:flex;align-items:center;gap:.45rem}
+.leg i{width:.9rem;height:.9rem;border-radius:.25rem;background:var(--c)}
+.linee,.mesi{touch-action:pan-y;user-select:none}
+.linee{position:relative;height:13rem;border:0;padding:0;min-width:0}
+.linee svg{position:absolute;inset:0 0 1.75rem;width:100%;height:calc(100% - 1.75rem);overflow:visible}
+.linee .ax{position:absolute;left:0;font-size:.875rem;color:var(--muted);line-height:1.3}
+.pts{position:absolute;inset:0;display:grid;grid-template-columns:repeat(13,1fr)}
+.pts label{position:relative;cursor:pointer}
+.pts b{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-weight:400;font-size:.875rem;color:var(--muted)}
+.pts .area{position:absolute;inset:0 0 1.75rem}
+.pts .area i{position:absolute;left:50%;width:.8rem;height:.8rem;margin:-.4rem;border-radius:50%;border:2px solid #fff;background:var(--c);opacity:0}
+.pts label:has(:checked) .area{background:linear-gradient(var(--ink),var(--ink)) center/1.5px 100% no-repeat}
+.pts label:has(:checked) .area i{opacity:1}
+.pts label:has(:checked) b{color:var(--ink);font-weight:700}
+.pts label:has(:focus-visible),.mesi label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:1px;border-radius:.6rem}
+.letto{margin-top:.6rem;padding-top:.75rem;border-top:1px solid var(--line);min-height:4.4rem}
+.breve{list-style:none;padding:0;display:grid;gap:0}
+.breve a{display:block;text-decoration:none;padding:.8rem 0;border-top:2px solid var(--ink)}
+.breve a:hover strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.breve strong{display:block;font:700 1.375rem/1.2 var(--num)}
+
+/* Domanda e risposta: la stessa frase in tutte le sezioni */
+.qa{font-size:clamp(1.9rem,4.4vw,3.25rem);font-weight:700;letter-spacing:-.02em;line-height:1.08}
+.qa span{display:block;color:var(--muted);font-weight:500;font-size:.6em;letter-spacing:-.005em;margin-bottom:.3em}
+section{padding-block:2.5rem}
+.sotto{margin-top:.9rem;max-width:40em}
+.rosso{color:var(--bad);font-weight:700}
+
+/* Periodo */
+.periodo{position:sticky;top:0;z-index:5;background:#fff;padding-block:.75rem;margin-top:2.25rem;border-bottom:1px solid var(--line)}
+.periodo fieldset{border:0;padding:0;display:flex;align-items:center;gap:.75rem}
+.periodo legend{float:left;font-weight:700;padding:0}
+.scelte{display:flex;flex:1;max-width:25rem;background:var(--mist);border-radius:99px;padding:.25rem}
+.scelte label{flex:1;position:relative;text-align:center;cursor:pointer;border-radius:99px;font:700 1.0625rem/2.75rem var(--num);white-space:nowrap}
+.scelte input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;margin:0}
+.scelte label:has(:checked){background:var(--ink);color:#fff}
+.scelte label:has(:focus-visible){outline:3px solid var(--keep);outline-offset:2px}
+
+/* 2. Mesi */
+.conto{display:flex;flex-wrap:wrap;gap:.5rem 2.25rem;margin-block:1.75rem 1.25rem}
+.conto dt{color:var(--muted);font-size:1rem;display:flex;align-items:center;gap:.4rem}
+.conto dt i{width:.8rem;height:.8rem;border-radius:.22rem;background:var(--c)}
+.conto dd{margin:0;font-size:clamp(1.35rem,3vw,2.25rem)}
+.duo{display:grid;gap:1.25rem}
+.mesi{--h:15rem;border:0;padding:0;min-width:0;display:grid;grid-template-columns:repeat(var(--m),minmax(0,1fr));align-items:end}
+.mesi label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:end;height:calc(var(--h) + 4rem);padding:.25rem 0 .4rem;cursor:pointer;border-radius:.9rem}
+.mesi label:has(:checked){background:var(--mist)}
+.mesi i{display:block;width:min(66%,4.5rem);transform-origin:bottom;animation:su .5s cubic-bezier(.2,.8,.2,1) backwards}
+.mesi .sopra{height:calc(var(--a)*var(--h));background:var(--keep);border-radius:.45rem .45rem 0 0;margin-bottom:3px}
+.mesi .sotto-b{height:calc(var(--b)*var(--h));background:var(--spent);border-radius:0 0 .45rem .45rem}
+.mesi .neg .sopra{background:var(--bad)}
+.mesi .neg .sotto-b{background:#edb1a4}
+.mesi label.neg:has(:checked){background:var(--bad-bg)}
+.mesi .r{font-size:1.125rem;color:var(--keep);margin-bottom:.3rem}
+.mesi .neg .r,.mesi .neg b{color:var(--bad)}
+.mesi b{font-weight:400;font-size:1rem;margin-top:.45rem;line-height:1.2}
+.mesi label:has(:checked) b,.mesi .neg b{font-weight:700}
+@keyframes su{from{transform:scaleY(0)}}
+.scontrino{background:var(--mist);border-radius:1.25rem;padding:1.25rem}
+.scontrino h3{font-size:1.5rem;margin-bottom:.6rem}
+.scontrino dl div{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding-block:.35rem}
+.scontrino dd{margin:0;font-size:1.375rem}
+.scontrino dl div:last-child{border-top:2px solid var(--ink);margin-top:.35rem;padding-top:.7rem;font-weight:700}
+.scontrino dl div:last-child dd{font-size:2rem;color:var(--keep)}
+.scontrino.neg{background:var(--bad-bg)}
+.scontrino.neg dl div:last-child dd{color:var(--bad)}
+
+/* 3. Categorie */
+.cat{list-style:none;padding:0;display:grid;gap:1.1rem;margin-top:1.75rem}
+.cat li{display:grid;grid-template-columns:2.75rem 1fr auto;column-gap:.85rem;align-items:center}
+.ico{width:2.75rem;height:2.75rem;border-radius:50%;background:var(--sun);display:grid;place-items:center;grid-row:span 2}
+.cat .nome{font-weight:700;font-size:1.125rem}
+.cat .val{font-size:1.375rem;text-align:right}
+.cat .val small{font:400 1rem Figtree,Verdana,sans-serif;color:var(--muted);margin-left:.5rem;display:inline-block;min-width:2.6rem}
+.cat .bar{grid-column:2/-1;height:.9rem;background:var(--mist);border-radius:99px;overflow:hidden}
+.cat .bar i{display:block;height:100%;width:var(--w);background:var(--ink);border-radius:99px;transform-origin:left;animation:lato .5s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes lato{from{transform:scaleX(0)}}
+
+/* 4. Obiettivi */
+#obiettivi .leg{margin-top:1.1rem}
+.goals{display:grid;gap:1rem;margin-top:1.25rem}
+.goal{border:2px solid var(--line);border-radius:1.5rem;padding:1.25rem}
+.goal.late{border-color:var(--bad)}
+.gh{display:flex;align-items:center;gap:.85rem}
+.gh h3{font-size:1.5rem}
+.gh .ico{width:3.5rem;height:3.5rem;font-size:1.35rem;flex:none}
+.stato{display:flex;align-items:center;gap:.35rem;font-weight:700;color:var(--keep)}
+.late .stato{color:var(--bad)}
+.quanto{margin-top:1rem}
+.quanto .n{font-size:2rem}
+.prog{display:flex;height:1.5rem;border-radius:.6rem;overflow:hidden;margin-block:.6rem .7rem;background:var(--mist)}
+.prog i{width:var(--w)}
+.prog .ho{background:var(--keep)}
+.prog .poi{background:repeating-linear-gradient(-45deg,#8fcab1 0 6px,#b9dfce 6px 12px)}
+.prog .buco{background:var(--bad)}
+.fare{background:var(--bad-bg);border-radius:1.1rem;padding:1.1rem;margin-top:1.1rem}
+.fare h4{font:700 1.25rem/1.2 var(--num)}
+.fare ul{list-style:none;padding:0;display:grid;gap:.9rem;margin-top:.8rem}
+.fare strong{display:block;font:700 1.5rem/1.2 var(--num)}
+
+footer{border-top:1px solid var(--line);padding-block:1.5rem 3rem;color:var(--muted)}
+summary{cursor:pointer;font-weight:700;color:var(--ink);padding-block:.6rem;width:fit-content}
+footer li{margin-top:.4rem}
+footer ul{padding-left:1.2rem;max-width:46em}
+
+@media (max-width:699px){
+  .mesi.tanti{--h:12rem;margin-inline:-.35rem}
+  .mesi.tanti label:not(.neg) .r{visibility:hidden}
+  .mesi.tanti .r{font-size:1rem}
+  .mesi.tanti b{font-size:.875rem}
+  .mesi.tanti i{width:74%}
+  .periodo legend{position:absolute;clip-path:inset(50%)}
+  .scelte{max-width:none}
+}
+@media (min-width:700px){
+  .hero{padding:2.25rem}
+  .breve{grid-template-columns:repeat(3,1fr);gap:1.75rem}
+  .storia{padding:1.5rem}
+}
+@media (min-width:1000px){
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:2.25rem 3rem;padding:2.5rem}
+  .breve{grid-column:1/-1}
+  .storia{grid-area:1/2}
+  .hero>div:first-child{align-self:center}
+  section{padding-block:4rem}
+  #mesi{padding-top:2.5rem}
+  .duo{grid-template-columns:minmax(0,1fr) 20rem;gap:2.5rem;align-items:end}
+  .scontrino{padding:1.75rem}
+  .mesi{--h:18rem}
+  #spese{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:4rem;border-top:1px solid var(--line)}
+  .cat{margin-top:0}
+  .goals{grid-template-columns:1fr 1fr}
+  .goal{padding:1.75rem}
+  .goal.late{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+  .goal.late .fare{margin:0;padding:1.5rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="logo">Quota Reale</div>
+  <p class="es">31 dicembre 2026. È un esempio: i dati sono inventati.</p>
+</header>
+<main class="wrap">
+  <noscript><p>Per vedere i conti serve JavaScript attivo nel browser.</p></noscript>
+  <div class="hero">
+    <div>
+      <h1>Oggi hai <span class="n" id="saldo"></span></h1>
+      <div class="reale" id="reale"></div>
+    </div>
+    <ul class="breve" id="breve"></ul>
+    <div class="storia">
+      <h2>I tuoi soldi, mese per mese</h2>
+      <ul class="leg">
+        <li><i style="--c:var(--ink)"></i>Saldo</li>
+        <li><i style="--c:var(--real)"></i>Valore reale</li>
+        <li><i style="--c:#f3a493"></i>Perso con i prezzi</li>
+      </ul>
+      <fieldset class="linee" id="linee"></fieldset>
+      <p class="letto" id="letto"></p>
+    </div>
+  </div>
+
+  <div>
+    <div class="periodo">
+      <fieldset>
+        <legend>Guarda gli ultimi</legend>
+        <div class="scelte">
+          <label><input type="radio" name="periodo" value="3">3 mesi</label>
+          <label><input type="radio" name="periodo" value="6">6 mesi</label>
+          <label><input type="radio" name="periodo" value="12" checked>12 mesi</label>
+        </div>
+      </fieldset>
+    </div>
+    <p class="sr" role="status" id="annuncio"></p>
+    <section id="mesi">
+      <h2 class="qa"><span>Sto mettendo da parte soldi?</span><b id="rispMesi"></b></h2>
+      <p class="sotto" id="notaMesi"></p>
+      <dl class="conto" id="conto"></dl>
+      <div class="duo">
+        <fieldset class="mesi" id="barre"></fieldset>
+        <div class="scontrino" id="scontrino"></div>
+      </div>
+    </section>
+    <section id="spese">
+      <div>
+        <h2 class="qa"><span>Dove vanno i miei soldi?</span><b id="rispSpese"></b></h2>
+        <p class="sotto" id="notaSpese"></p>
+      </div>
+      <ul class="cat" id="cat"></ul>
+    </section>
+  </div>
+
+  <section id="obiettivi">
+    <h2 class="qa"><span>Arriverò in tempo ai miei obiettivi?</span><b id="rispGoal"></b></h2>
+    <ul class="leg">
+      <li><i style="--c:var(--keep)"></i>Già da parte</li>
+      <li><i style="--c:repeating-linear-gradient(-45deg,#8fcab1 0 3px,#b9dfce 3px 6px)"></i>Arriva con i prossimi versamenti</li>
+      <li><i style="--c:var(--bad)"></i>Manca</li>
+    </ul>
+    <div class="goals" id="goals"></div>
+  </section>
+</main>
+<footer class="wrap">
+  <details>
+    <summary>Come facciamo i conti</summary>
+    <ul>
+      <li>Quanto resta: le entrate meno tutte le uscite del mese.</li>
+      <li>Valore reale: il saldo di fine mese diviso per l’aumento dei prezzi da dicembre 2025. L’ultimo dato sui prezzi è di novembre 2026. Il grafico parte da 19.000 €, non da zero, per far vedere la differenza.</li>
+      <li>Obiettivo in tempo: quello che versi ogni mese basta per arrivare alla cifra entro la data, contando i mesi interi da oggi.</li>
+    </ul>
+  </details>
+  <p>Quota Reale è un esempio. Tutti i dati di questa pagina sono inventati.</p>
+</footer>
+
+<script>
+const D = {"oggi":"2026-12-31","saldoIniziale":20000,"mesi":[
+{"mese":"2026-01","entrate":2350,"uscite":{"Casa":780,"Spesa":430,"Bollette":210,"Trasporti":160,"Svago":120,"Salute":0},"saldoFineMese":20650,"indicePrezzi":100.2},
+{"mese":"2026-02","entrate":2350,"uscite":{"Casa":780,"Spesa":410,"Bollette":0,"Trasporti":155,"Svago":95,"Salute":85},"saldoFineMese":21475,"indicePrezzi":100.3},
+{"mese":"2026-03","entrate":2350,"uscite":{"Casa":780,"Spesa":445,"Bollette":195,"Trasporti":170,"Svago":140,"Salute":0},"saldoFineMese":22095,"indicePrezzi":100.6},
+{"mese":"2026-04","entrate":2480,"uscite":{"Casa":780,"Spesa":420,"Bollette":0,"Trasporti":240,"Svago":180,"Salute":60},"saldoFineMese":22895,"indicePrezzi":100.8},
+{"mese":"2026-05","entrate":2350,"uscite":{"Casa":780,"Spesa":435,"Bollette":140,"Trasporti":165,"Svago":150,"Salute":0},"saldoFineMese":23575,"indicePrezzi":101.0},
+{"mese":"2026-06","entrate":2350,"uscite":{"Casa":780,"Spesa":425,"Bollette":0,"Trasporti":160,"Svago":210,"Salute":140},"saldoFineMese":24210,"indicePrezzi":101.1},
+{"mese":"2026-07","entrate":3900,"uscite":{"Casa":780,"Spesa":410,"Bollette":120,"Trasporti":190,"Svago":260,"Salute":0},"saldoFineMese":26350,"indicePrezzi":101.4},
+{"mese":"2026-08","entrate":2350,"uscite":{"Casa":780,"Spesa":360,"Bollette":0,"Trasporti":310,"Svago":1450,"Salute":0},"saldoFineMese":25800,"indicePrezzi":101.5},
+{"mese":"2026-09","entrate":2350,"uscite":{"Casa":780,"Spesa":440,"Bollette":115,"Trasporti":165,"Svago":110,"Salute":75},"saldoFineMese":26465,"indicePrezzi":101.4},
+{"mese":"2026-10","entrate":2350,"uscite":{"Casa":780,"Spesa":450,"Bollette":0,"Trasporti":170,"Svago":130,"Salute":0},"saldoFineMese":27285,"indicePrezzi":101.6},
+{"mese":"2026-11","entrate":2350,"uscite":{"Casa":780,"Spesa":445,"Bollette":150,"Trasporti":160,"Svago":125,"Salute":220},"saldoFineMese":27755,"indicePrezzi":101.7},
+{"mese":"2026-12","entrate":4100,"uscite":{"Casa":780,"Spesa":560,"Bollette":0,"Trasporti":185,"Svago":390,"Salute":0},"saldoFineMese":29940,"indicePrezzi":null}],
+"obiettivi":[
+{"nome":"Fondo emergenze","serve":9000,"messiDaParte":7200,"versoAlMese":150,"entro":"2027-12-31"},
+{"nome":"Auto nuova","serve":15000,"messiDaParte":6000,"versoAlMese":300,"entro":"2028-12-31"},
+{"nome":"Vacanza","serve":2400,"messiDaParte":1500,"versoAlMese":150,"entro":"2027-06-30"}]};
+
+const $ = id => document.getElementById(id);
+const NOMI = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+// Icone Phosphor (licenza MIT)
+const ICONE = {
+'Casa':'M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z',
+'Spesa':'M230.14,58.87A8,8,0,0,0,224,56H62.68L56.6,22.57A8,8,0,0,0,48.73,16H24a8,8,0,0,0,0,16h18L67.56,172.29a24,24,0,0,0,5.33,11.27,28,28,0,1,0,44.4,8.44h45.42A27.75,27.75,0,0,0,160,204a28,28,0,1,0,28-28H91.17a8,8,0,0,1-7.87-6.57L80.13,152h116a24,24,0,0,0,23.61-19.71l12.16-66.86A8,8,0,0,0,230.14,58.87ZM104,204a12,12,0,1,1-12-12A12,12,0,0,1,104,204Zm96,0a12,12,0,1,1-12-12A12,12,0,0,1,200,204Z',
+'Bollette':'M213.85,125.46l-112,120a8,8,0,0,1-13.69-7l14.66-73.33L45.19,143.49a8,8,0,0,1-3-13l112-120a8,8,0,0,1,13.69,7L153.18,90.9l57.63,21.61a8,8,0,0,1,3,12.95Z',
+'Trasporti':'M248,80v24a8,8,0,0,1-16,0V80a8,8,0,0,1,16,0ZM16,72a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V80A8,8,0,0,0,16,72Zm200-8V208a16,16,0,0,1-16,16H184a16,16,0,0,1-16-16v-8H88v8a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V64A32,32,0,0,1,72,32H184A32,32,0,0,1,216,64ZM104,148a12,12,0,1,0-12,12A12,12,0,0,0,104,148Zm72,0a12,12,0,1,0-12,12A12,12,0,0,0,176,148Zm24-76H56v40H200Z',
+'Svago':'M232,104a8,8,0,0,0,8-8V64a16,16,0,0,0-16-16H32A16,16,0,0,0,16,64V96a8,8,0,0,0,8,8,24,24,0,0,1,0,48,8,8,0,0,0-8,8v32a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V160a8,8,0,0,0-8-8,24,24,0,0,1,0-48ZM32,167.2a40,40,0,0,0,0-78.4V64H88V192H32Z',
+'Salute':'M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56Zm-64,88H136v16a8,8,0,0,1-16,0V144H104a8,8,0,0,1,0-16h16V112a8,8,0,0,1,16,0v16h16a8,8,0,0,1,0,16Zm8-88H96V48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8Z',
+'Fondo emergenze':'M240,126.63A112.21,112.21,0,0,0,128,24h0A112.21,112.21,0,0,0,16.05,126.63,16,16,0,0,0,32,144h88v56a32,32,0,0,0,64,0,8,8,0,0,0-16,0,16,16,0,0,1-32,0V144h88a16,16,0,0,0,16-17.37ZM32,128a96.15,96.15,0,0,1,76.2-85.89C96.48,58,81.85,86.11,80.17,128H32Zm143.83,0c-1.68-41.89-16.31-70-28-85.94A96.07,96.07,0,0,1,224,128Z',
+'Auto nuova':'M240,104H229.2L201.42,41.5A16,16,0,0,0,186.8,32H69.2a16,16,0,0,0-14.62,9.5L26.8,104H16a8,8,0,0,0,0,16h8v80a16,16,0,0,0,16,16H64a16,16,0,0,0,16-16v-8h96v8a16,16,0,0,0,16,16h24a16,16,0,0,0,16-16V120h8a8,8,0,0,0,0-16ZM80,152H56a8,8,0,0,1,0-16H80a8,8,0,0,1,0,16Zm120,0H176a8,8,0,0,1,0-16h24a8,8,0,0,1,0,16ZM44.31,104,69.2,48H186.8l24.89,56Z',
+'Vacanza':'M192,48H168V24A24,24,0,0,0,144,0H112A24,24,0,0,0,88,24V48H64A16,16,0,0,0,48,64V208a16,16,0,0,0,16,16H80v16a8,8,0,0,0,16,0V224h64v16a8,8,0,0,0,16,0V224h16a16,16,0,0,0,16-16V64A16,16,0,0,0,192,48ZM96,192a8,8,0,0,1-16,0V80a8,8,0,0,1,16,0Zm40,0a8,8,0,0,1-16,0V80a8,8,0,0,1,16,0ZM152,48H104V24a8,8,0,0,1,8-8h32a8,8,0,0,1,8,8Zm24,144a8,8,0,0,1-16,0V80a8,8,0,0,1,16,0Z',
+'ok':'M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z',
+'no':'M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm-8,56a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm8,104a12,12,0,1,1,12-12A12,12,0,0,1,128,184Z'};
+const ARTICOLI = {Casa:'la casa',Spesa:'la spesa',Bollette:'le bollette',Trasporti:'i trasporti',Svago:'lo svago',Salute:'la salute'};
+const svg = n => `<svg class="i" viewBox="0 0 256 256" aria-hidden="true"><path d="${ICONE[n]}"/></svg>`;
+// useGrouping "always": di base l'italiano scriverebbe 2350 senza punto
+const eur = (v, segno) => new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:0,useGrouping:'always',signDisplay:segno?'exceptZero':'auto'}).format(v).replace('-','−');
+const dec = v => v.toLocaleString('it-IT',{maximumFractionDigits:1});
+const somma = a => a.reduce((x,y)=>x+y,0);
+const Su = s => s[0].toUpperCase()+s.slice(1);
+const ico = n => `<span class="ico">${svg(n)}</span>`;
+const elenco = a => new Intl.ListFormat('it').format(a);
+
+const mesi = D.mesi.map(m => {
+  const [anno,n] = m.mese.split('-').map(Number), uscite = somma(Object.values(m.uscite));
+  return {nome:NOMI[n-1], anno, entrate:m.entrate, voci:m.uscite, uscite, resta:m.entrate-uscite,
+    saldo:m.saldoFineMese, indice:m.indicePrezzi, reale:m.indicePrezzi && m.saldoFineMese/(m.indicePrezzi/100)};
+});
+
+// I mesi interi: dal 31 dicembre al 30 giugno sono 6, perché il 30 è fine mese
+function mesiInteri(da, al){
+  const [y,m,d] = da.split('-').map(Number), [Y,M,G] = al.split('-').map(Number);
+  const fine = new Date(Y,M,0).getDate();
+  return (Y-y)*12 + M-m - (G<d && G<fine ? 1 : 0);
+}
+const fra = n => { const [y,m] = D.oggi.split('-').map(Number), t = y*12+m-1+n; return `${NOMI[t%12]} ${Math.floor(t/12)}`; };
+const goals = D.obiettivi.map(o => {
+  const n = mesiInteri(D.oggi,o.entro), manca = o.serve-o.messiDaParte, [Y,M] = o.entro.split('-').map(Number);
+  const arrivo = Math.min(o.serve, o.messiDaParte+n*o.versoAlMese);
+  return {...o, arrivo, buco:o.serve-arrivo, ok:arrivo>=o.serve, serveAlMese:Math.ceil(manca/n),
+    quando:fra(Math.ceil(manca/o.versoAlMese)), data:`${NOMI[M-1]} ${Y}`};
+});
+
+console.assert(mesi.reduce((s,m)=>{const t=s+m.resta; console.assert(t===m.saldo,'saldo',m.nome); return t;},D.saldoIniziale)===29940);
+console.assert(mesiInteri('2026-12-31','2027-06-30')===6 && mesiInteri('2026-12-31','2027-06-29')===5);
+console.assert(goals.map(g=>g.ok).join()==='true,false,true' && goals[1].serveAlMese===375 && goals[1].quando==='giugno 2029');
+
+/* 1. Saldo e valore reale */
+const oggi = mesi.at(-1), ult = mesi.findLast(m=>m.indice);
+$('saldo').textContent = eur(oggi.saldo);
+$('reale').innerHTML = `<h2>Valore reale a fine ${ult.nome}</h2><p class="n">${eur(ult.reale)}</p>
+  <p>Avevi ${eur(ult.saldo)}, ma i prezzi sono saliti dell’${dec(ult.indice-100)}% da dicembre 2025: è come averne persi ${eur(ult.saldo-ult.reale)}. Il dato sui prezzi di ${oggi.nome} non è ancora uscito.</p>`;
+
+const punti = [{nome:'dicembre',anno:2025,saldo:D.saldoIniziale,indice:100,reale:D.saldoIniziale},...mesi];
+const LO=19000, HI=31000, X=i=>(i+.5)/punti.length*100, Y=v=>(HI-v)/(HI-LO)*100;
+const via = (f,a)=>a.map((p,i)=>`${X(i)},${Y(f(p))}`), conReale = punti.filter(p=>p.indice);
+const sS = via(p=>p.saldo,punti), sR = via(p=>p.reale,conReale);
+const dettoP = p => `<strong>${p.anno===2025?'Fine dicembre 2025':'Fine '+p.nome}.</strong> Saldo ${eur(p.saldo)}. ` + (p.indice
+  ? `Valore reale ${eur(p.reale)}` + (p.indice>100 ? `, cioè ${eur(p.saldo-p.reale)} in meno.` : ': partiamo da qui.')
+  : 'Valore reale non ancora disponibile: manca il dato sui prezzi.');
+const testo = h => h.replace(/<[^>]+>/g,'');
+$('linee').innerHTML = `<legend class="sr">Saldo e valore reale, mese per mese. Usa le frecce per cambiare mese.</legend>
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  ${[20000,25000,30000].map(v=>`<path d="M0 ${Y(v)}H100" stroke="#d5dfda" vector-effect="non-scaling-stroke"/>`).join('')}
+  <polygon points="${sS.slice(0,sR.length).join(' ')} ${[...sR].reverse().join(' ')}" fill="#f3a493"/>
+  <polyline points="${sR.join(' ')}" stroke="#2a5fd0" stroke-width="3" vector-effect="non-scaling-stroke"/>
+  <polyline points="${sS.join(' ')}" stroke="#12352c" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+  <div aria-hidden="true" style="position:absolute;inset:0 0 1.75rem">${[20000,25000,30000].map(v=>`<span class="ax" style="top:${Y(v)}%">${eur(v)}</span>`).join('')}</div>
+  <div class="pts">${punti.map((p,i)=>`<label><input class="sr" type="radio" name="punto" value="${i}" aria-label="${testo(dettoP(p))}" ${p===ult?'checked':''}>
+    <span class="area">${p.indice?`<i style="--c:var(--real);top:${Y(p.reale)}%"></i>`:''}<i style="--c:var(--ink);top:${Y(p.saldo)}%"></i></span><b aria-hidden="true">${p.nome[0].toUpperCase()}</b></label>`).join('')}</div>`;
+
+const rossi = a => a.filter(m=>m.resta<0);
+const spesePer = a => Object.keys(a[0].voci).map(k=>({nome:k,tot:somma(a.map(m=>m.voci[k]))})).sort((x,y)=>y.tot-x.tot);
+const inRosso = r => r.length ? `${r.length>1?r.length+' mesi':'Un mese'} in rosso: ${elenco(r.map(m=>m.nome))}` : 'Nessun mese in rosso';
+const tardi = goals.filter(g=>!g.ok), top0 = spesePer(mesi)[0], tutto = somma(mesi.map(m=>m.uscite));
+const fraseGoal = tardi.length ? `${goals.length-tardi.length} su ${goals.length} in tempo` : 'Sì, tutti in tempo';
+$('breve').innerHTML = [
+  ['mesi','Sto mettendo da parte soldi?',`Sì, ${eur(somma(mesi.map(m=>m.resta)))} nel 2026`,inRosso(rossi(mesi))],
+  ['spese','Dove vanno i miei soldi?',`${Math.round(top0.tot/tutto*100)} € su 100 per ${ARTICOLI[top0.nome]}`,'È la spesa più grande'],
+  ['obiettivi','Arriverò in tempo ai miei obiettivi?',fraseGoal,`In ritardo: ${elenco(tardi.map(g=>g.nome.toLowerCase()))}`]
+].map(([h,q,r,n])=>`<li><a href="#${h}">${q}<strong>${r}</strong>${n}</a></li>`).join('');
+
+/* 2 e 3. Cambiano insieme con il periodo */
+
+function mostraMese(i){
+  const m = mesi[i], neg = m.resta<0;
+  $('scontrino').className = 'scontrino'+(neg?' neg':'');
+  $('scontrino').innerHTML = `<h3>${Su(m.nome)} ${m.anno}</h3><dl>
+    <div><dt>Entrate</dt><dd class="n">${eur(m.entrate)}</dd></div>
+    <div><dt>Uscite</dt><dd class="n">${eur(-m.uscite)}</dd></div>
+    <div><dt>Resta</dt><dd class="n">${eur(m.resta)}</dd></div></dl>`;
+}
+function periodo(n){
+  const vista = mesi.slice(-n), e=somma(vista.map(m=>m.entrate)), u=somma(vista.map(m=>m.uscite)), r=e-u, k=rossi(vista), primo=mesi.length-n;
+  $('rispMesi').textContent = r>0 ? `Sì, ti sono rimasti ${eur(r)}` : `No, hai speso ${eur(-r)} in più`;
+  $('notaMesi').innerHTML = k.length ? k.map(m=>{const [v,q]=Object.entries(m.voci).sort((a,b)=>b[1]-a[1])[0];
+    return `<span class="rosso">${Su(m.nome)} è andato male:</span> hai speso ${eur(-m.resta)} più di quanto è entrato. La spesa più alta è stata ${v}, ${eur(q)}.`}).join(' ')
+    : 'Nessun mese in rosso: ogni mese è entrato più di quanto hai speso.';
+  $('conto').innerHTML = `<div><dt>Entrate</dt><dd class="n">${eur(e)}</dd></div>
+    <div><dt><i style="--c:var(--spent)"></i>Uscite</dt><dd class="n">${eur(u)}</dd></div>
+    <div><dt><i style="--c:var(--keep)"></i>Resta</dt><dd class="n" style="color:var(--keep)">${eur(r)}</dd></div>`;
+  const scelto = k.length ? mesi.indexOf(k[0]) : mesi.length-1;
+  const max = Math.max(...vista.map(m=>Math.max(m.entrate,m.uscite)));
+  const b = $('barre'); b.className = 'mesi'+(n>6?' tanti':''); b.style.setProperty('--m',n);
+  b.innerHTML = `<legend class="sr">Entrate, uscite e quanto resta, mese per mese. Usa le frecce per cambiare mese.</legend>` + vista.map((m,i)=>{
+    const j=primo+i, neg=m.resta<0;
+    return `<label class="${neg?'neg':''}"><input class="sr" type="radio" name="mese" value="${j}" ${j===scelto?'checked':''}
+      aria-label="${Su(m.nome)}: entrate ${eur(m.entrate)}, uscite ${eur(m.uscite)}, ${neg?'speso in più':'resta'} ${eur(Math.abs(m.resta))}">
+      <span class="n r" aria-hidden="true">${eur(m.resta,true).replace(/\s€/,'')}</span>
+      <i class="sopra" style="--a:${Math.abs(m.resta)/max}"></i><i class="sotto-b" style="--b:${Math.min(m.entrate,m.uscite)/max}"></i>
+      <b aria-hidden="true">${Su(m.nome.slice(0,3))}</b></label>`}).join('');
+  mostraMese(scelto);
+
+  const c = spesePer(vista);
+  $('rispSpese').textContent = `${Math.round(c[0].tot/u*100)} € su 100 per ${ARTICOLI[c[0].nome]}`;
+  $('notaSpese').textContent = `Negli ultimi ${n} mesi hai speso ${eur(u)}. Dopo ${ARTICOLI[c[0].nome]} vengono ${ARTICOLI[c[1].nome]} e ${ARTICOLI[c[2].nome]}.`;
+  $('cat').innerHTML = c.map(v=>`<li>${ico(v.nome)}<span class="nome">${v.nome}</span><span class="val n">${eur(v.tot)}<small>${Math.round(v.tot/u*100)}%</small></span>
+    <span class="bar" aria-hidden="true"><i style="--w:${v.tot/c[0].tot*100}%"></i></span></li>`).join('');
+  return `Ultimi ${n} mesi: entrate ${eur(e)}, uscite ${eur(u)}, resta ${eur(r)}.`;
+}
+periodo(12);
+
+/* 4. Obiettivi: prima quello in ritardo */
+$('rispGoal').textContent = tardi.length ? `${goals.length-tardi.length} su ${goals.length}. In ritardo: ${elenco(tardi.map(g=>g.nome.toLowerCase()))}` : 'Sì, tutti';
+$('goals').innerHTML = [...goals].sort((a,b)=>a.ok-b.ok).map(g=>{
+  const w=v=>v/g.serve*100+'%';
+  return `<article class="goal ${g.ok?'':'late'}"><div><div class="gh">${ico(g.nome)}<div><h3>${g.nome}</h3>
+    <p class="stato">${svg(g.ok?'ok':'no')}${g.ok?'In tempo':'In ritardo'}</p></div></div>
+    <p class="quanto"><span class="n">${eur(g.messiDaParte)}</span> su ${eur(g.serve)}</p>
+    <div class="prog" aria-hidden="true"><i class="ho" style="--w:${w(g.messiDaParte)}"></i><i class="poi" style="--w:${w(g.arrivo-g.messiDaParte)}"></i><i class="buco" style="--w:${w(g.buco)}"></i></div>
+    ${g.ok ? `<p>Con ${eur(g.versoAlMese)} al mese ci arrivi a ${g.quando}, giusto in tempo.</p></div>`
+     : `<p>Con ${eur(g.versoAlMese)} al mese, a ${g.data} avrai ${eur(g.arrivo)}. <span class="rosso">Mancheranno ${eur(g.buco)}.</span></p></div>
+    <div class="fare"><h4>Cosa puoi fare</h4><ul>
+      <li><strong>Versa ${eur(g.serveAlMese)} al mese</strong>Sono ${eur(g.serveAlMese-g.versoAlMese)} in più di adesso, e arrivi in tempo.</li>
+      <li><strong>Oppure aspetta ${g.quando}</strong>Continui con ${eur(g.versoAlMese)} al mese e sposti la data.</li></ul></div>`}
+  </article>`}).join('');
+
+/* Mouse, dito e tastiera: tutto passa dai pulsanti radio */
+const mostraPunto = i => $('letto').innerHTML = dettoP(punti[i]);
+mostraPunto(punti.indexOf(ult));
+document.addEventListener('change',e=>{
+  const {name,value}=e.target;
+  if(name==='periodo') $('annuncio').textContent = periodo(+value);
+  if(name==='mese') mostraMese(+value);
+  if(name==='punto') mostraPunto(+value);
+});
+// Il mouse o il dito che scorre sceglie il mese
+for(const id of ['linee','barre']) $(id).addEventListener('pointermove',e=>{
+  const r = document.elementFromPoint(e.clientX,e.clientY)?.closest(`#${id} label`)?.querySelector('input');
+  if(r && !r.checked) r.click();
+});
+</script>
+</body>
+</html>

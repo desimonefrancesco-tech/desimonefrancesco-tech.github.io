@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quota Reale: quanto varranno davvero i tuoi risparmi</title>
+<meta name="description" content="Strumento gratuito: gira l'orologio dei soldi e scopri quanto varranno i tuoi risparmi dopo l'inflazione.">
+<meta name="theme-color" content="#dfe9fd">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%231e40af'/%3E%3Cpath d='M16 7v9l6 4' stroke='%23fbbf24' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* tavolozza "Personal Finance" della skill, portata su fondo chiaro; oro = monete */
+  --bg:#dfe9fd; --bg-2:#f3f7ff; --card:#fbfcff;
+  --ink:#172554; --muted:#41506e;
+  --primary:#1e40af; --primary-dark:#172f86; --on-primary:#fff;
+  --coin:#fbbf24; --coin-edge:#d98e04; --on-coin:#172554;
+  --glass:#a9c2f5; --glass-edge:#6f93dd;
+  --line:#6f86b7; --line-soft:#bccdf0;
+  --error:#b42318; --ring:#c2410c;
+  --night:#172554; --night-2:#22357a; --night-ink:#fff; --night-muted:#ccdafb;
+  --head:"Fredoka","Trebuchet MS",sans-serif; --body:"Nunito","Segoe UI",sans-serif;
+  --r-s:12px; --r-m:20px; --r-l:32px;
+  --shadow:0 18px 40px -22px rgba(23,37,84,.45);
+  --fast:160ms cubic-bezier(.2,.8,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body);overflow-wrap:break-word}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(1.9rem,1.4rem + 2vw,2.9rem)}
+h3{font-size:1.4rem;line-height:1.25;letter-spacing:0}
+p{margin:0;text-wrap:pretty}
+a{color:var(--primary)}
+button,input{font:inherit;color:inherit}
+button,a,summary,input[type=range]{touch-action:manipulation}
+button,summary{cursor:pointer}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px;border-radius:8px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-80px;background:var(--primary);color:#fff;padding:12px 20px;border-radius:var(--r-s);z-index:20}
+.skip:focus{top:12px}
+
+header{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:600 1.35rem/1 var(--head);color:var(--ink);text-decoration:none}
+.brand svg{width:34px;height:34px}
+nav{display:none;gap:8px}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;color:var(--ink);font-weight:700;text-decoration:none;border-radius:var(--r-s);transition:background var(--fast)}
+nav a:hover{background:rgba(30,64,175,.1)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border:0;border-radius:999px;background:var(--primary);color:var(--on-primary);font:600 1.15rem/1.2 var(--head);text-decoration:none;box-shadow:0 6px 0 var(--primary-dark);transition:transform var(--fast),box-shadow var(--fast),background var(--fast)}
+.btn:hover{background:#2449c4}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--primary-dark)}
+.btn svg{width:20px;height:20px}
+.text-btn{min-height:44px;padding:0;background:none;border:0;color:var(--primary);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.text-btn:hover{color:var(--ink)}
+
+/* apertura + orologio + calcolatore */
+.tool{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding-bottom:72px}
+.hero{padding:16px 0 8px}
+.hero h1{font-size:clamp(2.5rem,1.9rem + 2.5vw,3.8rem);line-height:1.04;letter-spacing:-.02em;text-wrap:wrap}
+.hero p{margin:20px 0 24px;font-size:clamp(1.1rem,1rem + .4vw,1.3rem);line-height:1.5;max-width:46ch}
+.hero small{display:block;margin-top:20px;font-size:1rem;color:var(--muted)}
+
+.clockbox{min-width:0;display:flex;flex-direction:column}
+.clockbox h2{font-size:1.5rem}
+.clockbox .how{color:var(--muted);margin-top:4px;max-width:52ch}
+.stage{position:relative;height:360px;max-height:max(280px,calc(100dvh - 24px));margin-inline:-16px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;border-radius:var(--r-l)}
+.stage:active{cursor:grabbing}
+.stage:focus-visible{outline-offset:-4px;border-radius:var(--r-l)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-weight:700}
+.leads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.leads path{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.leads circle{fill:var(--ink)}
+.tag{position:absolute;left:0;top:0;pointer-events:none;background:var(--card);border-radius:14px;padding:7px 12px 8px;box-shadow:var(--shadow);line-height:1.15;white-space:nowrap;will-change:transform}
+.tag span{display:block;font-size:.875rem;font-weight:700;color:var(--muted)}
+.tag b{font:600 1.35rem/1.15 var(--head)}
+.tag.real{background:var(--coin);color:var(--on-coin)}
+.tag.real span{color:var(--on-coin)}
+.stage[data-mode=load] .tag,.stage[data-mode=load] .leads,.stage[data-mode=flat] .leads{display:none}
+.stage:not([data-mode=load]) .wait{display:none}
+
+.stage[data-mode=flat]{height:auto;max-height:none;margin:16px 0 0;padding:20px 16px 12px;background:var(--bg-2);display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stage[data-mode=flat] .tag{position:static;white-space:normal;box-shadow:none;border:2px solid var(--line-soft)}
+.flat{grid-column:1/-1;display:flex;align-items:flex-end;gap:2px;height:220px;border-bottom:3px solid var(--ink)}
+.flat i{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;opacity:.45}
+.flat i.off{opacity:.13}
+.flat i.now{opacity:1;flex:2.4}
+.flat i::before,.flat i::after{content:"";display:block}
+.flat i::before{height:var(--lost);background:repeating-linear-gradient(0deg,var(--glass) 0 5px,var(--glass-edge) 5px 6px)}
+.flat i::after{height:var(--real);background:repeating-linear-gradient(0deg,var(--coin) 0 5px,var(--coin-edge) 5px 6px)}
+.flat-note{grid-column:1/-1;font-size:.95rem;color:var(--muted)}
+
+.dialrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px}
+.round{flex:none;width:56px;height:56px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--card);color:var(--primary);box-shadow:0 5px 0 var(--line);transition:transform var(--fast),box-shadow var(--fast),background var(--fast)}
+.round:hover{background:#fff}
+.round:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.round:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.round svg{width:24px;height:24px}
+.yearlabel{flex:0 1 8.2em;min-width:0;white-space:normal;text-align:center;font:600 1.6rem/1.1 var(--head)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;margin:20px 0 0;padding:0;list-style:none;font-size:1rem}
+.legend li{display:flex;align-items:center;gap:10px}
+.sw{flex:none;width:30px;height:18px;border-radius:5px;background:repeating-linear-gradient(0deg,var(--coin) 0 5px,var(--coin-edge) 5px 6px)}
+.sw.g{background:repeating-linear-gradient(0deg,var(--glass) 0 5px,var(--glass-edge) 5px 6px)}
+.under{display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px;margin-top:8px}
+details.table{width:100%;overflow-x:auto}
+summary{display:flex;align-items:center;justify-content:center;min-height:44px;font-weight:700;color:var(--primary);text-decoration:underline;text-underline-offset:4px;list-style:none}
+summary::-webkit-details-marker{display:none}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--r-m);overflow:hidden;font-size:1rem}
+th,td{padding:10px 14px;text-align:right;border-bottom:1px solid var(--line-soft)}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:800;line-height:1.25;vertical-align:bottom}
+tbody th{font-weight:700}
+tr:last-child>*{border-bottom:0}
+
+.calc{margin-top:32px;background:var(--card);border-radius:var(--r-l);padding:28px 20px 24px;box-shadow:var(--shadow);scroll-margin-top:16px}
+.calc h2{font-size:clamp(1.7rem,1.4rem + 1vw,2.2rem)}
+.field{margin-top:18px}
+.field .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.field .top>:first-child{flex:1 1 8.5rem}
+.field label{display:block;font-weight:800;line-height:1.25}
+.box{flex:none;display:flex;align-items:center;gap:6px;width:8.4rem;min-height:48px;padding:0 14px;background:#fff;border:2px solid var(--line);border-radius:var(--r-s);transition:border-color var(--fast)}
+.box:hover{border-color:var(--primary)}
+.box:focus-within{outline:3px solid var(--ring);outline-offset:2px;border-color:var(--primary)}
+.box input{width:100%;min-width:0;height:44px;border:0;background:none;outline:0;text-align:right;font-weight:800;font-size:1.125rem;font-variant-numeric:tabular-nums}
+.box span{font-weight:700;color:var(--muted)}
+.box:has([aria-invalid=true]){border-color:var(--error)}
+.hint{font-size:.95rem;line-height:1.4;color:var(--muted)}
+.err{display:flex;gap:8px;margin-top:4px;font-size:1rem;line-height:1.4;font-weight:700;color:var(--error)}
+.err:empty{display:none}
+.err svg{flex:none;width:20px;height:20px;margin-top:1px}
+
+input[type=range]{--p:0%;appearance:none;-webkit-appearance:none;display:block;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--primary) var(--p),var(--line-soft) var(--p))}
+input[type=range]::-moz-range-track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--primary) var(--p),var(--line-soft) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:radial-gradient(circle,var(--coin) 52%,var(--coin-edge) 54% 60%,var(--coin) 62%);border:3px solid var(--ink);transition:transform var(--fast)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--coin);border:3px solid var(--ink)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
+
+.results{margin-top:28px;padding-top:24px;border-top:2px dashed var(--line)}
+.results dl{margin:0;display:grid;gap:14px}
+.results dl>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;align-items:baseline}
+dt{font-weight:800;line-height:1.3}
+.results dd{margin:0;font:600 1.6rem/1.15 var(--head);text-align:right}
+.results dd.hint{flex-basis:100%;font:400 .95rem/1.4 var(--body);text-align:left}
+.results .main{background:var(--coin);color:var(--on-coin);margin-inline:-8px;padding:14px 16px;border-radius:var(--r-m)}
+.results .main dd.num{font-size:2rem}
+.results .main .hint{color:var(--on-coin)}
+.say{margin-top:20px;font-size:1.125rem;font-weight:700;line-height:1.45}
+
+/* tassi */
+.rates{background:var(--night);color:var(--night-ink);padding:80px 0}
+.rates .lead{margin-top:16px;color:var(--night-muted);font-size:1.15rem;max-width:58ch}
+.rates :focus-visible{outline-color:var(--coin)}
+.bce{margin-top:36px}
+.bce .top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px}
+.bce label{font:600 1.4rem/1.2 var(--head)}
+.bce output{font:600 clamp(2.6rem,2rem + 3vw,4rem)/1 var(--head);color:var(--coin)}
+.rates input[type=range]{--line-soft:#4a62ad;--primary:var(--coin)}
+.rates input[type=range]::-webkit-slider-thumb{border-color:#fff}
+.rates input[type=range]::-moz-range-thumb{border-color:#fff}
+.ends{display:flex;justify-content:space-between;color:var(--night-muted);font-weight:700}
+.effects{display:grid;gap:40px;margin-top:44px}
+.effects h3{font-size:1.35rem}
+.big{margin-top:6px;font:600 clamp(2.3rem,1.8rem + 2.4vw,3.4rem)/1.1 var(--head)}
+.big small{font:700 1.1rem/1.2 var(--body);color:var(--night-muted)}
+.roll{position:relative;height:44px;margin:14px 0 10px;background:var(--night-2);border-radius:8px}
+.roll i{position:absolute;inset:0;border-radius:8px;background:repeating-linear-gradient(90deg,var(--coin) 0 12px,var(--coin-edge) 12px 14px);clip-path:inset(0 calc(100% - var(--w)) 0 0 round 8px);transition:clip-path 220ms cubic-bezier(.2,.8,.3,1)}
+.roll b{position:absolute;top:-6px;bottom:-6px;left:var(--at);width:3px;margin-left:-1px;background:#fff;border-radius:2px}
+.effects p{color:var(--night-muted);max-width:52ch}
+.effects p strong{color:#fff}
+.simple{margin-top:44px;padding-top:24px;border-top:2px dashed #4a62ad;color:var(--night-muted);max-width:72ch}
+.simple strong{color:#fff}
+
+/* spiegazione */
+.why{background:var(--bg-2);padding:80px 0}
+.why .lead{margin-top:16px;font-size:1.15rem;color:var(--muted);max-width:60ch}
+.whygrid{display:grid;gap:48px;margin-top:40px}
+.tickets{display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
+.ticket{background:#fff;padding:22px 20px 34px;filter:drop-shadow(0 12px 16px rgba(23,37,84,.16));
+  --z:12px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%}
+.ticket h3{font-size:1.25rem}
+.ticket ul{list-style:none;margin:14px 0 0;padding:0}
+.ticket li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.ticket .tot{margin-top:8px;padding-top:12px;border-top:2px dashed var(--line);font:600 1.45rem/1.2 var(--head)}
+.words{margin:0;display:grid;gap:28px}
+.words dt{font:600 1.55rem/1.2 var(--head)}
+.words dd{margin:6px 0 0;max-width:56ch}
+.words mark{background:linear-gradient(transparent 58%,rgba(251,191,36,.65) 58%);color:inherit;font-weight:800}
+
+/* chiusura */
+.end{padding:80px 0 56px}
+.endgrid{display:grid;gap:36px}
+.end ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.end li{padding-left:34px;position:relative;max-width:64ch}
+.end li::before{content:"";position:absolute;left:0;top:.42em;width:20px;height:12px;border-radius:4px;background:repeating-linear-gradient(0deg,var(--coin) 0 3px,var(--coin-edge) 3px 4px)}
+.promise{margin-top:20px;font:600 1.35rem/1.35 var(--head);max-width:22ch}
+.end .btn{margin-top:28px}
+
+@media (min-width:600px){
+  .tickets{grid-template-columns:1fr 1fr}
+  .stage{height:520px}
+  .calc{padding:36px 32px 32px}
+}
+@media (min-width:768px){
+  nav{display:flex}
+  .effects{grid-template-columns:1fr 1fr;gap:56px}
+}
+@media (min-width:1024px){
+  .tool{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto;column-gap:40px;padding-bottom:112px}
+  .hero{grid-area:1/1;min-height:min(720px,calc(100dvh - 96px));display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 0 48px}
+  .clockbox{grid-area:1/2/3/3;position:sticky;top:var(--stick,16px);align-self:start}
+  .stage{height:clamp(380px,calc(100dvh - 330px),620px);margin-inline:0 -16px}
+  .stage[data-mode=flat]{margin-inline:0}
+  .calc{grid-area:2/1;margin-top:0}
+  .clockbox .how,.clockbox h2{padding-left:16px}
+  .whygrid{grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:72px;align-items:start}
+  .endgrid{grid-template-columns:5fr 7fr;gap:72px}
+  .rates,.why{padding:112px 0}
+  .end{padding:104px 0 72px}
+}
+@media (min-width:1320px){.stage:not([data-mode=flat]){margin-right:-32px}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#calcolatore">Vai al calcolatore</a>
+
+<header class="wrap">
+  <a class="brand" href="#inizio">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#1e40af"/><path d="M16 7v9l6 4" stroke="#fbbf24" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Quota Reale
+  </a>
+  <nav aria-label="Sezioni della pagina">
+    <a href="#calcolatore">Il tuo conto</a>
+    <a href="#tassi">Se i tassi cambiano</a>
+    <a href="#parole">Parole semplici</a>
+  </nav>
+</header>
+
+<main id="inizio">
+  <div class="wrap tool">
+    <section class="hero" aria-labelledby="titolo">
+      <h1 id="titolo">Quanto varranno davvero i&nbsp;tuoi risparmi?</h1>
+      <p>Il numero sul conto può salire mentre quello che ci compri scende. Scrivi quanto hai da parte, gira l'orologio e guarda la differenza.</p>
+      <a class="btn" id="start" href="#calcolatore">Scrivi i tuoi risparmi
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <small>È gratis. I numeri che scrivi restano in questa pagina.</small>
+    </section>
+
+    <section class="clockbox" aria-labelledby="t-orologio">
+      <h2 id="t-orologio">L'orologio dei soldi</h2>
+      <p class="how" id="how">Trascinalo di lato: ogni scatto è un anno. Puoi usare anche i pulsanti o le frecce della tastiera.</p>
+      <div class="stage" id="stage" data-mode="load" tabindex="0" role="slider" aria-label="Orologio dei soldi: anni che passano" aria-describedby="how" aria-valuemin="0" aria-valuemax="40" aria-valuenow="10">
+        <div class="wait" aria-hidden="true">Preparo l'orologio…</div>
+        <svg class="leads" aria-hidden="true"><path id="l1"/><path id="l2"/><circle id="c1" r="4"/><circle id="c2" r="4"/></svg>
+        <div class="tag" id="tagN" aria-hidden="true"><span>Sul conto leggi</span><b class="num"></b></div>
+        <div class="tag real" id="tagR" aria-hidden="true"><span>Ci compri come con</span><b class="num"></b><span>di oggi</span></div>
+      </div>
+      <div class="dialrow">
+        <button class="round" id="less" type="button" aria-label="Un anno in meno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <div class="yearlabel num" id="yearlabel">Tra 10 anni</div>
+        <button class="round" id="more" type="button" aria-label="Un anno in più"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+      <ul class="legend">
+        <li><span class="sw" aria-hidden="true"></span>Monete d'oro: quello che ci compri</li>
+        <li><span class="sw g" aria-hidden="true"></span>Monete di vetro: mangiate dai prezzi</li>
+      </ul>
+      <div class="under">
+        <button class="text-btn" id="tilt" type="button" hidden>Guarda dall'alto</button>
+        <details class="table">
+          <summary>Leggi i numeri in tabella</summary>
+          <table>
+            <caption class="sr">Cifra sul conto e valore reale ogni cinque anni</caption>
+            <thead><tr><th scope="col">Anni</th><th scope="col">Sul conto</th><th scope="col">In euro di oggi</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </details>
+      </div>
+    </section>
+
+    <section class="calc" id="calcolatore" aria-labelledby="t-calc">
+      <h2 id="t-calc">Fai il tuo conto</h2>
+      <form id="form" novalidate>
+        <div class="field">
+          <div class="top"><label for="savings">I tuoi risparmi</label><div class="box"><input id="savings" inputmode="decimal" autocomplete="off" value="10.000" aria-describedby="e-savings"><span aria-hidden="true">€</span></div></div>
+          <input type="range" id="r-savings" min="0" max="100000" step="500" value="10000" aria-label="Risparmi in euro, cursore">
+          <div class="err" id="e-savings" role="alert"></div>
+        </div>
+        <div class="field">
+          <div class="top"><div><label for="interest">Interesse annuo</label><p class="hint" id="h-interest">Quanto ti dà la banca</p></div><div class="box"><input id="interest" inputmode="decimal" autocomplete="off" value="1" aria-describedby="h-interest e-interest"><span aria-hidden="true">%</span></div></div>
+          <input type="range" id="r-interest" min="0" max="15" step="0.1" value="1" aria-label="Interesse annuo, cursore">
+          <div class="err" id="e-interest" role="alert"></div>
+        </div>
+        <div class="field">
+          <div class="top"><div><label for="inflation">Inflazione annua</label><p class="hint" id="h-inflation">Quanto salgono i prezzi</p></div><div class="box"><input id="inflation" inputmode="decimal" autocomplete="off" value="2" aria-describedby="h-inflation e-inflation"><span aria-hidden="true">%</span></div></div>
+          <input type="range" id="r-inflation" min="0" max="15" step="0.1" value="2" aria-label="Inflazione annua, cursore">
+          <div class="err" id="e-inflation" role="alert"></div>
+        </div>
+        <div class="field">
+          <div class="top"><div><label for="years">Per quanti anni</label><p class="hint" id="h-years">È collegato all'orologio</p></div><div class="box"><input id="years" inputmode="numeric" autocomplete="off" value="10" aria-describedby="h-years e-years"><span aria-hidden="true">anni</span></div></div>
+          <input type="range" id="r-years" min="0" max="40" step="1" value="10" aria-label="Anni, cursore">
+          <div class="err" id="e-years" role="alert"></div>
+        </div>
+      </form>
+      <div class="results">
+        <dl>
+          <div><dt>Cifra sul conto</dt><dd class="num" id="o-nominal"></dd></div>
+          <div class="main"><dt>Valore reale</dt><dd class="num" id="o-real"></dd><dd class="hint">In euro di oggi: quello che ci compri davvero</dd></div>
+          <div><dt>Potere d'acquisto perso</dt><dd class="num" id="o-lost"></dd><dd class="hint">La differenza tra le due cifre qui sopra</dd></div>
+        </dl>
+        <p class="say" id="say"></p>
+        <button class="text-btn" id="reset" type="button">Rimetti i numeri iniziali</button>
+      </div>
+      <div class="sr" role="status" id="status"></div>
+    </section>
+  </div>
+
+  <section class="rates" id="tassi" aria-labelledby="t-tassi">
+    <div class="wrap">
+      <h2 id="t-tassi">E se i tassi cambiano?</h2>
+      <p class="lead">La BCE è la Banca Centrale Europea. Il suo tasso è il prezzo di base del denaro: quando si muove, si muovono anche i mutui variabili e i conti deposito. Sposta il cursore e guarda.</p>
+      <div class="bce">
+        <div class="top"><label for="bce">Tasso BCE</label><output for="bce" class="num" id="o-bce"></output></div>
+        <input type="range" id="bce" min="0" max="6" step="0.25" value="2">
+        <div class="ends" aria-hidden="true"><span>0%</span><span>6%</span></div>
+      </div>
+      <div class="effects">
+        <div>
+          <h3>La rata del mutuo variabile</h3>
+          <div class="big"><span class="num" id="o-rata"></span> <small>al mese</small></div>
+          <div class="roll" aria-hidden="true"><i id="w-rata"></i><b id="at-rata"></b></div>
+          <p id="t-rata"></p>
+        </div>
+        <div>
+          <h3>L'interesse del conto deposito</h3>
+          <div class="big"><span class="num" id="o-dep"></span> <small>all'anno</small></div>
+          <div class="roll" aria-hidden="true"><i id="w-dep"></i><b id="at-dep"></b></div>
+          <p id="t-dep"></p>
+        </div>
+      </div>
+      <p class="simple"><strong>Sono ipotesi semplificate.</strong> Mutuo da 150.000&nbsp;€ in 25 anni, con tasso BCE più 1,5 punti. Conto deposito al 60% del tasso BCE. Le banche vere applicano condizioni diverse. La linea bianca segna il punto di partenza, con il tasso al 2%.</p>
+      <div class="sr" role="status" id="status2"></div>
+    </div>
+  </section>
+
+  <section class="why" id="parole" aria-labelledby="t-parole">
+    <div class="wrap">
+      <h2 id="t-parole">Tre parole, una spesa al supermercato</h2>
+      <p class="lead">Oggi hai 20&nbsp;€ e ci paghi giusto questa spesa. Invece di farla, metti i 20&nbsp;€ sul conto e torni tra 10 anni a comprare le stesse cose.</p>
+      <div class="whygrid">
+        <div class="tickets">
+          <div class="ticket"><h3>Oggi</h3><ul>
+            <li>Olio <span class="num">8,00&nbsp;€</span></li><li>Caffè <span class="num">6,00&nbsp;€</span></li><li>Formaggio <span class="num">3,00&nbsp;€</span></li><li>Pane <span class="num">2,00&nbsp;€</span></li><li>Pasta <span class="num">1,00&nbsp;€</span></li>
+            <li class="tot">Totale <span class="num">20,00&nbsp;€</span></li></ul></div>
+          <div class="ticket"><h3>Tra 10 anni</h3><ul>
+            <li>Olio <span class="num">9,75&nbsp;€</span></li><li>Caffè <span class="num">7,31&nbsp;€</span></li><li>Formaggio <span class="num">3,66&nbsp;€</span></li><li>Pane <span class="num">2,44&nbsp;€</span></li><li>Pasta <span class="num">1,22&nbsp;€</span></li>
+            <li class="tot">Totale <span class="num">24,38&nbsp;€</span></li></ul></div>
+          <p class="hint" style="grid-column:1/-1">Prezzi inventati per l'esempio, con inflazione al 2% e interesse all'1% ogni anno.</p>
+        </div>
+        <dl class="words">
+          <div><dt>Inflazione</dt><dd>I prezzi salgono un po' ogni anno. Il carrello è identico, ma passa <mark>da 20&nbsp;€ a 24,38&nbsp;€</mark>.</dd></div>
+          <div><dt>Interesse</dt><dd>È quello che la banca aggiunge ai tuoi soldi. I tuoi 20&nbsp;€ sul conto <mark>diventano 22,09&nbsp;€</mark>. Il numero è salito, ma alla cassa ti mancano 2,29&nbsp;€.</dd></div>
+          <div><dt>Valore reale</dt><dd>È quanto pesano quei 22,09&nbsp;€ con i prezzi di oggi: <mark>come avere 18,12&nbsp;€ adesso</mark>. Hai più euro, ma qualcosa resta sullo scaffale.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="end">
+  <div class="wrap endgrid">
+    <div>
+      <h2>Come facciamo i conti</h2>
+      <p class="promise">Serve a capire, non è un consiglio di investimento.</p>
+      <a class="btn" href="#calcolatore" id="again">Prova altri numeri</a>
+    </div>
+    <ul>
+      <li>Interesse e inflazione restano uguali per tutti gli anni. Nella realtà cambiano.</li>
+      <li>Gli interessi restano sul conto e l'anno dopo fruttano anche loro.</li>
+      <li>Non aggiungi e non togli soldi lungo la strada.</li>
+      <li>Tasse, bolli e spese del conto non sono compresi.</li>
+      <li>Il valore reale è la cifra sul conto divisa per quanto sono cresciuti i prezzi.</li>
+      <li>Mutuo e conto deposito sono ipotesi semplificate: tasso BCE più 1,5 punti per il mutuo, 60% del tasso BCE per il deposito.</li>
+      <li>Le cifre sono arrotondate, quindi una somma può differire di un euro.</li>
+    </ul>
+  </div>
+</footer>
+<noscript><p style="padding:24px;text-align:center">Per usare l'orologio e il calcolatore serve JavaScript attivo nel browser.</p></noscript>
+
+<script>
+/* ---------- conti ---------- */
+const nominalAt = (s, i, y) => s * (1 + i / 100) ** y;
+const realAt = (s, i, f, y) => nominalAt(s, i, y) / (1 + f / 100) ** y;
+const payment = (cap, rate, years) => {
+  const m = rate / 100 / 12, n = years * 12;
+  return m ? cap * m / (1 - (1 + m) ** -n) : cap / n;
+};
+console.assert(Math.round(nominalAt(1e4, 1, 10)) === 11046 && Math.round(realAt(1e4, 1, 2, 10)) === 9062 && payment(150000, 3.5, 25).toFixed(2) === '750.94', 'Formule da controllare');
+
+/* ---------- formato italiano ---------- */
+const nf = d => new Intl.NumberFormat('it-IT', {minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always'});
+const N0 = nf(0), N2 = nf(2), PCT = new Intl.NumberFormat('it-IT', {maximumFractionDigits: 2});
+const eur = (v, d) => (d ? N2 : N0).format(v) + '\u00a0€';
+function parseIt(text) {
+  const t = text.replace(/[\s€%]/g, '');
+  if (!/^[-+]?[\d.,]*\d[\d.,]*$/.test(t)) return NaN;
+  const thousands = /^[-+]?\d{1,3}(\.\d{3})+(,\d*)?$/.test(t);
+  if (thousands) return Number(t.replace(/\./g, '').replace(',', '.'));
+  return Number(t.replace(',', '.'));
+}
+console.assert(parseIt('10.000,5') === 10000.5 && parseIt('1.5') === 1.5 && parseIt('1,5') === 1.5 && Number.isNaN(parseIt('1,2,3')) && Number.isNaN(parseIt('')));
+
+/* ---------- stato ---------- */
+const $ = id => document.getElementById(id);
+const START = {savings: 10000, interest: 1, inflation: 2, years: 10};
+const S = {...START};
+const MAX = {savings: 10000000, interest: 15, inflation: 15, years: 40};
+const show = {savings: v => PCT.format(v), interest: v => PCT.format(v), inflation: v => PCT.format(v), years: v => String(v)};
+const unit = {savings: '\u00a0€', interest: '%', inflation: '%', years: ' anni'};
+const app = {S, yf: S.years, dragging: false, tilt: 0, draw: null, pick: null};
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const stage = $('stage');
+const cents = () => S.savings < 1000;
+const yearText = y => y === 0 ? 'Oggi' : y === 1 ? 'Tra 1 anno' : `Tra ${y} anni`;
+
+function fill(r) { r.style.setProperty('--p', (r.value - r.min) / (r.max - r.min) * 100 + '%'); }
+function setError(k, msg) {
+  $('e-' + k).innerHTML = msg ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg><span></span>' : '';
+  if (msg) $('e-' + k).lastChild.textContent = msg;
+  $(k).setAttribute('aria-invalid', msg ? 'true' : 'false');
+}
+function check(k, text) {
+  const using = ` Per ora uso ${show[k](S[k])}${k === 'years' && S[k] === 1 ? ' anno' : unit[k]}.`;
+  if (!text.trim()) return 'Qui manca un numero.' + using;
+  const v = parseIt(text);
+  if (Number.isNaN(v)) return 'Usa solo cifre, per esempio ' + show[k](START[k]) + '.' + using;
+  if (v < 0 || v > MAX[k]) return `Scegli un numero da 0 a ${PCT.format(MAX[k])}.` + using;
+  if (k === 'years' && !Number.isInteger(v)) return 'Scrivi gli anni interi, senza virgola.' + using;
+  S[k] = v;
+  return '';
+}
+
+function setTags(y) {
+  $('tagN').querySelector('b').textContent = eur(nominalAt(S.savings, S.interest, y), cents());
+  $('tagR').querySelector('b').textContent = eur(realAt(S.savings, S.interest, S.inflation, y), cents());
+}
+
+function sentence(n, r) {
+  const y = S.years, a = eur(S.savings, cents());
+  if (!S.savings) return 'Scrivi quanto hai da parte per vedere il risultato.';
+  if (!y) return 'Siamo a oggi: le due cifre sono uguali. Aggiungi qualche anno.';
+  const when = yearText(y).toLowerCase();
+  if (Math.abs(r - S.savings) < S.savings * 5e-4) return `Interesse e prezzi vanno di pari passo: ${when} ci compri le stesse cose di oggi.`;
+  return r < S.savings
+    ? `Oggi hai ${a}. ${yearText(y)} sul conto leggi ${eur(n, cents())}, ma ci compri quello che oggi costa ${eur(r, cents())}.`
+    : `Buona notizia: con questi numeri i tuoi soldi crescono più dei prezzi. ${yearText(y)} ci compri quello che oggi costa ${eur(r, cents())}.`;
+}
+
+let sayTimer;
+function update(source) {
+  const n = nominalAt(S.savings, S.interest, S.years), r = realAt(S.savings, S.interest, S.inflation, S.years);
+  for (const k of Object.keys(S)) {
+    if (source !== k) $(k).value = $(k).getAttribute('aria-invalid') === 'true' ? $(k).value : show[k](S[k]);
+    $('r-' + k).value = S[k]; fill($('r-' + k));
+  }
+  $('r-savings').setAttribute('aria-valuetext', eur(S.savings));
+  for (const k of ['interest', 'inflation']) $('r-' + k).setAttribute('aria-valuetext', PCT.format(S[k]) + '%');
+  $('o-nominal').textContent = eur(n, cents());
+  $('o-real').textContent = eur(r, cents());
+  $('o-lost').textContent = eur(n - r, cents());
+  $('say').textContent = sentence(n, r);
+  $('yearlabel').textContent = yearText(S.years);
+  $('less').disabled = S.years === 0; $('more').disabled = S.years === 40;
+  stage.setAttribute('aria-valuenow', S.years);
+  stage.setAttribute('aria-valuetext', `${yearText(S.years)}: sul conto ${eur(n, cents())}, ci compri come con ${eur(r, cents())} di oggi`);
+  $('rows').innerHTML = [0, 5, 10, 15, 20, 25, 30, 35, 40].map(y => `<tr><th scope="row">${y || 'Oggi'}</th><td class="num">${eur(nominalAt(S.savings, S.interest, y), cents())}</td><td class="num">${eur(realAt(S.savings, S.interest, S.inflation, y), cents())}</td></tr>`).join('');
+  if (source) { clearTimeout(sayTimer); sayTimer = setTimeout(() => $('status').textContent = $('say').textContent, 700); }
+  if (!app.dragging) app.yf = S.years;
+  if (stage.dataset.mode === 'flat') drawFlat();
+  if (app.draw) app.draw(); else setTags(S.years);
+  rates();
+}
+
+/* ---------- campi ---------- */
+for (const k of Object.keys(S)) {
+  $(k).addEventListener('input', () => { setError(k, check(k, $(k).value)); update(k); });
+  $(k).addEventListener('blur', () => { if ($(k).getAttribute('aria-invalid') !== 'true') $(k).value = show[k](S[k]); });
+  $('r-' + k).addEventListener('input', e => { S[k] = Number(e.target.value); setError(k, ''); update('r-' + k); });
+}
+$('form').addEventListener('submit', e => e.preventDefault());
+$('reset').addEventListener('click', () => { Object.assign(S, START); Object.keys(S).forEach(k => setError(k, '')); update('reset'); });
+for (const id of ['start', 'again']) $(id).addEventListener('click', e => {
+  e.preventDefault();
+  $('calcolatore').scrollIntoView({behavior: calm.matches ? 'auto' : 'smooth'});
+  $('savings').focus({preventScroll: true}); $('savings').select();
+});
+
+/* ---------- orologio: comandi comuni a 3D e versione piatta ---------- */
+function setYear(y) { S.years = Math.min(40, Math.max(0, Math.round(y))); setError('years', ''); update(); }
+$('less').addEventListener('click', () => setYear(S.years - 1));
+$('more').addEventListener('click', () => setYear(S.years + 1));
+stage.addEventListener('keydown', e => {
+  const y = {ArrowRight: S.years + 1, ArrowUp: S.years + 1, ArrowLeft: S.years - 1, ArrowDown: S.years - 1, PageUp: S.years + 5, PageDown: S.years - 5, Home: 0, End: 40}[e.key];
+  if (y !== undefined) { e.preventDefault(); setYear(y); }
+});
+let drag = null;
+stage.addEventListener('pointerdown', e => {
+  if (e.button) return;
+  drag = {x: e.clientX, y: e.clientY, from: app.yf, tilt: app.tilt, moved: false};
+  stage.setPointerCapture(e.pointerId);
+});
+stage.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+  drag.moved = app.dragging = true;
+  app.yf = Math.min(40, Math.max(0, drag.from - dx / Math.max(18, stage.clientWidth / 22)));
+  if (e.pointerType === 'mouse') app.tilt = Math.min(1, Math.max(-.6, drag.tilt + dy / 260));
+  setYear(app.yf);
+});
+function drop(e) {
+  if (!drag) return;
+  const tap = !drag.moved && e.type === 'pointerup';
+  drag = null; app.dragging = false;
+  const y = tap ? (app.pick ? app.pick(e.clientX, e.clientY) : pickFlat(e.clientX)) : S.years;
+  setYear(y ?? S.years);
+}
+stage.addEventListener('pointerup', drop);
+stage.addEventListener('pointercancel', drop);
+$('tilt').addEventListener('click', () => {
+  app.tilt = app.tilt > .5 ? 0 : 1;
+  $('tilt').textContent = app.tilt ? 'Guarda di fronte' : "Guarda dall'alto";
+  app.draw?.();
+});
+
+/* ---------- versione piatta, se il 3D non parte ---------- */
+function showFlat() {
+  if (stage.dataset.mode === 'flat') return;
+  app.draw = app.pick = null;
+  stage.querySelector('canvas')?.remove();
+  stage.dataset.mode = 'flat'; $('tilt').hidden = true;
+  stage.insertAdjacentHTML('beforeend', '<div class="flat" id="flat">' + '<i></i>'.repeat(41) + '</div><p class="flat-note">Il disegno in 3D non è partito, ma i conti sono gli stessi. Ogni colonna è un anno, da oggi a 40.</p>');
+  update();
+}
+function drawFlat() {
+  const top = nominalAt(S.savings, S.interest, 40) || 1;
+  [...$('flat').children].forEach((el, y) => {
+    const n = nominalAt(S.savings, S.interest, y), r = realAt(S.savings, S.interest, S.inflation, y);
+    el.style.setProperty('--real', r / top * 100 + '%'); el.style.setProperty('--lost', (n - r) / top * 100 + '%');
+    el.className = y === S.years ? 'now' : y > S.years ? 'off' : '';
+  });
+}
+function pickFlat(x) {
+  if (!$('flat')) return S.years;
+  const i = [...$('flat').children].findIndex(el => x <= el.getBoundingClientRect().right);
+  return i < 0 ? 40 : i;
+}
+
+/* ---------- tassi ---------- */
+const RMAX = payment(150000, 7.5, 25), RBASE = payment(150000, 3.5, 25);
+$('at-rata').style.setProperty('--at', RBASE / RMAX * 100 + '%');
+$('at-dep').style.setProperty('--at', 1.2 / 3.6 * 100 + '%');
+let rateTimer;
+function rates(e) {
+  const b = Number($('bce').value), rata = payment(150000, b + 1.5, 25), dep = b * .6, diff = rata - RBASE;
+  fill($('bce'));
+  $('o-bce').textContent = PCT.format(b) + '%'; $('bce').setAttribute('aria-valuetext', PCT.format(b) + '%');
+  $('o-rata').textContent = eur(rata, true); $('o-dep').textContent = PCT.format(dep) + '%';
+  $('w-rata').style.setProperty('--w', rata / RMAX * 100 + '%'); $('w-dep').style.setProperty('--w', dep / 3.6 * 100 + '%');
+  $('t-rata').innerHTML = `Tasso del mutuo: ${PCT.format(b + 1.5)}%. ` + (Math.abs(diff) < .005 ? 'È il punto di partenza, con il tasso BCE al 2%.' : `<strong class="num">${eur(Math.abs(diff), true)} ${diff > 0 ? 'in più' : 'in meno'}</strong> ogni mese rispetto al tasso BCE al 2%.`);
+  $('t-dep').innerHTML = !dep ? 'Con il tasso BCE a zero, in questo esempio il conto deposito non rende nulla.' : S.savings ? `Sui tuoi ${eur(S.savings, cents())} sono <strong class="num">${eur(S.savings * dep / 100, true)}</strong> in un anno, prima delle tasse.` : 'Scrivi i tuoi risparmi nel calcolatore per vedere quanti euro sono.';
+  if (e) { clearTimeout(rateTimer); rateTimer = setTimeout(() => $('status2').textContent = `Rata ${eur(rata, true)} al mese, conto deposito ${PCT.format(dep)}% all'anno`, 700); }
+}
+$('bce').addEventListener('input', rates);
+
+/* se la colonna dell'orologio è più alta dello schermo (tabella aperta) deve restare raggiungibile il fondo */
+const box = document.querySelector('.clockbox');
+const stick = () => box.style.setProperty('--stick', Math.min(16, innerHeight - box.offsetHeight - 16) + 'px');
+new ResizeObserver(stick).observe(box); addEventListener('resize', stick);
+
+update();
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<script type="module">
+/* Il quadrante gira sotto la lancetta: l'anno scelto è sempre davanti, il passato a sinistra, il futuro a destra. */
+const late = setTimeout(showFlat, 12000);
+try {
+  const [T, {RoomEnvironment}] = await Promise.all([
+    import('three'),
+    import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js')
+  ]);
+  await Promise.race([document.fonts.load('600 80px Fredoka'), new Promise(r => setTimeout(r, 2500))]);
+  if (stage.dataset.mode === 'load') build(T, RoomEnvironment);
+} catch (err) { console.warn('3D non disponibile:', err.message); showFlat(); }
+clearTimeout(late);
+
+function build(T, RoomEnvironment) {
+  const renderer = new T.WebGLRenderer({antialias: true, alpha: true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  renderer.toneMapping = T.NeutralToneMapping;
+  const canvas = renderer.domElement;
+  canvas.setAttribute('aria-hidden', 'true');           // il contenitore è già uno slider con testo completo
+  canvas.addEventListener('webglcontextlost', showFlat);
+
+  const scene = new T.Scene();
+  const pm = new T.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture;
+  scene.environmentIntensity = .62;
+  const camera = new T.PerspectiveCamera(28, 1, 1, 80);
+  const sun = new T.DirectionalLight(0xfff4dc, 2.3);
+  sun.position.set(-5, 11, 4); sun.castShadow = true;
+  Object.assign(sun.shadow.camera, {left: -7, right: 7, top: 7, bottom: -7, near: 1, far: 26});
+  sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 6; sun.shadow.normalBias = .03;
+  scene.add(sun);
+
+  const clay = (color, o = {}) => new T.MeshPhysicalMaterial({color, roughness: .42, clearcoat: .5, clearcoatRoughness: .35, ...o});
+  const add = (geo, mat, x = 0, y = 0, z = 0, cast = true) => {
+    const m = new T.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = cast; m.receiveShadow = true; scene.add(m); return m;
+  };
+  const lathe = (pts, seg = 96) => new T.LatheGeometry(pts.map(p => new T.Vector2(...p)), seg);
+  const rounded = (r0, r1, y0, y1, b) => {            // profilo ad angoli morbidi
+    const p = [[r0, y0]];
+    for (let i = 0; i <= 8; i++) { const a = -Math.PI / 2 + i / 8 * Math.PI / 2; p.push([r1 - b + Math.cos(a) * b, y0 + b + Math.sin(a) * b]); }
+    for (let i = 0; i <= 8; i++) { const a = i / 8 * Math.PI / 2; p.push([r1 - b + Math.cos(a) * b, y1 - b + Math.sin(a) * b]); }
+    p.push([r0, y1]); return p;
+  };
+
+  /* sveglia appoggiata sul retro */
+  const blue = clay(0x2450d6), pale = clay(0x8fb0ff), navy = clay(0x172554), orange = clay(0xf0641e);
+  const floor = new T.Mesh(new T.PlaneGeometry(60, 60), new T.ShadowMaterial({color: 0x172554, opacity: .2}));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = -1.3; floor.receiveShadow = true; scene.add(floor);
+  add(lathe(rounded(0, 4.35, -1.25, -.02, .5)), blue);
+  add(lathe([[3.98, -.02], ...rounded(3.98, 4.4, -.3, .17, .2).slice(1), [3.98, -.02]]), blue);
+  add(new T.CircleGeometry(4, 96).rotateX(-Math.PI / 2), clay(0xf6f9ff, {roughness: .7, clearcoat: 0}), 0, 0, 0, false);
+  for (const s of [-1, 1]) {
+    const bell = add(lathe([...Array(13)].map((_, i) => { const a = i / 12 * Math.PI / 2; return [Math.cos(a) * 1.25, Math.sin(a) * 1.0]; }).concat([[0, 1.0]]), 48), pale);
+    const dir = new T.Vector3(Math.sin(s * .52), 1.15, -Math.cos(s * .52)).normalize();
+    bell.material.side = T.DoubleSide;
+    bell.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), dir);
+    bell.position.set(Math.sin(s * .52) * 5.15, -.55, -Math.cos(s * .52) * 5.15);
+    add(new T.SphereGeometry(.2, 24, 16), navy).position.copy(bell.position).addScaledVector(dir, 1.05);
+    const foot = add(new T.CapsuleGeometry(.24, .7, 8, 20), navy);
+    const fd = new T.Vector3(Math.sin(s * .62), 0, Math.cos(s * .62));
+    foot.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), fd); foot.position.copy(fd).multiplyScalar(4.6).setY(-.85);
+  }
+  add(new T.CapsuleGeometry(.12, 1.0, 8, 16).rotateX(Math.PI / 2), navy, 0, -.45, -4.7);
+  add(new T.SphereGeometry(.3, 24, 16), orange, 0, -.4, -5.35);
+
+  /* lancette: la corta indica sempre l'anno scelto, la lunga fa un giro per ogni anno */
+  const hand = (len, w, mat, y) => { const g = new T.CapsuleGeometry(w, len, 8, 16).rotateX(Math.PI / 2).translate(0, 0, len / 2); g.scale(1, .5, 1); return add(g, mat, 0, y, 0); };
+  hand(1.35, .13, navy, .16);
+  const sweep = hand(1.75, .065, orange, .3);
+  add(lathe(rounded(0, .3, 0, .42, .12), 40), navy);
+
+  /* scritte sul quadrante */
+  const label = (text, size, color, bg) => {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 128;
+    const x = c.getContext('2d');
+    if (bg) { x.fillStyle = bg; x.beginPath(); x.roundRect(28, 6, 200, 116, 58); x.fill(); }
+    x.font = `600 ${size}px Fredoka, "Trebuchet MS", sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = color; x.fillText(text, 128, 69);
+    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t;
+  };
+  const flatPlane = (w, h, map) => {
+    const m = new T.Mesh(new T.PlaneGeometry(w, h).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({map, transparent: true, toneMapped: false, depthWrite: false}));
+    scene.add(m); return m;
+  };
+  const numbers = [0, 5, 10, 15, 20, 25, 30, 35, 40].map(y => ({y, m: flatPlane(1.0, .5, label(y, 92, '#33477f'))}));
+  const badge = flatPlane(1.16, .58, null); badge.position.set(0, .03, 3.42);
+  const badgeMaps = {};
+
+  /* pile di monete */
+  const RING = 2.74, TH = .115, HMAX = 2.05, PER = 22, STEP = 7.9 * Math.PI / 180, GAP = 8.5 * Math.PI / 180;
+  const coinGeo = lathe(rounded(0, 1, 0, .95, .16), 40);
+  const inst = (geo, mat, n, shadow) => { const m = new T.InstancedMesh(geo, mat, n); m.castShadow = shadow; m.receiveShadow = shadow; m.frustumCulled = false; scene.add(m); return m; };
+  const gold = inst(coinGeo, clay(0xffb80f, {metalness: .35, roughness: .32}), 41 * PER, true);
+  const glass = inst(coinGeo, clay(0x6d9bff, {transparent: true, opacity: .42, roughness: .08, clearcoat: 1, depthWrite: false}), 41 * PER, false);
+  const slots = inst(new T.CylinderGeometry(1, 1, .03, 32), clay(0xc3d3f7, {roughness: .8, clearcoat: 0}), 41, false);
+  slots.receiveShadow = true;
+  const euro = flatPlane(.62, .31, label('€', 120, '#8a5200'));
+
+  const M = new T.Matrix4(), P = new T.Vector3(), Q = new T.Quaternion(), K = new T.Vector3(), UP = new T.Vector3(0, 1, 0);
+  const cur = {y: calm.matches ? S.years : 0, tilt: 0, n: new Float64Array(41), r: new Float64Array(41)};
+  const goal = {n: new Float64Array(41), r: new Float64Array(41)};
+  const front = {n: 0, r: 0, rad: .2, x: 0, z: RING};
+  const near = d => Math.max(0, 1 - Math.abs(d));
+  const angle = d => d * STEP + Math.sign(d) * Math.min(1, Math.abs(d)) * GAP;   // più spazio attorno all'anno scelto
+
+  function targets() {
+    const top = Math.max(1e-9, Math.min(nominalAt(S.savings, S.interest, 40), S.savings * 4), nominalAt(S.savings, S.interest, S.years));
+    for (let y = 0; y < 41; y++) {
+      goal.n[y] = Math.min(1.3, nominalAt(S.savings, S.interest, y) / top) * HMAX;
+      goal.r[y] = Math.min(1.3, realAt(S.savings, S.interest, S.inflation, y) / top) * HMAX;
+    }
+  }
+  function pile(mesh, i, x, z, rad, from, to) {
+    for (let h = from; to - h > .004; h += TH) {
+      M.compose(P.set(x, h, z), Q.identity(), K.set(rad, Math.min(TH, to - h), rad)); mesh.setMatrixAt(i++, M);
+      if (i >= 41 * PER) break;
+    }
+    return i;
+  }
+  function pose() {
+    let g = 0, v = 0; front.n = front.r = 0;
+    for (let y = 0; y < 41; y++) {
+      const d = y - cur.y, a = angle(d), f = near(d), rad = .175 + .19 * f, grow = Math.min(1, Math.max(0, 1 - d));
+      const x = Math.sin(a) * RING, z = Math.cos(a) * RING;
+      slots.setMatrixAt(y, M.compose(P.set(x, .012, z), Q.identity(), K.set(rad * 1.12, 1, rad * 1.12)));
+      const hr = cur.r[y] * grow, hn = cur.n[y] * grow;
+      g = pile(gold, g, x, z, rad, .03, .03 + hr);
+      v = pile(glass, v, x, z, rad, .03 + hr, .03 + hn);
+      if (f >= .5) { front.n = hn; front.r = hr; front.rad = rad; front.x = x; front.z = z; euro.position.set(x, .045 + hr, z); euro.visible = hr > .05; }
+    }
+    gold.count = g; glass.count = v;
+    for (const m of [gold, glass, slots]) m.instanceMatrix.needsUpdate = true;
+    for (const {y, m} of numbers) {
+      const d = y - cur.y, a = angle(d);
+      m.position.set(Math.sin(a) * 3.46, .02, Math.cos(a) * 3.46); m.rotation.y = a; m.visible = Math.abs(d) > 1.4;
+    }
+    sweep.rotation.y = -cur.y * Math.PI * 2 + Math.PI * .8;
+    const yr = Math.round(cur.y);
+    badge.material.map = badgeMaps[yr] ??= label(yr, 96, '#ffffff', '#172554'); badge.material.needsUpdate = true;
+    return yr;
+  }
+
+  let W = 0, H = 0;
+  const edges = [[-2.9, .85, -5.4], [2.9, .85, -5.4], [-2.95, -.95, 4.1], [2.95, -.95, 4.1]];
+  for (let i = 0; i < 24; i++) for (const y of [-1.25, .2]) edges.push([Math.cos(i / 24 * 2 * Math.PI) * 4.4, y, Math.sin(i / 24 * 2 * Math.PI) * 4.4]);
+  let dist = 20;
+  function look() {                                     // inquadra sempre tutta la sveglia, da ogni inclinazione
+    const e = (38 + (cur.tilt > 0 ? 38 : 24) * cur.tilt) * Math.PI / 180;
+    for (let k = 0; k < 4; k++) {
+      camera.position.set(0, Math.sin(e) * dist, Math.cos(e) * dist); camera.lookAt(0, 0, 0);
+      camera.updateMatrixWorld(); camera.updateProjectionMatrix();
+      const pts = edges.map(p => P.set(...p).project(camera).toArray()), ys = pts.map(p => p[1]);
+      const lo = Math.min(...ys), hi = Math.max(...ys), wide = Math.max(...pts.map(p => p[0]));
+      if (k < 3) { dist *= Math.max(wide / (W < 600 ? .97 : .88), (hi - lo) / 1.9); continue; }
+      camera.projectionMatrix.elements[9] += (hi + lo) / 2;   // sposta l'obiettivo, non la prospettiva
+      camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+    }
+  }
+  const px = (x, y, z) => { P.set(x, y, z).project(camera); return [(P.x + 1) / 2 * W, (1 - P.y) / 2 * H]; };
+  function tags(yr) {
+    setTags(yr);
+    const [xn, yn] = px(front.x + front.rad * .8, front.n + .03, front.z), [xr, yr2] = px(front.x + front.rad, front.r * .55 + .03, front.z);
+    const left = Math.min(px(front.rad * .8, front.n, RING)[0] + (W < 600 ? 24 : 56), W - 8 - Math.max($('tagN').offsetWidth, $('tagR').offsetWidth));
+    const hN = $('tagN').offsetHeight, hR = $('tagR').offsetHeight;
+    const topN = Math.max(4, Math.min(yn - hN - 6, yr2 - hN - 24)), topR = Math.max(yr2 - hR / 2, topN + hN + 10);
+    $('tagN').style.transform = `translate(${left}px,${topN}px)`; $('tagR').style.transform = `translate(${left}px,${topR}px)`;
+    $('l1').setAttribute('d', `M${xn} ${yn}L${left - 8} ${topN + hN / 2}H${left}`);
+    $('l2').setAttribute('d', `M${xr} ${yr2}L${left - 8} ${topR + hR / 2}H${left}`);
+    $('c1').setAttribute('cx', xn); $('c1').setAttribute('cy', yn); $('c2').setAttribute('cx', xr); $('c2').setAttribute('cy', yr2);
+  }
+
+  let raf = 0, last = 0, intro = !calm.matches;
+  function frame(now) {
+    raf = 0;
+    const dt = Math.min(.1, (now - last) / 1000 || .016); last = now;
+    const snap = calm.matches; let rest = 0;
+    const to = (a, b, k) => { const n = snap || Math.abs(b - a) < .0015 ? b : a + (b - a) * (1 - Math.exp(-k * dt)); if (n !== b) rest = 1; return n; };
+    cur.y = to(cur.y, app.yf, app.dragging ? 30 : intro ? 2.6 : 11);
+    if (cur.y === app.yf) intro = false;
+    cur.tilt = to(cur.tilt, app.tilt, 9);
+    for (let y = 0; y < 41; y++) { cur.n[y] = to(cur.n[y], goal.n[y], 12); cur.r[y] = to(cur.r[y], goal.r[y], 12); }
+    const yr = pose(); look();
+    tags(yr); renderer.render(scene, camera);
+    if (rest) raf = requestAnimationFrame(frame);
+  }
+  const draw = () => { targets(); if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  calm.addEventListener('change', draw);
+
+  const fit = new ResizeObserver(() => {
+    if (stage.dataset.mode !== '3d') return;
+    W = stage.clientWidth; H = stage.clientHeight;
+    renderer.setSize(W, H, false); camera.aspect = W / H; draw();
+  });
+  fit.observe(stage); fit.observe($('tagR'));        // anche se cambia la dimensione del testo
+
+  app.pick = (cx, cy) => {                              // tocco su un anno del quadrante
+    const b = canvas.getBoundingClientRect();
+    let best = null, min = 34;
+    for (let y = 0; y < 41; y++) {
+      const a = angle(y - cur.y), [x, v] = px(Math.sin(a) * RING, .1, Math.cos(a) * RING);
+      const dist = Math.hypot(x - (cx - b.left), v - (cy - b.top));
+      if (dist < min) { min = dist; best = y; }
+    }
+    return best;
+  };
+  targets(); cur.n.set(goal.n); cur.r.set(goal.r);
+  stage.prepend(canvas); stage.dataset.mode = '3d'; $('tilt').hidden = false;
+  app.draw = draw;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quota Reale: i risparmi del 2026</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='1' y='9' width='22' height='14' rx='7' fill='%23D08A35'/><rect x='26' y='9' width='5' height='14' rx='2.5' fill='%23C4311A'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Asap:wght@400;500;600;700&family=Sansita:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --melanzana:#3A1B45; --melanzana-2:#6A4A76; --lilla:#A283B5; --lilla-chiaro:#F3ECF6;
+  --pistacchio:#D6E9B2; --basilico:#23784A; --basilico-chiaro:#CFE6D3;
+  --pomodoro:#C4311A; --pomodoro-scuro:#AB2611; --crosta:#D08A35;
+  --display:"Sansita","Trebuchet MS",sans-serif;
+  --testo:"Asap","Segoe UI",system-ui,sans-serif;
+  --lato:clamp(1rem,5vw,4.5rem);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--melanzana);font:400 1.0625rem/1.5 var(--testo);font-variant-numeric:lining-nums tabular-nums}
+h1,h2,h3,p,dl,dd,ol,ul,fieldset{margin:0;padding:0;border:0}
+ol,ul{list-style:none}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--melanzana);outline-offset:3px;border-radius:4px}
+.dentro{max-width:78rem;margin-inline:auto;padding-inline:var(--lato)}
+.nota{font-size:.9375rem;color:var(--melanzana-2);max-width:44rem}
+.solo-lettore{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Domanda e risposta: due voci, stesso corpo */
+.qa{font:700 clamp(1.625rem,1.2rem + 1.7vw,2.375rem)/1.14 var(--display);text-wrap:balance;letter-spacing:-.005em}
+.qa .domanda{display:block;color:var(--melanzana-2)}
+
+/* 1. Saldo */
+.saldo{background:var(--pistacchio);padding-block:1.25rem 2.5rem}
+.testata{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 2rem;align-items:baseline;margin-bottom:clamp(1.75rem,4vw,3rem)}
+.marchio{font:800 1.5rem/1 var(--display)}
+.esempio{font-size:.9375rem}
+.soldi{font:700 clamp(1.5rem,5vw,4rem)/1.08 var(--display);letter-spacing:-.01em}
+.soldi span{display:block}
+.soldi .domanda{color:#5B3C67}
+.soldi .cifra{font-size:clamp(3.5rem,5vw,4rem);font-weight:800;margin-bottom:.6rem}
+.pane{display:block;width:100%;height:84px;margin-top:1.25rem;overflow:visible}
+.sotto-pane{display:flex;justify-content:space-between;gap:1.5rem;margin-top:.6rem;font-weight:600;line-height:1.3}
+.sotto-pane :last-child{color:var(--pomodoro-scuro);text-align:right}
+.spiega{display:grid;gap:1.25rem;margin-top:1.75rem}
+.spiega p{max-width:36rem}
+.saldo .nota{color:#5B3C67;margin-top:.5rem}
+.breve{font-size:1.1875rem;font-weight:500;line-height:1.45}
+#fetta{animation:taglio .7s .35s cubic-bezier(.2,.9,.3,1) backwards}
+@keyframes taglio{from{transform:translateX(var(--unita))}}
+
+details{margin-top:1.5rem}
+summary{cursor:pointer;font-weight:600;padding-block:.6rem;width:fit-content;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+table{border-collapse:collapse;width:100%;max-width:46rem;font-size:.9375rem}
+th,td{text-align:right;padding:.45rem 0 .45rem .75rem;border-bottom:1px solid #3A1B4533;vertical-align:top}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{font-weight:600;line-height:1.25}
+tbody th{font-weight:500}
+
+/* 2 e 3. Periodo */
+.periodo{padding-block:0 3.5rem}
+.scelta{position:sticky;top:0;z-index:2;background:#fff;padding-block:1.25rem .75rem}
+.scelta fieldset{display:flex;align-items:center;gap:1rem}
+.scelta legend{float:left;font-weight:600}
+.opzioni{display:flex;flex:1;max-width:25rem;background:var(--lilla-chiaro);border-radius:12px;padding:4px}
+.opzioni label{flex:1;position:relative;text-align:center;font-weight:600;padding:.6rem .25rem;border-radius:9px;cursor:pointer;white-space:nowrap}
+.opzioni input,.mese input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opzioni label:has(:checked){background:var(--melanzana);color:#fff}
+.opzioni label:has(:focus-visible),.mese:has(:focus-visible){outline:3px solid var(--melanzana);outline-offset:2px}
+.due{display:grid;gap:3.5rem;margin-top:1.25rem}
+.due>*{min-width:0}
+
+.totali{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:.5rem;margin-top:1.25rem;max-width:34rem}
+.totali dt{display:flex;align-items:center;gap:.45rem;font-size:.9375rem;line-height:1.2}
+.totali dd{font-weight:700;font-size:clamp(1.1875rem,5vw,1.5rem);line-height:1.3;white-space:nowrap}
+.segno{flex:none;width:14px;height:14px;border-radius:3px}
+.segno.entrate{height:4px;border-radius:0;background:var(--melanzana)}
+.segno.uscite{background:var(--lilla)} .segno.resta{background:var(--basilico)}
+.segno.versa{background:repeating-linear-gradient(135deg,var(--basilico) 0 2px,var(--basilico-chiaro) 2px 6px)}
+.segno.manca{border:2px dashed var(--pomodoro)}
+
+.mesi{display:flex;margin-top:1.75rem;--alto:230px}
+.mese{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;padding-block:.5rem .4rem;border-radius:8px;cursor:pointer}
+.mese:has(:checked){background:var(--lilla-chiaro)}
+.mese[hidden]{display:none}
+.mese .area{height:calc(var(--alto) + 1.5rem + 5px);width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.mese .valore{position:relative;z-index:1;font-size:.6875rem;font-weight:700;line-height:1.5rem;white-space:nowrap;color:var(--basilico)}
+.mesi.pochi .valore,.mesi.pochi .nome{font-size:.9375rem}
+.mese .barra{width:70%;max-width:64px;flex:none}
+.mese .uscite{background:var(--lilla);border-radius:0 0 3px 3px}
+.mese .resta{background:var(--basilico);margin-bottom:2px}
+.mese .entrate{flex:none;height:3px;background:var(--melanzana);width:86%;max-width:78px}
+.mese .oltre{background:var(--pomodoro);border-radius:3px 3px 0 0}
+.mese .nome{font-size:.75rem;line-height:1;padding-top:.6rem;border-top:2px solid var(--melanzana);width:100%;text-align:center}
+.mese:has(:checked) .nome{font-weight:700}
+.mese.male .valore{color:var(--pomodoro-scuro)}
+.mese.male .nome{color:var(--pomodoro-scuro);font-weight:700}
+
+.lettura{margin-top:.9rem;padding:1rem 1.1rem;background:var(--lilla-chiaro);border-radius:8px;min-height:11rem}
+.lettura h3{font:700 1.25rem/1.2 var(--display)}
+.lettura dl{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;margin-top:.4rem}
+.lettura dl div{display:flex;gap:.4rem}
+.lettura dd{font-weight:700}
+.lettura p{margin-top:.4rem}
+.rosso{color:var(--pomodoro-scuro)} .verde{color:var(--basilico)}
+
+.voci{margin-top:1.5rem;display:grid;gap:1.15rem}
+.voce{display:grid;grid-template-columns:1fr auto 3.25rem;align-items:baseline}
+.voce .nome{font-weight:600;font-size:1.125rem}
+.voce .euro{font-weight:700;font-size:1.125rem}
+.voce .quota{text-align:right;color:var(--melanzana-2)}
+.voce .riga{grid-column:1/-1;display:flex;gap:2px;height:20px;margin-top:.3rem;min-width:4px}
+.voce .riga i{background:var(--lilla);min-width:3px}
+.voce .riga i:last-child{border-radius:0 4px 4px 0}
+.voce .riga i.picco{background:var(--pomodoro)}
+.voce small{grid-column:1/-1;font-size:.9375rem;margin-top:.25rem;color:var(--pomodoro-scuro);font-weight:500}
+
+#risparmio{scroll-margin-top:6.5rem}
+
+/* 4. Obiettivi */
+.obiettivi{background:var(--lilla-chiaro);padding-block:3rem 3.5rem}
+.legenda{display:flex;flex-wrap:wrap;gap:.35rem 1.5rem;margin-top:1rem;font-size:.9375rem}
+.legenda li{display:flex;align-items:center;gap:.45rem}
+.mensola{display:grid;gap:2.5rem;margin-top:2rem}
+.obiettivo{display:grid;grid-template-columns:104px 1fr;gap:0 1.25rem;align-items:start}
+.vaso{display:flex;justify-content:center;align-items:flex-end}
+.vaso svg{display:block;overflow:visible;width:calc(100% * var(--scala))}
+.obiettivo h3{font:700 1.5rem/1.15 var(--display)}
+.stato{font-weight:700}
+.obiettivo .quanto{font-weight:600;margin-top:.35rem}
+.obiettivo .testo>p{max-width:30rem}
+.fare{grid-column:1/-1;margin-top:1rem}
+.fare h4{margin:0;font-size:1.0625rem}
+.fare li{padding-block:.6rem;border-top:1px solid #3A1B4533}
+.fare li:first-child{border:0;font-size:1.1875rem;font-weight:600;line-height:1.35}
+
+footer{padding-block:2rem 3rem}
+footer p+p{margin-top:.5rem}
+
+/* Schermi strettissimi: con 12 colonne le cifre si toccherebbero, resta quella del mese scelto e di quelli in rosso */
+@media (max-width:22rem){.mesi:not(.pochi) .mese:not(.male):not(:has(:checked)) .valore{visibility:hidden}}
+@media (min-width:62rem){
+  .soldi{display:grid;grid-template-columns:auto 1fr;gap:0 1.25rem;align-items:baseline}
+  .soldi p{display:contents}
+  .soldi .cifra{margin:0}
+  .pane{height:138px;margin-top:2rem}
+  .spiega{grid-template-columns:1fr 1fr;gap:4rem}
+  .scelta{padding-block:2rem 1rem}
+  .due{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:5rem}
+  .mesi{--alto:290px}
+  .mese .valore{font-size:.9375rem}
+  .mese .nome{font-size:.9375rem}
+  .lettura{min-height:7.55rem}
+  .mensola{grid-template-columns:1fr 2.3fr 1fr;gap:3rem;margin-top:1rem}
+  .obiettivo{grid-template-columns:1fr;align-content:start}
+  .obiettivo:has(.fare){grid-template-columns:1fr 1.25fr;column-gap:2rem}
+  .fare{grid-column:auto;margin:0}
+  .vaso{grid-column:1/-1;height:270px;justify-content:flex-start;border-bottom:4px solid var(--melanzana);margin-bottom:1.25rem}
+  .vaso svg{width:calc(200px * var(--scala))}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#fetta{animation:none}}
+</style>
+</head>
+<body>
+<header class="saldo">
+  <div class="dentro">
+    <div class="testata">
+      <p class="marchio">Quota Reale</p>
+      <p class="esempio">Esempio con dati inventati, al <span id="oggi"></span></p>
+    </div>
+    <h1 class="solo-lettore">I risparmi della famiglia nel 2026</h1>
+    <div class="soldi">
+      <p><span class="domanda">Quanto ho?</span> <span class="cifra" id="saldo"></span></p>
+      <p><span class="domanda">Quanto vale davvero?</span> <span class="cifra" id="reale"></span></p>
+    </div>
+    <svg class="pane" id="pane" aria-hidden="true"></svg>
+    <div class="sotto-pane"><span id="restaPane"></span><span id="persoPane"></span></div>
+    <div class="spiega">
+      <div>
+        <p id="spiegaReale"></p>
+        <p class="nota" id="notaIndice"></p>
+      </div>
+      <p class="breve" id="breve"></p>
+    </div>
+    <details>
+      <summary>Saldo e valore reale, mese per mese</summary>
+      <table>
+        <thead><tr><th scope="col">Fine mese</th><th scope="col">Saldo</th><th scope="col">Indice dei prezzi</th><th scope="col">Valore reale</th></tr></thead>
+        <tbody id="tabella"></tbody>
+      </table>
+    </details>
+  </div>
+</header>
+
+<main>
+  <div class="periodo dentro">
+    <div class="scelta">
+      <fieldset>
+        <legend>Ultimi</legend>
+        <div class="opzioni" id="periodi">
+          <label><input type="radio" name="periodo" value="3" aria-label="Ultimi 3 mesi">3 mesi</label>
+          <label><input type="radio" name="periodo" value="6" aria-label="Ultimi 6 mesi">6 mesi</label>
+          <label><input type="radio" name="periodo" value="12" aria-label="Ultimi 12 mesi" checked>12 mesi</label>
+        </div>
+      </fieldset>
+    </div>
+    <div class="due">
+      <section id="risparmio" aria-labelledby="t2">
+        <h2 class="qa" id="t2"><span class="domanda">Sto mettendo da parte soldi?</span> <span id="risposta2"></span></h2>
+        <dl class="totali" id="totali"></dl>
+        <div class="mesi" id="mesi" role="radiogroup" aria-label="Scegli un mese per leggere le cifre"></div>
+        <div class="lettura" id="lettura"></div>
+      </section>
+      <section id="spese" aria-labelledby="t3">
+        <h2 class="qa" id="t3"><span class="domanda">Dove vanno i miei soldi?</span> <span id="risposta3"></span></h2>
+        <ol class="voci" id="voci"></ol>
+      </section>
+    </div>
+  </div>
+
+  <section class="obiettivi" id="obiettivi" aria-labelledby="t4">
+    <div class="dentro">
+      <h2 class="qa" id="t4"><span class="domanda">Arriverò in tempo ai miei obiettivi?</span> <span id="risposta4"></span></h2>
+      <ul class="legenda">
+        <li><i class="segno resta"></i>Già da parte</li>
+        <li><i class="segno versa"></i>Verserai entro la data</li>
+        <li><i class="segno manca"></i>Mancherà</li>
+      </ul>
+      <div class="mensola" id="mensola"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="dentro">
+  <p class="nota">Questa pagina è un esempio: la famiglia e tutte le cifre sono inventate.</p>
+  <p class="nota">Quanto resta è la differenza tra entrate e uscite. Il valore reale è il saldo di fine mese diviso per l'indice dei prezzi e moltiplicato per 100. L'indice vale 100 a dicembre 2025.</p>
+</footer>
+<noscript><p class="dentro">Per vedere le cifre attiva JavaScript nel browser.</p></noscript>
+
+<script>
+const DATI = {"oggi":"2026-12-31","saldoIniziale":20000,"mesi":[
+  {"mese":"2026-01","entrate":2350,"uscite":{"Casa":780,"Spesa":430,"Bollette":210,"Trasporti":160,"Svago":120,"Salute":0},"saldoFineMese":20650,"indicePrezzi":100.2},
+  {"mese":"2026-02","entrate":2350,"uscite":{"Casa":780,"Spesa":410,"Bollette":0,"Trasporti":155,"Svago":95,"Salute":85},"saldoFineMese":21475,"indicePrezzi":100.3},
+  {"mese":"2026-03","entrate":2350,"uscite":{"Casa":780,"Spesa":445,"Bollette":195,"Trasporti":170,"Svago":140,"Salute":0},"saldoFineMese":22095,"indicePrezzi":100.6},
+  {"mese":"2026-04","entrate":2480,"uscite":{"Casa":780,"Spesa":420,"Bollette":0,"Trasporti":240,"Svago":180,"Salute":60},"saldoFineMese":22895,"indicePrezzi":100.8},
+  {"mese":"2026-05","entrate":2350,"uscite":{"Casa":780,"Spesa":435,"Bollette":140,"Trasporti":165,"Svago":150,"Salute":0},"saldoFineMese":23575,"indicePrezzi":101.0},
+  {"mese":"2026-06","entrate":2350,"uscite":{"Casa":780,"Spesa":425,"Bollette":0,"Trasporti":160,"Svago":210,"Salute":140},"saldoFineMese":24210,"indicePrezzi":101.1},
+  {"mese":"2026-07","entrate":3900,"uscite":{"Casa":780,"Spesa":410,"Bollette":120,"Trasporti":190,"Svago":260,"Salute":0},"saldoFineMese":26350,"indicePrezzi":101.4},
+  {"mese":"2026-08","entrate":2350,"uscite":{"Casa":780,"Spesa":360,"Bollette":0,"Trasporti":310,"Svago":1450,"Salute":0},"saldoFineMese":25800,"indicePrezzi":101.5},
+  {"mese":"2026-09","entrate":2350,"uscite":{"Casa":780,"Spesa":440,"Bollette":115,"Trasporti":165,"Svago":110,"Salute":75},"saldoFineMese":26465,"indicePrezzi":101.4},
+  {"mese":"2026-10","entrate":2350,"uscite":{"Casa":780,"Spesa":450,"Bollette":0,"Trasporti":170,"Svago":130,"Salute":0},"saldoFineMese":27285,"indicePrezzi":101.6},
+  {"mese":"2026-11","entrate":2350,"uscite":{"Casa":780,"Spesa":445,"Bollette":150,"Trasporti":160,"Svago":125,"Salute":220},"saldoFineMese":27755,"indicePrezzi":101.7},
+  {"mese":"2026-12","entrate":4100,"uscite":{"Casa":780,"Spesa":560,"Bollette":0,"Trasporti":185,"Svago":390,"Salute":0},"saldoFineMese":29940,"indicePrezzi":null}],"obiettivi":[
+  {"nome":"Fondo emergenze","serve":9000,"messiDaParte":7200,"versoAlMese":150,"entro":"2027-12-31"},
+  {"nome":"Auto nuova","serve":15000,"messiDaParte":6000,"versoAlMese":300,"entro":"2028-12-31"},
+  {"nome":"Vacanza","serve":2400,"messiDaParte":1500,"versoAlMese":150,"entro":"2027-06-30"}]};
+
+const $ = id => document.getElementById(id);
+const euro = n => Math.round(n).toLocaleString("it-IT", {useGrouping:"always"}) + "\u00a0€";
+const num = (n, d = 1) => n.toLocaleString("it-IT", {minimumFractionDigits:d, maximumFractionDigits:d});
+const data = (iso, opz) => new Date(iso + "T12:00").toLocaleDateString("it-IT", opz);
+const meseAnno = iso => data(iso, {month:"long", year:"numeric"});
+const maiuscola = s => s[0].toUpperCase() + s.slice(1);
+const conA = nome => (/^[aeiou]/.test(nome) ? "ad " : "a ") + nome;
+const somma = a => a.reduce((x, y) => x + y, 0);
+const calmo = matchMedia("(prefers-reduced-motion: reduce)");
+
+const mesi = DATI.mesi.map(m => {
+  const uscite = somma(Object.values(m.uscite));
+  return {...m, voci:m.uscite, uscite, resta:m.entrate - uscite, iso:m.mese + "-01",
+          nome:data(m.mese + "-01", {month:"long"}), breve:data(m.mese + "-01", {month:"short"})};
+});
+const categorie = Object.keys(DATI.mesi[0].uscite);
+
+// Nei mesi in rosso, la voce che supera di più la sua media degli altri mesi
+for (const m of mesi.filter(m => m.resta < 0)) {
+  const extra = c => m.voci[c] - somma(mesi.filter(x => x !== m).map(x => x.voci[c])) / (mesi.length - 1);
+  m.picco = categorie.reduce((a, b) => extra(b) > extra(a) ? b : a);
+}
+
+/* 1. Saldo e valore reale */
+const ultimo = mesi.at(-1), conIndice = mesi.findLast(m => m.indicePrezzi !== null);
+const reale = ultimo.saldoFineMese / (conIndice.indicePrezzi / 100), perso = ultimo.saldoFineMese - reale;
+$("oggi").textContent = data(DATI.oggi, {day:"numeric", month:"long", year:"numeric"});
+$("saldo").textContent = euro(ultimo.saldoFineMese);
+$("reale").textContent = euro(reale);
+$("restaPane").textContent = euro(reale) + " di valore reale";
+$("persoPane").textContent = euro(perso) + " persi con l'aumento dei prezzi";
+$("spiegaReale").textContent = `Da dicembre 2025 i prezzi sono saliti dell'${num(conIndice.indicePrezzi - 100)}%. Con ${euro(ultimo.saldoFineMese)} oggi compri quello che un anno fa compravi con ${euro(reale)}.`;
+$("notaIndice").textContent = conIndice === ultimo ? "" : `L'indice dei prezzi di ${ultimo.nome} non è ancora uscito. Il conto usa quello di ${conIndice.nome}, l'ultimo disponibile.`;
+$("tabella").innerHTML = mesi.map(m => `<tr><th scope="row">${maiuscola(m.nome)}</th><td>${euro(m.saldoFineMese)}</td>` +
+  (m.indicePrezzi === null ? `<td>non ancora uscito</td><td>${euro(reale)}<br>con i prezzi di ${conIndice.nome}</td>`
+    : `<td>${num(m.indicePrezzi)}</td><td>${euro(m.saldoFineMese / (m.indicePrezzi / 100))}</td>`) + "</tr>").join("");
+
+// Il filone: la lunghezza di pane e fetta è in proporzione esatta agli euro
+let largo = 0;
+function disegnaPane(largoPrima) {
+  const svg = $("pane"), W = svg.clientWidth, H = svg.clientHeight, rx = H * .075, stacco = H * .2;
+  const utile = W - stacco - rx * 2, a = utile * reale / ultimo.saldoFineMese, b = utile - a, m = H / 2;
+  const x2 = a + stacco + rx, tagli = Math.max(4, Math.round(a / (H * 1.05)));
+  const inizio = H * .75, passo = (a - inizio - H * .55) / (tagli - 1);
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = `
+    <path d="M${a} 0H${H * .8}C${H * .25} 0 0 ${H * .22} 0 ${m}S${H * .25} ${H} ${H * .8} ${H}H${a}A${rx} ${m} 0 0 0 ${a} 0Z" fill="#D08A35"/>
+    <path d="M${H * .1} ${H * .72}C${H * .3} ${H * .86} ${H * .5} ${H * .84} ${H * .8} ${H * .84}H${a + rx * .7}Q${a + rx * .4} ${H} ${a} ${H}H${H * .8}C${H * .45} ${H} ${H * .2} ${H * .9} ${H * .1} ${H * .72}Z" fill="#B06D22"/>
+    ${Array.from({length:tagli}, (_, i) => { const x = inizio + passo * i, s = H * .2;
+      return `<path d="M${x - s} ${H * .66}Q${x - s * .5} ${H * .24} ${x + s * 1.3} ${H * .16}Q${x + s * .9} ${H * .56} ${x - s} ${H * .66}Z" fill="#F5D9A2"/>`; }).join("")}
+    <ellipse cx="${a}" cy="${m}" rx="${rx}" ry="${m}" fill="#B06D22"/>
+    <ellipse cx="${a}" cy="${m}" rx="${rx * .72}" ry="${m * .88}" fill="#FBEBC8"/>
+    <g${largoPrima ? "" : ' id="fetta"'} style="--unita:${-(stacco + rx)}px">
+      <path d="M${x2} 0H${x2 + b}V${H}H${x2}A${rx} ${m} 0 0 1 ${x2} 0Z" fill="#8F1F0D"/>
+      <ellipse cx="${x2 + b}" cy="${m}" rx="${rx}" ry="${m}" fill="#C4311A"/>
+      <ellipse cx="${x2 + b}" cy="${m}" rx="${rx * .72}" ry="${m * .88}" fill="#FAD3C8"/>
+    </g>`;
+}
+
+new ResizeObserver(([e]) => { if (e.contentRect.width !== largo) { disegnaPane(largo); largo = e.contentRect.width; } }).observe($("pane"));
+
+/* 2. Mese per mese */
+const massimo = Math.max(...mesi.map(m => Math.max(m.entrate, m.uscite)));
+const alto = n => `height:calc(var(--alto) * ${n / massimo})`;
+const esito = m => m.resta < 0 ? "Mancano" : "Restano";
+$("mesi").innerHTML = mesi.map((m, i) => `
+  <label class="mese${m.resta < 0 ? " male" : ""}">
+    <input type="radio" name="mese" value="${i}" aria-label="${maiuscola(m.nome)}: entrate ${euro(m.entrate)}, uscite ${euro(m.uscite)}, ${esito(m).toLowerCase()} ${euro(Math.abs(m.resta))}">
+    <span class="area" aria-hidden="true">
+      <span class="valore">${m.resta < 0 ? "−" : "+"}${euro(Math.abs(m.resta)).slice(0, -2)}</span>
+      ${m.resta < 0 ? `<span class="barra oltre" style="${alto(-m.resta)}"></span>` : ""}
+      <span class="entrate"></span>
+      ${m.resta > 0 ? `<span class="barra resta" style="${alto(m.resta)}"></span>` : ""}
+      <span class="barra uscite" style="${alto(Math.min(m.uscite, m.entrate))}"></span>
+    </span>
+    <span class="nome" aria-hidden="true">${m.breve}</span>
+  </label>`).join("");
+const radioMesi = [...document.querySelectorAll("[name=mese]")];
+
+function leggi(i) {
+  const m = mesi[i];
+  radioMesi[i].checked = true;
+  $("lettura").innerHTML = `<h3>${maiuscola(meseAnno(m.iso))}</h3>
+    <dl><div><dt>Entrate</dt><dd>${euro(m.entrate)}</dd></div><div><dt>Uscite</dt><dd>${euro(m.uscite)}</dd></div>
+    <div class="${m.resta < 0 ? "rosso" : "verde"}"><dt>${esito(m)}</dt><dd>${euro(Math.abs(m.resta))}</dd></div></dl>
+    ${m.picco ? `<p>Ha pesato soprattutto la voce ${m.picco}: ${euro(m.voci[m.picco])} in un mese solo.</p>` : ""}`;
+}
+$("mesi").addEventListener("change", e => leggi(+e.target.value));
+$("mesi").addEventListener("pointerover", e => {
+  const l = e.target.closest(".mese");
+  if (l && e.pointerType === "mouse") leggi(+l.querySelector("input").value);
+});
+
+/* 2 e 3 cambiano insieme con il periodo */
+let larghezze = {};
+function mostra(n) {
+  const scelti = mesi.slice(-n), rossi = scelti.filter(m => m.resta < 0);
+  const entrate = somma(scelti.map(m => m.entrate)), uscite = somma(scelti.map(m => m.uscite));
+  const primo = mesi.length - n;
+  $("mesi").classList.toggle("pochi", n < 12);
+  radioMesi.forEach((r, i) => { r.disabled = i < primo; r.closest(".mese").hidden = i < primo; });
+
+  $("risposta2").textContent = rossi.length
+    ? `Sì, in ${n - rossi.length} mesi su ${n}. ${rossi.map(m => `${maiuscola(conA(m.nome))} hai speso ${euro(-m.resta)} più di quanto è entrato.`).join(" ")}`
+    : `Sì, in tutti e ${n} i mesi.`;
+  $("totali").innerHTML = [["entrate", "Entrate", entrate], ["uscite", "Uscite", uscite], ["resta", "Quanto resta", entrate - uscite]]
+    .map(([k, t, v]) => `<div><dt><i class="segno ${k}"></i>${t}</dt><dd>${euro(v)}</dd></div>`).join("");
+  leggi(mesi.indexOf(rossi.at(-1) ?? ultimo));
+
+  const voci = categorie.map(c => ({c, tot:somma(scelti.map(m => m.voci[c])), picco:rossi.find(m => m.picco === c)})).sort((a, b) => b.tot - a.tot);
+  const quota = v => Math.round(v.tot / uscite * 100);
+  $("risposta3").textContent = `${voci[0].c} prende ${quota(voci[0])}\u00a0€ ogni 100 spesi.`;
+  const prima = larghezze; larghezze = {};
+  $("voci").innerHTML = voci.map(v => {
+    const w = larghezze[v.c] = v.tot / voci[0].tot * 100 + "%", p = v.picco?.voci[v.c];
+    return `<li class="voce"><span class="nome">${v.c}</span><span class="euro">${euro(v.tot)}</span><span class="quota">${quota(v)}%</span>
+      <span class="riga" data-c="${v.c}" style="width:${w}" aria-hidden="true">${p ? `<i style="flex:${v.tot - p}"></i><i class="picco" style="flex:${p}"></i>` : `<i style="flex:1"></i>`}</span>
+      ${p ? `<small>${euro(p)} solo ${conA(v.picco.nome)}</small>` : ""}</li>`;
+  }).join("");
+  if (!calmo.matches) document.querySelectorAll(".riga").forEach(r => {
+    if (prima[r.dataset.c]) r.animate([{width:prima[r.dataset.c]}, {width:larghezze[r.dataset.c]}], {duration:350, easing:"ease-out"});
+  });
+}
+$("periodi").addEventListener("change", e => mostra(+e.target.value));
+
+/* 4. Obiettivi */
+// Oggi e le scadenze sono a fine mese: la differenza tra mesi è il numero di mesi interi
+const indiceMese = iso => +iso.slice(0, 4) * 12 + +iso.slice(5, 7) - 1;
+const daIndice = i => `${Math.floor(i / 12)}-${String(i % 12 + 1).padStart(2, "0")}-01`;
+const adesso = indiceMese(DATI.oggi);
+const obiettivi = DATI.obiettivi.map(o => {
+  const restanti = indiceMese(o.entro) - adesso, avra = Math.min(o.serve, o.messiDaParte + o.versoAlMese * restanti);
+  return {...o, restanti, avra, manca:o.serve - avra, alMese:Math.ceil((o.serve - o.messiDaParte) / restanti),
+          fine:adesso + Math.ceil((o.serve - o.messiDaParte) / o.versoAlMese)};
+});
+const tardi = obiettivi.filter(o => o.manca > 0), numeri = ["nessuno", "uno", "due", "tre"];
+$("risposta4").textContent = tardi.length
+  ? `${maiuscola(numeri[obiettivi.length - tardi.length])} su ${numeri[obiettivi.length]} sì. ${tardi.map(o => `${o.nome} è in ritardo.`).join(" ")}`
+  : "Sì, tutti.";
+
+function vaso(o) {
+  const y = q => 168 - 138 * q, q0 = o.messiDaParte / o.serve, q1 = o.avra / o.serve, id = "v" + obiettivi.indexOf(o);
+  return `<svg viewBox="6 4 128 166" aria-hidden="true"><defs>
+    <clipPath id="${id}"><rect x="8" y="30" width="124" height="138" rx="18"/></clipPath>
+    <pattern id="${id}p" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#CFE6D3"/><rect width="3" height="9" fill="#23784A"/></pattern></defs>
+    <rect x="8" y="30" width="124" height="138" rx="18" fill="#fff"/>
+    <g clip-path="url(#${id})"><rect x="8" y="${y(q0)}" width="124" height="${138 * q0}" fill="#23784A"/>
+    <rect x="8" y="${y(q1)}" width="124" height="${138 * (q1 - q0)}" fill="url(#${id}p)"/>
+    ${o.manca ? `<path d="M8 ${y(q1)}H132" stroke="#C4311A" stroke-width="3" stroke-dasharray="7 5"/>` : ""}</g>
+    <rect x="8" y="30" width="124" height="138" rx="18" fill="none" stroke="#3A1B45" stroke-width="4"/>
+    <rect x="16" y="6" width="108" height="22" rx="5" fill="#D08A35" stroke="#3A1B45" stroke-width="4"/></svg>`;
+}
+function rimedi(o) {
+  const libero = [...obiettivi].sort((a, b) => a.fine - b.fine).find(x => !x.manca && x.fine < indiceMese(o.entro) &&
+    x.versoAlMese * (indiceMese(o.entro) - x.fine) >= o.manca);
+  const sposta = libero && Math.ceil(o.manca / (indiceMese(o.entro) - libero.fine));
+  const dopo = o.fine - indiceMese(o.entro);
+  return `<div class="fare"><h4>Cosa puoi fare</h4><ul>
+    <li>Versa ${euro(o.alMese - o.versoAlMese)} in più al mese: con ${euro(o.alMese)} arrivi in tempo.</li>
+    ${libero ? `<li>Oppure, da ${meseAnno(daIndice(libero.fine + 1))}, sposta qui ${euro(sposta)} al mese dei ${euro(libero.versoAlMese)} che versi per ${libero.nome}, obiettivo a quel punto già raggiunto. Arrivi in tempo senza spendere di più.</li>` : ""}
+    <li>Oppure non cambiare niente e arrivaci a ${meseAnno(daIndice(o.fine))}, ${dopo}\u00a0mesi dopo.</li></ul></div>`;
+}
+const grande = Math.max(...obiettivi.map(o => o.serve));
+$("mensola").innerHTML = obiettivi.map(o => `
+  <article class="obiettivo">
+    <div class="vaso" style="--scala:${Math.cbrt(o.serve / grande).toFixed(3)}">${vaso(o)}</div>
+    <div class="testo">
+      <h3>${o.nome}</h3>
+      <p class="stato ${o.manca ? "rosso" : "verde"}">${o.manca ? `In ritardo, mancheranno ${euro(o.manca)}` : "In tempo"}</p>
+      <p class="quanto">${euro(o.messiDaParte)} su ${euro(o.serve)}</p>
+      <p>Versando ${euro(o.versoAlMese)} al mese, a ${meseAnno(o.entro)} avrai ${euro(o.avra)}.</p>
+    </div>
+    ${o.manca ? rimedi(o) : ""}
+  </article>`).join("");
+
+/* In breve, per chi guarda solo la prima schermata */
+const male = mesi.filter(m => m.resta < 0);
+$("breve").innerHTML = `Nel 2026 hai <a href="#risparmio">messo da parte ${euro(somma(mesi.map(m => m.resta)))}</a>. ` +
+  (male.length ? `Il mese andato male è ${male.map(m => m.nome).join(", ")}. ` : "") +
+  (tardi.length ? `C'è un obiettivo in ritardo: <a href="#obiettivi">${tardi.map(o => o.nome).join(", ")}</a>.` : "Tutti gli obiettivi sono in tempo.");
+
+mostra(12);
+
+// Controllo dei conti: ogni saldo deve tornare con entrate e uscite
+mesi.reduce((s, m) => { console.assert(s + m.resta === m.saldoFineMese, "Il saldo non torna", m.mese); return m.saldoFineMese; }, DATI.saldoIniziale);
+</script>
+</body>
+</html>
