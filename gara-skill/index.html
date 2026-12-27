@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La gara delle skill di design</title>
+<meta name="claude:search" content="Progetto da portfolio in italiano: una gara tra skill di design per Claude sullo stesso progetto inventato, Quota Reale. Si vede la classifica e si aprono e confrontano siti, dashboard, testi e banner. Colori e caratteri del portfolio (bianco, nero, arancione), immagini grandi. Caso studio, confronto, benchmark di skill.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#0b0b0c,#f4f4f5);--soft:light-dark(#52525b,#a1a1aa);--line:light-dark(#e6e6e7,#2a2a2e);--acc:light-dark(#a84e00,#f5820d);--fascia:light-dark(#f6f6f7,#0f0f11);--arancio:#f5820d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
+h1,h2,h3{font-weight:600;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.045em}
+h1{font-size:clamp(36px,5vw,60px)}h2{font-size:clamp(32px,4vw,48px)}h3{font-size:20px;letter-spacing:-.01em}
+p{margin:0;max-width:62ch;text-wrap:pretty}
+img{display:block;width:100%;height:auto}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.fascia{background:var(--fascia)}
+.apri{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(28px,5vw,64px)}
+.apri p{font-size:20px;margin:20px 0 28px}
+.go{display:inline-block;background:var(--arancio);color:#0b0b0c;border-radius:99px;padding:13px 24px;font-weight:600;text-decoration:none}
+.go:hover{background:#ff9a33}
+.scena{position:relative;padding:0 9% 7% 0}
+.scena img{border-radius:12px;box-shadow:0 14px 40px #0000002e}
+.scena img:first-child{aspect-ratio:1415/900;object-fit:cover;object-position:left top}
+.scena .s{position:absolute;right:0;bottom:0;width:25%}
+nav{display:flex;flex-wrap:wrap;gap:2px 22px;padding-top:14px}
+nav a{color:inherit;text-decoration:none;font-weight:600;padding:10px 0}nav a:hover{text-decoration:underline}
+section{padding-block:clamp(48px,7vw,96px)}
+.lead{font-size:20px;color:var(--soft);margin-top:14px}
+.cl{list-style:none;margin:32px 0 0;padding:0}
+.cl a,.cl div{display:grid;grid-template-columns:2fr 4fr 4fr;gap:4px 20px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.cl b{font-size:clamp(24px,3vw,36px);font-weight:700;line-height:1.1}
+.cl a:hover b{color:var(--acc)}.cl span:last-child,.cl .f b{color:var(--soft)}
+.passi{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:32px}
+.passi p,.come p{margin-top:8px;color:var(--soft)}
+.prova{border-top:1px solid var(--line)}
+.gara{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;margin-top:32px}
+.gara button{display:block;align-self:start;width:100%;padding:0;border:0;background:none;text-align:left;border-radius:10px}
+.gara button:first-child{grid-row:span 2}
+.gara .f{overflow:hidden;border-radius:10px;border:1px solid var(--line);aspect-ratio:1415/900}
+.gara.post .f{aspect-ratio:1200/628}
+.gara img{height:100%;object-fit:cover;object-position:left top;transition:transform .3s}
+.gara button:hover img{transform:scale(1.03)}
+.gara strong{display:block;margin-top:10px;line-height:1.25}.gara small{font-size:15px;color:var(--soft)}
+.gara button:first-child strong{font-size:26px;font-weight:700}
+.gara button:first-child small{font-size:17px;color:var(--acc);font-weight:600}
+.come{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:44px}
+.sc{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.sc button{border:1px solid var(--line);background:none;border-radius:99px;padding:10px 18px;min-height:44px}
+.sc button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.voci{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:24px}
+.voci div{white-space:pre-line}.voci small{display:block;font-size:15px;font-weight:600;color:var(--soft);margin-bottom:6px}
+.voci div:first-child{grid-column:1/-1;background:var(--fascia);border:1px solid var(--arancio);border-radius:14px;padding:clamp(20px,3vw,36px);font-size:clamp(19px,2vw,24px);line-height:1.42}
+.voci div:first-child small{color:var(--acc)}
+.voci div:not(:first-child){font-size:16px}
+.venti{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px;align-items:center;margin-top:28px}
+.venti>b{white-space:nowrap;font-size:clamp(60px,8.4vw,112px);font-weight:700;line-height:.95;letter-spacing:-.03em;color:var(--acc)}
+.venti ul{list-style:none;margin:0;padding:0}
+.venti li{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:16px;align-items:center;padding:8px 0}
+.venti i{width:220px;height:14px;background:radial-gradient(circle,var(--acc) 4px,#0000 4.6px) 0 50%/11px 14px repeat-x}
+.note{margin-top:28px;color:var(--soft)}
+.fine{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:32px}
+.fine p{margin-top:8px}
+footer{padding-block:28px 40px;font-size:15px}
+dialog{width:min(1500px,96vw);height:94dvh;max-width:none;max-height:none;padding:0;border:0;border-radius:14px;background:var(--bg);color:var(--ink);overflow:hidden}
+dialog[open]{display:grid;grid-template-rows:auto 1fr}
+dialog::backdrop{background:#0a0b14cc}
+.t{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px}
+.t button{border:0;border-radius:99px;background:var(--ink);color:var(--bg);padding:10px 20px;min-height:44px;font-weight:600}
+#dentro{overflow:auto;min-height:0}
+#dentro iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+#dentro .due{display:grid;grid-template-columns:minmax(0,1200fr) minmax(0,390fr);gap:20px;padding:0 16px 16px;align-items:start}
+@media(max-width:900px){.apri,.venti{grid-template-columns:minmax(0,1fr)}.passi,.voci{grid-template-columns:1fr 1fr}.gara{grid-template-columns:1fr 1fr;gap:20px 14px}.gara button:first-child{grid-column:1/-1;grid-row:auto}}
+@media(max-width:700px){.come,.fine{grid-template-columns:minmax(0,1fr)}.cl a,.cl div{grid-template-columns:minmax(0,1fr)}#dentro .due{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.passi,.voci{grid-template-columns:minmax(0,1fr)}.venti li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gara img{transition:none}.gara button:hover img{transform:none}}
+</style>
+</head>
+<body>
+<script>{const t=localStorage.getItem("fds-theme");if(t)document.documentElement.dataset.theme=t}</script>
+<header class="fascia"><div class="w">
+<nav aria-label="Sezioni"><a href="../index.html#portfolio">← Progetti</a><a href="#classifica">Classifica</a><a href="#siti">Siti</a><a href="#dashboard">Dashboard</a><a href="#testi">Testi</a><a href="#banner">Banner</a><a href="#revisione">Revisione</a></nav>
+<div class="apri"><div>
+<h1>Stesso compito, skill diverse. Chi lavora meglio?</h1>
+<p>Ho messo in gara le skill di design per Claude su un progetto inventato: Quota Reale. Stessa richiesta per tutte, poi ho votato.</p>
+<a class="go" href="#classifica">Guarda chi ha vinto</a>
+</div><div class="scena"><img src="foto/sito-taste-skill.png" width="1440" height="900" alt="Il sito vincente: un orologio 3D verde con pile di monete che mostrano quanto valgono i risparmi"><img class="s" src="foto/storia-A.png" width="1080" height="1920" alt="Il banner vincente: due reti di arance da 10 euro, una piena e una mezza vuota"></div></div>
+</div></header>
+
+<main>
+<section id="classifica"><div class="w">
+<h2>La classifica</h2>
+<p class="lead">Una skill è un pacchetto di istruzioni che insegna a Claude un mestiere. Ecco la migliore per ogni lavoro.</p>
+<ul class="cl">
+<li><a href="#siti"><span>Siti</span><b>taste-skill</b><span>Al secondo posto UI UX Pro Max</span></a></li>
+<li><a href="#dashboard"><span>Dashboard</span><b>taste-skill</b><span>Al secondo posto dataviz</span></a></li>
+<li><a href="#testi"><span>Testi</span><b>ux-copy</b><span>Ho votato solo il primo posto</span></a></li>
+<li><a href="#banner"><span>Banner</span><b>canvas-design</b><span>Al secondo posto taste-skill</span></a></li>
+<li><a href="#revisione"><span>Revisione</span><b>Parità</b><span>Tutte hanno trovato 20 errori su 20</span></a></li>
+<li><div class="f"><span>Design system</span><b>Arriverà in futuro</b><span>È la prossima prova</span></div></li>
+</ul>
+</div></section>
+
+<section class="prova"><div class="w">
+<h2>Come funziona la gara</h2>
+<p class="lead">Quota Reale è uno strumento inventato che mostra quanto valgono davvero i risparmi quando i prezzi salgono. È pensato per chi non sa di finanza.</p>
+<div class="passi">
+<div><h3>Una sola richiesta</h3><p>Per ogni lavoro, tutte ricevono lo stesso testo e gli stessi dati.</p></div>
+<div><h3>Ognuna per conto suo</h3><p>Un agente separato per ogni skill. Nessuno vede il lavoro degli altri.</p></div>
+<div><h3>Uno senza aiuti</h3><p>In ogni gara c’è anche Claude senza skill, per capire se servono davvero.</p></div>
+<div><h3>Controlli, poi il voto</h3><p>Prima si verificano numeri ed errori. Poi scelgo io cosa si capisce al primo sguardo.</p></div>
+</div>
+</div></section>
+
+<section class="prova" id="siti"><div class="w">
+<h2>Siti: vince taste-skill</h2>
+<p class="lead">Clicca una foto per aprire il sito e girare l’orologio.</p>
+<div class="gara" data-g="siti"></div>
+<div class="come">
+<div><h3>La richiesta</h3><p>Un sito con un orologio in 3D: lo giri, passano gli anni e vedi quanto valgono davvero i tuoi soldi. In più un calcolatore e un cursore sui tassi.</p></div>
+<div><h3>I controlli</h3><p>Calcoli, errori, accessibilità, uso da tastiera e resa su uno schermo da telefono.</p></div>
+<div><h3>Com’è finita</h3><p>In taste-skill l’orologio è grande e le due cifre da confrontare stanno subito sotto. Superdesign ha lasciato vuoto lo spazio del 3D.</p></div>
+</div>
+</div></section>
+
+<section class="prova" id="dashboard"><div class="w">
+<h2>Dashboard: vince ancora taste-skill</h2>
+<p class="lead">Clicca una foto per aprire la dashboard e cambiare periodo.</p>
+<div class="gara" data-g="dash"></div>
+<div class="come">
+<div><h3>La richiesta</h3><p>Una famiglia deve capire in pochi secondi quanto ha, se sta risparmiando, dove vanno i soldi e se arriverà ai suoi obiettivi.</p></div>
+<div><h3>I controlli</h3><p>Cifre giuste per 3, 6 e 12 mesi in tutte e cinque, e nessuna esce dallo schermo del telefono. In dataviz c’era un errore di accessibilità.</p></div>
+<div><h3>Com’è finita</h3><p>In taste-skill le quattro risposte sono subito in alto. UI UX Pro Max, seconda nei siti, qui arriva ultima.</p></div>
+</div>
+</div></section>
+
+<section class="prova" id="testi"><div class="w">
+<h2>Testi: vince ux-copy</h2>
+<p class="lead">Scegli un testo e confronta le cinque versioni.</p>
+<div class="sc" role="group" aria-label="Testo da confrontare"></div>
+<div class="voci" aria-live="polite"></div>
+<div class="come">
+<div><h3>La richiesta</h3><p>Sedici testi: titoli, errori, avvisi, pulsanti e un’email. Tutti con una lunghezza massima e chiari alla prima lettura.</p></div>
+<div><h3>I controlli</h3><p>Lunghezze e conti: tutto giusto in tutte e cinque. Ognuna ci ha messo meno di due minuti.</p></div>
+<div><h3>Com’è finita</h3><p>Ho votato alla cieca, senza sapere chi aveva scritto cosa. Le versioni erano molto simili: qui la skill conta meno.</p></div>
+</div>
+</div></section>
+
+<section class="prova" id="banner"><div class="w">
+<h2>Banner: vince canvas-design</h2>
+<p class="lead">Clicca un banner per vederlo grande, insieme alla versione per le storie.</p>
+<div class="gara post" data-g="banner"></div>
+<div class="come">
+<div><h3>La richiesta</h3><p>Far capire in due secondi un’idea: la cifra resta uguale, ma ci compri meno. Stesse parole per tutti, in due formati.</p></div>
+<div><h3>I controlli</h3><p>Misure esatte, testi giusti e spazio libero nelle storie, dove l’app mette i suoi comandi.</p></div>
+<div><h3>Com’è finita</h3><p>Anche qui voto alla cieca. Pur lavorando separate, due coppie hanno avuto quasi la stessa idea: i barattoli e i gelati.</p></div>
+</div>
+</div></section>
+
+<section class="prova" id="revisione"><div class="w">
+<h2>Revisione: tutte alla pari</h2>
+<p class="lead">Una pagina con 20 errori messi apposta. Li hanno trovati tutti, anche Claude senza skill.</p>
+<div class="venti"><b>20 su 20</b><ul>
+<li>design<i></i></li><li>ui-ux-behaves<i></i></li><li>ui-design-review<i></i></li><li>taste-skill<i></i></li><li>UI UX Pro Max<i></i></li><li>Claude senza skill<i></i></li></ul></div>
+<div class="come">
+<div><h3>La richiesta</h3><p>Trovare tutti i problemi veri di una pagina quasi pronta e dire come correggerli, dal più grave al meno grave.</p></div>
+<div><h3>Tre errori nascosti</h3><p>Una promessa falsa sui risparmi. «10.000» letto come 10 €. Una X che cancella tutto senza chiedere conferma.</p></div>
+<div><h3>Com’è finita</h3><p>La prova era troppo facile per trovare un vincitore. design è stata la più veloce, ui-ux-behaves la più completa.</p></div>
+</div>
+</div></section>
+</main>
+
+<section class="fascia"><div class="w">
+<h2>Cosa ho imparato</h2>
+<div class="fine">
+<div><h3>Non esiste la migliore in tutto</h3><p>La stessa skill può arrivare seconda in un lavoro e ultima in un altro. Conviene sceglierla in base al compito.</p></div>
+<div><h3>Serve di più dove conta l’occhio</h3><p>Tra siti, dashboard e banner la differenza si vede. Nei testi e nella revisione Claude da solo ci va vicino.</p></div>
+<div><h3>I controlli non bastano</h3><p>Tutte le dashboard avevano i numeri giusti. A fare la differenza è quanto si capiscono in fretta.</p></div>
+</div>
+<p class="note">I limiti: una sola prova per lavoro e un solo votante, io. Siti e dashboard li ho votati conoscendo i nomi. Non ho fatto prove su telefoni veri.</p>
+</div>
+<div class="w"><footer>Quota Reale è un progetto inventato e tutte le cifre sono esempi: non è un consiglio di investimento. Gara fatta con Claude Code a dicembre 2026. Le skill appartengono ai loro autori.</footer></div></section>
+
+<dialog aria-labelledby="nome"><div class="t"><strong id="nome"></strong><button type="button" id="chiudi">Chiudi</button></div><div id="dentro"></div></dialog>
+
+<script>
+{
+const G={
+siti:[['taste-skill','taste-skill','1° posto'],['ui-ux-pro-max','UI UX Pro Max','2° posto'],['frontend-design','frontend-design','In gara'],['senza-skill','Claude senza skill','In gara'],['superdesign','Superdesign','In gara, senza 3D']],
+dash:[['taste-skill','taste-skill','1° posto'],['dataviz','dataviz','2° posto'],['frontend-design','frontend-design','3° posto'],['senza-skill','Claude senza skill','4° posto'],['ui-ux-pro-max','UI UX Pro Max','5° posto']],
+banner:[['A','canvas-design','1° posto'],['B','taste-skill','2° posto'],['C','Claude senza skill','In gara'],['D','UI UX Pro Max','In gara'],['E','frontend-design','In gara']]};
+const TESTI=/*TESTI*/[{"n": "Pagina iniziale", "v": [["ux-copy", "I prezzi salgono. Quanto valgono davvero i tuoi risparmi?\n\nScopri cosa puoi ancora comprarci, come vanno entrate e uscite e se arriverai in tempo ai tuoi obiettivi. È gratis e per il calcolo non serve registrarsi."], ["taste-copywriting (taste-skill)", "Scopri quanto valgono davvero i tuoi risparmi\n\nSe i prezzi salgono, con gli stessi soldi compri meno. Qui vedi di quanto, come vanno entrate e uscite e se i tuoi obiettivi sono in tempo. È gratis."], ["humanizer-it-en", "Quanto valgono davvero i tuoi risparmi?\n\nSe i prezzi aumentano, con gli stessi soldi compri meno. Qui vedi di quanto, come vanno entrate e uscite e se arriverai in tempo ai tuoi obiettivi. È gratis."], ["UI UX Pro Max", "Scopri quanto valgono davvero i tuoi risparmi\n\nSe i prezzi salgono, con gli stessi soldi compri meno. Qui vedi quanto, come vanno entrate e uscite e se arriverai in tempo ai tuoi obiettivi. È gratis."], ["Claude senza skill", "Quanto valgono davvero i tuoi risparmi?\n\nSe i prezzi salgono, con gli stessi soldi compri meno. Qui vedi quanto, come vanno entrate e uscite e se arriverai in tempo ai tuoi obiettivi. È gratis."]]}, {"n": "Cos'è l'inflazione", "v": [["ux-copy", "L'inflazione è l'aumento dei prezzi nel tempo. Quando i prezzi salgono, con gli stessi soldi compri meno cose.\n\nUn esempio: oggi riempi il carrello della spesa con 100 €. Tra un anno, per le stesse cose, ne servono 105. Se hai ancora 100 €, qualcosa deve restare sullo scaffale.\n\nCon i risparmi succede lo stesso: la cifra sul conto non cambia, ma con quei soldi compri meno."], ["taste-copywriting (taste-skill)", "L’inflazione è l’aumento dei prezzi nel tempo. I soldi sul conto restano gli stessi, ma ci compri meno cose.\n\nUn esempio con cifre inventate: oggi la spesa della settimana costa 100 €. Tra un anno, la stessa spesa costa 104 €. Se avevi messo da parte 100 €, non bastano più: ti mancano 4 €.\n\nSuccede lo stesso ai risparmi che tieni fermi: la cifra non cambia, ma vale meno."], ["humanizer-it-en", "L’inflazione è l’aumento dei prezzi nel tempo. La cifra dei tuoi risparmi resta uguale, ma ci compri meno cose.\n\nPer esempio, con 12 € al bar prendi 10 caffè da 1,20 €. Se il caffè sale a 1,50 €, con gli stessi 12 € ne prendi 8. In tasca hai sempre 12 €, però valgono due caffè in meno."], ["UI UX Pro Max", "L'inflazione è l'aumento dei prezzi nel tempo.\n\nFacciamo un esempio. Hai 10 € e un caffè costa 1 €: puoi berne 10. Se il caffè sale a 1,25 €, con gli stessi 10 € ne bevi solo 8.\n\nAi risparmi succede la stessa cosa. La cifra sul conto non scende, ma con quei soldi compri meno di prima."], ["Claude senza skill", "L'inflazione è l'aumento generale dei prezzi nel tempo.\n\nFacciamo un esempio con cifre inventate. Oggi un caffè costa 1 €: con 10 € ne prendi 10. Se il prezzo sale a 1,25 €, con gli stessi 10 € ne prendi 8.\n\nAi tuoi risparmi succede la stessa cosa: la cifra sul conto non cambia, ma ci compri meno."]]}, {"n": "Numero sbagliato", "v": [["ux-copy", "Hai scritto −500, ma i risparmi non possono essere sotto zero. Togli il meno oppure, se non ne hai, scrivi 0."], ["taste-copywriting (taste-skill)", "I risparmi non possono essere sotto zero. Scrivi 500 senza il meno, oppure 0 se non hai risparmi."], ["humanizer-it-en", "Hai scritto −500, ma i risparmi non possono essere sotto zero. Togli il segno meno e riprova."], ["UI UX Pro Max", "I risparmi non possono essere sotto zero. Togli il segno meno: scrivi 500 invece di −500."], ["Claude senza skill", "I risparmi non possono essere sotto zero. Togli il segno meno: per esempio, scrivi 500 invece di −500."]]}, {"n": "Obiettivo in ritardo", "v": [["ux-copy", "Auto nuova è in ritardo. Hai 6.000 € e ne versi 300 al mese: il 31 dicembre 2028 ne avrai 13.200 su 15.000. Ne mancheranno 1.800.\n\nPer arrivare in tempo versa 375 € al mese, oppure sposta la data a fine giugno 2029."], ["taste-copywriting (taste-skill)", "Auto nuova è in ritardo. Hai 6.000 € e versi 300 € al mese: il 31 dicembre 2028 ti mancheranno 1.800 € per arrivare a 15.000. Per farcela in tempo versa 375 € al mese, 75 in più, oppure sposta la data al 30 giugno 2029."], ["humanizer-it-en", "Auto nuova è in ritardo. Con 300 € al mese, il 31 dicembre 2028 avrai 13.200 € invece di 15.000: ne mancheranno 1.800. Per farcela in tempo versa 375 € al mese, 75 in più di adesso, oppure sposta la data a fine giugno 2029."], ["UI UX Pro Max", "Auto nuova è in ritardo. Con 300 € al mese, il 31 dicembre 2028 avrai 13.200 € su 15.000: ne mancheranno 1.800. Per arrivare in tempo versa 375 € al mese, cioè 75 € in più. Oppure sposta la data a fine giugno 2029."], ["Claude senza skill", "Auto nuova è in ritardo. Hai 6.000 € su 15.000. Se continui a versare 300 € al mese, il 31 dicembre 2028 ti mancheranno 1.800 €. Per arrivare in tempo servono 375 € al mese: 75 € in più di adesso."]]}, {"n": "Oggetto dell'email", "v": [["ux-copy", "Il tuo dicembre: 2 obiettivi in tempo, 1 in ritardo"], ["taste-copywriting (taste-skill)", "Dicembre: 2.185 € in più, ma Auto nuova è in ritardo"], ["humanizer-it-en", "Dicembre: 2.185 € in più, Auto nuova in ritardo"], ["UI UX Pro Max", "A dicembre +2.185 €, ma Auto nuova è in ritardo"], ["Claude senza skill", "Dicembre: 2.185 € in più, Auto nuova in ritardo"]]}];
+const $=s=>document.querySelector(s),d=$('dialog'),dentro=$('#dentro');
+const foto=(g,k)=>`foto/${{siti:'sito',dash:'dashboard',banner:'post'}[g]}-${k}.png`;
+for(const g in G)$(`[data-g=${g}]`).innerHTML=G[g].map(([k,n,p],i)=>`<button type="button" data-k="${i}"><span class="f" style="display:block"><img loading="lazy" src="${foto(g,k)}" alt=""></span><strong>${n}</strong><small>${p}</small></button>`).join('');
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.gara button');if(!b)return;
+  const g=b.parentNode.dataset.g,[k,n,p]=G[g][b.dataset.k];
+  $('#nome').textContent=n+', '+p[0].toLowerCase()+p.slice(1);
+  dentro.innerHTML=g=='banner'?`<div class="due"><img src="${foto(g,k)}" alt="Post orizzontale di ${n}"><img src="foto/storia-${k}.png" alt="Storia per telefono di ${n}"></div>`
+    :k=='superdesign'?`<img src="${foto(g,k)}" alt="Il sito di Superdesign, con un riquadro vuoto al posto dell’orologio 3D">`
+    :`<iframe src="prove/${g=='siti'?'sito':'dashboard'}-${k}/index.html" title="${n}"></iframe>`;
+  d.showModal();
+});
+$('#chiudi').onclick=()=>d.close();
+d.onclick=e=>{if(e.target==d)d.close()};
+d.addEventListener('close',()=>{if(!d.open)dentro.innerHTML=''});
+const mostra=i=>{
+  document.querySelectorAll('.sc button').forEach((b,j)=>b.setAttribute('aria-pressed',i==j));
+  $('.voci').replaceChildren(...TESTI[i].v.map(([n,t],j)=>{const x=document.createElement('div'),s=document.createElement('small');s.textContent=n+(j?'':', 1° posto');x.append(s,t);return x}));
+};
+$('.sc').innerHTML=TESTI.map((t,i)=>`<button type="button">${t.n}</button>`).join('');
+document.querySelectorAll('.sc button').forEach((b,i)=>b.onclick=()=>mostra(i));
+mostra(0);
+}
+</script>
+</body>
+</html>

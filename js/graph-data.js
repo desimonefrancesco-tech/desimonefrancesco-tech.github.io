@@ -33,6 +33,7 @@ window.GRAPH_DATA = (() => {
     ['gambling', 'Business of Gambling', 'portfolio', '#pf-gambling'],
     ['echosmic', 'Echosmic', 'portfolio', '#pf-echosmic'],
     ['stormy', 'Stormy', 'portfolio', '#pf-stormy'],
+    ['skillgara', 'Gara delle skill', 'portfolio', '#pf-skill'],
     ['meta', 'Metamorfosi', 'portfolio', null, 'metamorfosi.html'],
     ['bcg', 'BCG', 'certs', '[data-cert="bcg-strategy"]'],
     ['anthropic', 'Anthropic', 'certs', '[data-cert="claude-cowork"]'],
