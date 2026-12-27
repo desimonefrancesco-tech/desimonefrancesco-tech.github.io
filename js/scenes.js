@@ -79,9 +79,9 @@ const SCENES = {
     ...Array.from({ length: 280 }, (_, i) => ({ a: pulse(i / 280), b: pulse((i + 1) / 280), o: 1, l: .8, f: i / 280 }))] }, // the light that runs along it sets the beat
   // one drawing for the whole ending: the person, and the other arm. gap: how far that arm still is. The person stays while it arrives, then the eye closes in on the two arms
   guide: { same: 'meeting', gap: 45, stay: true, span: .7, get after() { return tight.matches ? -.15 : -.55; }, // the person is whole before the title of the languages is in the middle
-    fit: r => min(r.width / 18.9, r.height / 12), focus: [-9.3, .5, 0], sway: .05, follow: .14, push: .35, halo: .3 },
-  reach: { same: 'meeting', gap: 6, fit: r => (PHONE ? r.width / 25 : min(r.width / 34, r.height / 14)), screen: true, focus: PHONE ? [-5.4, .3, 0] : [-3, .3, 0], follow: .1, push: .35, halo: .3 },
-  hands: { same: 'meeting', gap: 0, crop: 1, fit: r => (PHONE ? r.width / 14 : min(r.width / 25, r.height / 6.3)), focus: [0, 0, 0], follow: .08, push: .35, halo: .3 }, // close on the two arms, the person fades out
+    fit: r => min(r.width / 18.9, r.height / 12), focus: [-9.3, .5, 0], sway: .05, push: .35, halo: .3, bright: 1.6 },
+  reach: { same: 'meeting', gap: 6, fit: r => (PHONE ? r.width / 25 : min(r.width / 34, r.height / 14)), screen: true, focus: PHONE ? [-5.4, .3, 0] : [-3, .3, 0], push: .35, halo: .3, bright: 1.6 },
+  hands: { same: 'meeting', gap: 0, crop: 1, fit: r => (PHONE ? r.width / 14 : min(r.width / 25, r.height / 6.3)), focus: [0, 0, 0], push: .35, halo: .3, bright: 1.6 }, // close on the two arms, the person fades out
   meeting: { lines: () => { // both traced from pictures; the fingertips meet at 0. Skin and jacket orange, shirt and the other arm grey
     const TIP = [9.9, -.52], mine = v => [min(-.01, v[0] - TIP[0]), v[1] - TIP[1], v[2]], other = v => [max(.01, .06 + v[0] * .413), (v[1] - .32) * .413, v[2] * .4];
     const out = [...trace(POINTING, 5, mine, v => v[4]), ...trace(ARM, 4, other, () => 0)];
@@ -420,7 +420,7 @@ function start() {
       blank = false; renderer.clear(); u.uTime.value = t; if (wet) flood({ x: 0, y: 0, r: 0 }, 0, 0, wet); u.uGrow.value = 1; const beaten = p < 1 && A.name === 'candles' && B.name === 'heart'; if (beaten && p < .45) { u.uSink.value = max(.001, step(0, .4, p)); paint('candles', matrix(A, t), 1 - step(.25, .45, p)); u.uSink.value = 0; } // the candles go down whole, then the line winds up
       const slide = p < 1 && A.name === 'heart' && B.name === 'spine', enter = p < 1 && A.name === 'brain' && B.name === 'guide'; // the heart slides beside the spine; the brain goes into the head of the person
       const weave = p >= 1 ? 0 : beaten ? 4 : B.name === 'dna' && A.name === 'nucleus' ? 1 : A.name === 'dna' && B.name === 'self' ? 2 : isCity(A.name) && B.name === 'candles' ? 3 : 0; u.uWeave.value = weave; u.uA.value = slide || enter ? texture(B.name) : weave === 2 ? textures.unwound ??= unwound() : weave === 4 ? textures.wound ??= wound() : texture(A.name); u.uB.value = weave === 3 ? textures.lined ??= lined() : texture(B.name); u.uMa.value = slide ? times(matrix(A, t), under(t).invert()) : matrix(A, t); u.uMb.value = matrix(B, t); u.uP.value = beaten ? clamp((p - .3) / .7) : enter ? 1 : p; u.uTime.value = t;
-      u.uPush.value.set(sa.push ?? 0, sb.push ?? 0); u.uHalo.value.set(sa.halo, sb.halo); u.uLight.value.set(A.name === 'map' ? step(0, .1, p) : A.name === 'dna' ? hush() : 1, B.name === 'dna' ? hush() : 1);
+      u.uPush.value.set(sa.push ?? 0, sb.push ?? 0); u.uHalo.value.set(sa.halo, sb.halo); u.uLight.value.set(A.name === 'map' ? step(0, .1, p) : A.name === 'dna' ? hush() : sa.bright ?? 1, B.name === 'dna' ? hush() : sb.bright ?? 1);
       const same = p < 1 && (slide || (sa.same && sa.same === sb.same)), turn = p * p * (3 - 2 * p);
       if (same) { u.uMa.value = u.uMb.value = between(u.uMa.value, u.uMb.value, turn); u.uP.value = 1; u.uHalo.value.y = mix(sa.halo, sb.halo, turn); u.uPush.value.y = mix(sa.push ?? 0, sb.push ?? 0, turn); }
       const show = shown(B), m1 = u.uMb.value; if (same && A.name === 'spine') { show[0] = mix(-list - 3, NECK(), step(0, .7, p)); show[3] = shown(A)[3] * (1 - p); }
