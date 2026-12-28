@@ -262,7 +262,7 @@ function start() {
   const water = new THREE.ShaderMaterial({ ...SEA, uniforms: { uSize: uniforms.uSize, uTime: uniforms.uTime, uDpr: uniforms.uDpr, uGrey: uniforms.uGrey, uOrange: uniforms.uOrange, uBack: { value: new THREE.Color() }, uBall: { value: new THREE.Vector4() }, uRing: { value: 0 }, uWater: { value: 0 } }, transparent: true, depthTest: false, depthWrite: false });
   const sea = new THREE.Scene(), plane = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), water); plane.frustumCulled = false; sea.add(plane);
   const solids = painter(renderer, camera, { uSize: uniforms.uSize, uGrey: uniforms.uGrey, uOrange: uniforms.uOrange, uBack: water.uniforms.uBack, uTown: uniforms.uTown, uTurn: uniforms.uTurn, uNeck: uniforms.uNeck, uShow: uniforms.uShow });
-  const u = uniforms, home = document.getElementById(document.body.classList.contains('mode-2d') ? 'graph' : 'graph3d'), eye = new THREE.Vector2(), aim = new THREE.Vector3();
+  const u = uniforms, home = document.getElementById('graph3d'), eye = new THREE.Vector2(), aim = new THREE.Vector3();
   const theme = () => { const light = document.body.dataset.theme === 'light'; for (const [k, c] of [['uGrey', light ? '#28282e' : '#e1e1e6'], ['uOrange', light ? '#d46400' : '#f5820d'], ['uHot', light ? '#ff7a00' : '#ffa348']]) u[k].value.setStyle(c, THREE.LinearSRGBColorSpace); solids.uniforms.uDay.value = +light; water.uniforms.uBack.value.setStyle(getComputedStyle(document.body).getPropertyValue('--bg').trim() || '#000', THREE.LinearSRGBColorSpace); };
   const places = [...document.querySelectorAll('[data-scene]')].flatMap(el => el.dataset.scene.split(' ').map((name, late) => ({ el, name, late, box: el.closest('section, footer, .journey, .stage') })))
     .filter(s => !['heart', 'brain', 'spine'].includes(s.name) || organ(s.name === 'spine' ? 'brain' : s.name)); // a model that did not arrive is left out
@@ -460,6 +460,9 @@ function start() {
   idle(() => { renderer.compile(scene, camera); renderer.compile(sea, camera); idle(next); });
 }
 // without a 3D map there is nothing to take apart: the lines gather from specks instead
-if (!document.getElementById('graph3d')?.map && !(document.getElementById('graph').map && !matchMedia('(prefers-reduced-motion: reduce)').matches)) document.querySelector('[data-scene="map"]').dataset.scene = 'dust';
-await load(['heart', 'brain']);
-try { start(); } catch (e) { console.warn('3D scenes off:', e); document.getElementById('fibres')?.remove(); flatShapes(); }
+if (!document.getElementById('graph3d')?.map) document.querySelector('[data-scene="map"]').dataset.scene = 'dust';
+if (document.body.classList.contains('mode-2d')) flatShapes(); // the flat map is for phones the 3D does not work on: still pictures there (scenes.css)
+else {
+  await load(['heart', 'brain']);
+  try { start(); } catch (e) { console.warn('3D scenes off:', e); document.getElementById('fibres')?.remove(); flatShapes(); }
+}

@@ -101,12 +101,43 @@ section.content { scroll-margin-top: calc(var(--nav-h, 72px) + 10px); border-top
 .journey { height: 245vh; } /* the title of About arrives together with the DNA */
 .graph-home :is(.graph-hint, .graph-zoom) { transition: opacity 250ms; }
 .travelling .graph-home :is(.graph-hint, .graph-zoom) { opacity: 0; pointer-events: none; }
-.no-scenes .journey { display: none; }
+/* no 3D (old phone, blocked libraries): a few still pictures, taken from the 3D ones. The cell is left out */
+.no-scenes { --earth: url(assets/flat/earth-light.webp); --dna: url(assets/flat/dna-light.webp); --face: url(assets/flat/face-light.webp); --desk: url(assets/flat/desk-light.webp); --spine: url(assets/flat/spine-light.webp); --brain: url(assets/flat/brain-light.webp); --skyline: url(assets/flat/skyline-light.webp); --campus: url(assets/flat/campus-light.webp); }
+.no-scenes[data-theme="dark"] { --earth: url(assets/flat/earth-dark.webp); --dna: url(assets/flat/dna-dark.webp); --face: url(assets/flat/face-dark.webp); --desk: url(assets/flat/desk-dark.webp); --spine: url(assets/flat/spine-dark.webp); --brain: url(assets/flat/brain-dark.webp); --skyline: url(assets/flat/skyline-dark.webp); --campus: url(assets/flat/campus-dark.webp); }
+.no-scenes .journey { display: block; height: auto; }
+.no-scenes #cellula { display: none; }
+.no-scenes .journey .say { position: static; opacity: 1 !important; transform: none !important; max-width: 480px; margin: 0 auto; padding: 32px 24px; }
+.no-scenes #terra::before { content: ''; display: block; aspect-ratio: 1; margin: 0 auto 20px; background: var(--earth) center / contain no-repeat; }
+/* the DNA stays still behind About: edge to edge, coming in and going out softly */
+.no-scenes #about::before { content: ''; display: block; position: sticky; top: 0; height: 100vh; margin: 0 -80px -100vh; background: var(--dna) center / cover no-repeat; opacity: .5; pointer-events: none; -webkit-mask: linear-gradient(transparent, #000 28% 75%, transparent); mask: linear-gradient(transparent, #000 28% 75%, transparent); }
+.no-scenes #about > * { position: relative; }
+/* each picture fades out at the bottom, and the words climb onto the faded part */
+.no-scenes :is(#terra, #volto, #scrivania)::before, body.no-scenes :is(#experience, #education, #certs, #skills) .scene:is([data-scene="skyline"], [data-scene="campus"], [data-scene="spine"], [data-scene="brain"]) { -webkit-mask: linear-gradient(#000 55%, transparent); mask: linear-gradient(#000 55%, transparent); pointer-events: none; }
+.flat-note { display: none; }
+.no-scenes .flat-note { display: block; max-width: 420px; margin: 14px 0 0; padding: 10px 12px; font-size: 13px; line-height: 1.45; color: var(--fg); border-left: 3px solid var(--orange); background: color-mix(in srgb, var(--orange) 10%, var(--bg)); }
 @media (prefers-reduced-motion: reduce) { .journey { display: none; } }
 
 /* ── Scroll space for a picture on its own: the room, and the arm that arrives */
 .stage { height: 150vh; } .stage.long { height: 300vh; }
-.no-scenes .stage { display: none; }
+.no-scenes .stage { height: auto !important; }
+.no-scenes .stage .say { position: static; opacity: 1 !important; transform: none !important; max-width: 480px; margin: 0 auto; padding: 32px 24px; }
+.no-scenes :is(#volto, #scrivania)::before { content: ''; display: block; margin: 0 auto -48px; background: center / cover no-repeat; }
+.no-scenes #terra::before { margin-bottom: -36px; }
+.no-scenes #volto::before { aspect-ratio: 375 / 380; background-image: var(--face); }
+.no-scenes #scrivania::before { aspect-ratio: 375 / 480; background-image: var(--desk); }
+body.no-scenes .scene[data-scene] { max-width: 480px; }
+body.no-scenes .scene:is([data-scene="skyline"], [data-scene="campus"], [data-scene="spine"], [data-scene="brain"]) { display: block; position: static; width: 100%; height: auto; min-height: 0; margin: 0 auto -48px; background: center / cover no-repeat; }
+body.no-scenes .scene[data-scene="skyline"] { aspect-ratio: 620 / 440; background-image: var(--skyline); }
+body.no-scenes .scene[data-scene="campus"] { aspect-ratio: 620 / 520; background-image: var(--campus); }
+body.no-scenes .scene[data-scene="spine"] { aspect-ratio: 500 / 430; margin-bottom: -96px; background-image: var(--spine); background-position: top; } /* from the heart down the cards take over */
+body.no-scenes .scene[data-scene="brain"] { aspect-ratio: 560 / 600; margin-bottom: -84px; background-image: var(--brain); }
+body.no-scenes :is(#experience, #education, #certs, #skills) .container > :not(.scene) { position: relative; }
+/* shorter certificates: the whole card opens the sheet, no need to say so */
+.no-scenes .cert-card .cert-details { display: none; }
+.no-scenes .cert-card { min-height: 0; padding-block: 14px; background-color: color-mix(in srgb, var(--bg) 84%, transparent); }
+/* the ending: less empty space between "Ti tendo la mano", the hands and the contacts */
+.no-scenes .stage .say#mano { padding-bottom: 0; }
+.no-scenes #contact { padding-top: 24px; }
 @media (min-width: 1000px) and (min-height: 620px) { .about-head { margin-bottom: 28px; } .sideways #education { padding-top: 84px; } .sideways #education .timeline-item:not(:last-child) { padding-bottom: 22px; } } /* each fits in one stop */
 /* How far you are, and the buttons to move by stops (js/tappe.js) */
 .how-far { position: fixed; inset: auto 0 0; z-index: 96; height: 4px; background: linear-gradient(90deg, #ffb347, #f5821f); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }

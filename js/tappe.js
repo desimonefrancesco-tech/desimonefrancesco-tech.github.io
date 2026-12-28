@@ -7,7 +7,7 @@
     const H = innerHeight, walk = document.querySelector('.walk.sideways'), list = [{ y: 0 }];
     for (const el of document.querySelectorAll('[data-stop], section.content')) {
       if (!el.offsetHeight) continue; // without the pictures there are no words about them
-      if (el.dataset.stop) { list.push({ y: top(el.parentElement) + el.dataset.stop * H, id: el.id }); continue; }
+      if (el.dataset.stop) { list.push({ y: document.body.classList.contains('no-scenes') ? top(el) - 76 : top(el.parentElement) + el.dataset.stop * H, id: el.id }); continue; } // still pictures: the words are where they are
       const climb = el.querySelector('.cert-climb.climbing'); if (climb) { list.push({ y: top(el), id: el.id }, { y: top(climb) + .76 * H, id: el.id }); continue; } // the title, then the whole spine with its cards
       const start = walk?.contains(el) ? walk.topOf(el) : top(el), pad = getComputedStyle(el), rest = el.offsetHeight - H - parseFloat(pad.paddingBottom) + 76 /* the last line stops above the buttons */, small = rest <= Math.max(0, parseFloat(pad.paddingTop) - 72), y = start + (small ? Math.max(0, rest) : 0), parts = small ? 0 : Math.ceil(rest / (.75 * H)); // one stop if the title stays below the bar
       for (let i = 0; i <= parts; i++) list.push({ y: y + (parts && rest * i / parts), id: el.id });

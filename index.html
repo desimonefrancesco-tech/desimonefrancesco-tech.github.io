@@ -1000,6 +1000,7 @@
       <a href="assets/cv.pdf" download="CV_FrancescoDeSimone.pdf" class="btn btn-primary cv-link" data-i18n="hero.cta3">↓ Scarica CV</a>
       <a href="#contact" class="btn btn-secondary" data-i18n="nav.contact">Contatti</a>
     </div>
+    <p class="flat-note" data-i18n="home.flatNote">Stai vedendo la versione semplificata. Per il portfolio completo, con la parte in 3D, aprilo da computer.</p>
   </div>
   <p class="graph-hint graph-hint-3d touch-only" data-i18n="home.hintTouch">Trascina di lato per ruotare · pizzica per lo zoom · tocca un nodo per andare alla sezione</p>
   <p class="graph-hint graph-hint-3d mouse-only" data-i18n="home.hint3d">Trascina per ruotare · +/− o Ctrl + rotella per lo zoom · clicca un nodo per andare alla sezione · scorri per vedere tutto</p>
@@ -1722,9 +1723,6 @@ document.body.classList.add('mode-' + GRAPH_MODE);
   const toggleIntro = closed => { document.body.classList.toggle('intro-closed', closed); scrollTo({ top: 0, behavior: 'instant' }); size(true); };
   document.querySelector('.intro-close').addEventListener('click', () => toggleIntro(true));
   document.querySelector('.intro-open').addEventListener('click', () => toggleIntro(false));
-  // the same two things the 3D map gives js/scenes.js, so the journey starts from this map too
-  svg.map = () => links.map(({ a, b, kind }) => ({ a: [a.x, Y(a.y), 0], b: [b.x, Y(b.y), 0], o: kind === 'main' ? 1 : 0, l: kind === 'cross' ? 0.15 : 0.5, r1: kind === 'cross' ? 0 : b.r }));
-  svg.node = id => ({ x: byId[id].x, y: Y(byId[id].y), r: byId[id].r });
 })();
 
 /* ── Sections: links and map nodes scroll to them ─────────── */
@@ -1907,6 +1905,7 @@ const EN = {
   'map.bluewet': 'BLUEWET · 1st', 'map.cyclemind': 'CycleMind · 2nd', 'map.meta': 'Metamorphosis',
   'home.introOpen': '☰ Show profile',
   'home.introClose': '✕ Map only view',
+  'home.flatNote': 'You are seeing the simplified version. For the full portfolio, 3D included, open it on a computer.',
   'splash.sub': 'Business, data and AI: a map of what I do.',
   'splash.enter': 'Explore →',
   'splash.hint': 'Move the mouse · click to change the colours',
@@ -1957,6 +1956,8 @@ if (localStorage.getItem('fds-lang') === 'en') applyLang('en');
       if (!splash.isConnected) return;
       app = m.default(document.getElementById('splash-canvas'), {
         tubes: { colors: SETS[0][0], lights: { intensity: 110, colors: SETS[0][1] } },
+        // left alone, the trail draws an ∞ 600px wide: too wide for a phone, which gets a circle
+        ...(innerWidth <= 600 && { sleepRadiusX: innerWidth * .38, sleepRadiusY: innerWidth * .38, sleepTimeScale2: 1 }),
       });
     })
     .catch(() => {}); // no tubes: the dark screen, the name and the button still work
@@ -2067,7 +2068,8 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   // without WebGL the towers, candles and hands are still drawn, on their own canvases
   function flatShapes() {
     document.body.classList.add('no-scenes');
-    document.querySelectorAll('canvas[data-shape]').forEach(c => nodeShape(c, c.dataset.shape, smooth !== 'smooth'));
+    // drawn once and left still; the towers are a photo instead (scenes.css)
+    document.querySelectorAll('canvas[data-shape]:not([data-shape="skyline"])').forEach(c => nodeShape(c, c.dataset.shape, true));
   }
 </script>
 </body>
