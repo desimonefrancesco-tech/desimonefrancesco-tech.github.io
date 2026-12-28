@@ -262,14 +262,14 @@ function start() {
   const water = new THREE.ShaderMaterial({ ...SEA, uniforms: { uSize: uniforms.uSize, uTime: uniforms.uTime, uDpr: uniforms.uDpr, uGrey: uniforms.uGrey, uOrange: uniforms.uOrange, uBack: { value: new THREE.Color() }, uBall: { value: new THREE.Vector4() }, uRing: { value: 0 }, uWater: { value: 0 } }, transparent: true, depthTest: false, depthWrite: false });
   const sea = new THREE.Scene(), plane = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), water); plane.frustumCulled = false; sea.add(plane);
   const solids = painter(renderer, camera, { uSize: uniforms.uSize, uGrey: uniforms.uGrey, uOrange: uniforms.uOrange, uBack: water.uniforms.uBack, uTown: uniforms.uTown, uTurn: uniforms.uTurn, uNeck: uniforms.uNeck, uShow: uniforms.uShow });
-  const u = uniforms, home = document.getElementById('graph3d'), eye = new THREE.Vector2(), aim = new THREE.Vector3();
+  const u = uniforms, home = document.getElementById(document.body.classList.contains('mode-2d') ? 'graph' : 'graph3d'), eye = new THREE.Vector2(), aim = new THREE.Vector3();
   const theme = () => { const light = document.body.dataset.theme === 'light'; for (const [k, c] of [['uGrey', light ? '#28282e' : '#e1e1e6'], ['uOrange', light ? '#d46400' : '#f5820d'], ['uHot', light ? '#ff7a00' : '#ffa348']]) u[k].value.setStyle(c, THREE.LinearSRGBColorSpace); solids.uniforms.uDay.value = +light; water.uniforms.uBack.value.setStyle(getComputedStyle(document.body).getPropertyValue('--bg').trim() || '#000', THREE.LinearSRGBColorSpace); };
   const places = [...document.querySelectorAll('[data-scene]')].flatMap(el => el.dataset.scene.split(' ').map((name, late) => ({ el, name, late, box: el.closest('section, footer, .journey, .stage') })))
     .filter(s => !['heart', 'brain', 'spine'].includes(s.name) || organ(s.name === 'spine' ? 'brain' : s.name)); // a model that did not arrive is left out
-  const trip = home?.map && !reduced && !PHONE; // the journey; without it the map comes apart straight into the DNA. On a phone the map never comes apart: a finger playing with it set it off
-  if (!trip) { places.splice(0, places.length, ...places.filter(s => !s.el.matches('.journey') && !(PHONE && s.name === 'map'))); document.querySelector('.journey').remove(); } else places.splice(places.findIndex(s => s.name === 'map'), 1);
+  const trip = home?.map && !reduced; // the journey; without it the map comes apart straight into the DNA
+  if (!trip) { places.splice(0, places.length, ...places.filter(s => !s.el.matches('.journey'))); document.querySelector('.journey').remove(); } else places.splice(places.findIndex(s => s.name === 'map'), 1);
   const jobs = [...Object.keys(JOBS), ...Object.keys(SCHOOLS)].map(id => document.getElementById(id)), tower = { x0: -9, x1: 9, on: 0, at: 10.1 };
-  let W = 0, H = 0, soft = scrollY, frame = 0, last = 0, blank = false, spans = null, pieces = null, planet = null, leave = 0, swim = 0;
+  let W = 0, H = 0, soft = scrollY, from = 0, join = 0, frame = 0, last = 0, blank = false, spans = null, pieces = null, planet = null, leave = 0, swim = 0;
 
   // the label layer of a picture: plain text that follows its nodes
   for (const s of places) if (SCENES[s.name].labels) s.labels = SCENES[s.name].labels().map(({ p, t, main, from }) => { const el = document.createElement('span'); el.className = main ? 'scene-label main' : 'scene-label'; s.el.append(el); return { el, p: () => new THREE.Vector3(...p()), t, from: () => new THREE.Vector3(...from()) }; });
@@ -330,7 +330,10 @@ function start() {
   const thing = (name, m, alpha, show = FULL) => { if (alpha <= .004) return; solids.draw(name, m, alpha, show); paint(name, m, alpha, 1, show, 1); };
   const measure = () => { // scroll positions where the change into each picture starts and ends; read again only when the page changes size
     const y = scrollY;
-    leave = document.querySelector('.stage').getBoundingClientRect().top + y; swim = 2.45 * H;
+    leave = document.querySelector('.stage').getBoundingClientRect().top + y;
+    from = PHONE && home ? max(0, home.getBoundingClientRect().top + y - 68) + .35 * H : 0; // a phone shows who I am first: the journey starts once you go past the map, not while you play with it
+    join = PHONE && trip ? document.querySelector('.journey').getBoundingClientRect().top + y - .3 * H : H; // phone: a little before the journey's words, so the planet and the cell are already big where the arrows stop
+    swim = join + 1.45 * H;
     pave(); stroll(); speak(); size(); climb();
     const end = document.documentElement.scrollHeight - innerHeight;
     spans = places.map((s, i) => {
@@ -357,7 +360,7 @@ function start() {
   };
   const showMap = o => { document.body.classList.toggle('travelling', o < .9); const was = home.style.opacity; home.style.opacity = o; home.style.pointerEvents = o < .5 ? 'none' : ''; if ((was === '0') !== (o === 0)) home.wake?.(); };
   function journey(t) { // k: how many screens you have scrolled
-    const k = soft / H, zoom = clamp((k - .04) / .86), dive = clamp((k - 1.15) / .6), enter = clamp((k - 1.55) / .9);
+    const k = soft < join ? (soft - from) / (join - from) : 1 + (soft - join) / H, zoom = clamp((k - .04) / .86), dive = clamp((k - 1.15) / .6), enter = clamp((k - 1.55) / .9);
     showMap(1 - step(0, .1, zoom));
     if (zoom < .12 || !planet) refreshMap();
     const r = home.getBoundingClientRect(), big = (PHONE ? .4 : .33) * min(W, H), grow = Math.pow(big / planet.r, step(0, 1, zoom) * .5 + zoom * .5), near = step(0, .8, zoom), into = step(0, 1, dive) * .5 + dive * .5;
@@ -390,7 +393,7 @@ function start() {
     soft += (scrollY - soft) * (reduced ? 1 : 1 - exp(-dt * 8)); u.uMouse.value.lerp(aim, reduced ? 1 : 1 - exp(-dt * 7));
     eye.x += (u.uMouse.value.x / W * 2 - eye.x) * (1 - exp(-dt * 3));
     if (trip && soft < swim) {
-      if (soft < .04 * H) { pieces = planet = null; showMap(1); if (!blank) renderer.clear(); blank = true; } else { blank = false; u.uTime.value = t; renderer.clear(); journey(t); }
+      if (soft < from + .04 * H) { pieces = planet = null; showMap(1); if (!blank) renderer.clear(); blank = true; } else { blank = false; u.uTime.value = t; renderer.clear(); journey(t); }
       if (!(blank && abs(scrollY - soft) < .5)) wake();
       return;
     }
@@ -398,7 +401,7 @@ function start() {
     let i = 0, p = 1;
     for (let j = 1; j < places.length; j++) { const [a, b] = spans[j]; if (soft > a) { i = j; p = clamp((soft - a) / (b - a)); } }
     const B = places[i], A = places[max(0, i - 1)], sa = SCENES[A.name], sb = SCENES[B.name], atHome = B.name === 'map', r = rect(B);
-    const away = atHome || (PHONE && !i && home?.getBoundingClientRect().bottom > .5 * H) /* the first picture waits for the map to leave */ || (p >= 1 && soft > leave && (r.bottom < -.25 * H || r.top > 1.25 * H)); // nothing to draw: rest until the next scroll
+    const away = atHome || (p >= 1 && soft > leave && (r.bottom < -.25 * H || r.top > 1.25 * H)); // nothing to draw: rest until the next scroll
     const wet = trip ? (1 - .6 * step(spans[2][0], spans[2][1], soft)) * (1 - step(leave - H, leave - .35 * H, soft)) : 0;
     // the job nearest to the middle of the screen lights its tower
     if (isCity(A.name) || isCity(B.name)) {
@@ -406,7 +409,7 @@ function start() {
       const [x0, x1] = JOBS[best.id] ?? LIT, k = 1 - exp(-dt * 5); tower.x0 = mix(tower.x0, x0, k); tower.x1 = mix(tower.x1, x1, k); tower.at = mix(tower.at, SCHOOLS[best.id] ?? 10.1, k * .5); tower.on = mix(tower.on, ((isCity(B.name) && (p > .8 || isCity(A.name))) || (isCity(A.name) && B.name === 'candles' && p < .5)) && road.out < .3 ? 1 : 0, k);
     }
     // the real map is shown until its lines come apart; from there on it is these lines
-    if (home && !trip && !PHONE) { const was = home.style.opacity, o = atHome ? 1 : A.name === 'map' ? 1 - step(0, .12, p) : 0; home.style.opacity = o; home.style.pointerEvents = o < .5 ? 'none' : ''; if ((was === '0') !== (o === 0)) home.wake?.(); }
+    if (home && !trip) { const was = home.style.opacity, o = atHome ? 1 : A.name === 'map' ? 1 - step(0, .12, p) : 0; home.style.opacity = o; home.style.pointerEvents = o < .5 ? 'none' : ''; if ((was === '0') !== (o === 0)) home.wake?.(); }
     if (atHome) pieces = null;
     if (A.name === 'map' && !atHome && (p < .12 || !textures.map)) {
       const lines = home.map();
@@ -457,6 +460,6 @@ function start() {
   idle(() => { renderer.compile(scene, camera); renderer.compile(sea, camera); idle(next); });
 }
 // without a 3D map there is nothing to take apart: the lines gather from specks instead
-if (!document.getElementById('graph3d')?.map) document.querySelector('[data-scene="map"]').dataset.scene = 'dust';
+if (!document.getElementById('graph3d')?.map && !(document.getElementById('graph').map && !matchMedia('(prefers-reduced-motion: reduce)').matches)) document.querySelector('[data-scene="map"]').dataset.scene = 'dust';
 await load(['heart', 'brain']);
 try { start(); } catch (e) { console.warn('3D scenes off:', e); document.getElementById('fibres')?.remove(); flatShapes(); }

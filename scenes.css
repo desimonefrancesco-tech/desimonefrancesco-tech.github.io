@@ -182,3 +182,14 @@ button, a { touch-action: manipulation; }
   section.content[id] { padding-right: 60px; } /* nothing to tap under the column */
   .say, .say.low { right: 60px; }
 }
+
+/* phone: a button beside "Portfolio" closes the summary and leaves the map */
+@media (max-width: 600px) {
+  /* the intro lets touches through to the map, so the button has to take them back */
+  body .graph-intro .intro-close { display: inline-block; pointer-events: auto; padding: 10px 14px; border: 1px solid var(--orange); color: var(--fg); }
+  body.intro-closed .graph-intro { display: none; }
+  body.intro-closed .intro-open { display: block; left: 16px; top: 12px; padding: 10px 14px; border: 1px solid var(--orange); color: var(--fg); }
+}
+
+/* the 2D map on a phone: a finger moving up or down scrolls the page */
+@media (max-width: 600px) { #graph { touch-action: pan-y; } }

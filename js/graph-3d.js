@@ -360,7 +360,7 @@ function init() {
   // phones fire resize when the address bar hides: refit only if the map's box really changed
   addEventListener('resize', () => { if (fitted !== box.clientWidth + 'x' + box.clientHeight) fit(); });
   // Glass intro panel: close it to see only the map, reopen it from the corner button
-  const toggleIntro = closed => { document.body.classList.toggle('intro-closed', closed); fit(); };
+  const toggleIntro = closed => { document.body.classList.toggle('intro-closed', closed); scrollTo({ top: 0, behavior: 'instant' }); fit(); }; // back to the top, or the bar covers the map's buttons
   document.querySelector('.intro-close').addEventListener('click', () => toggleIntro(true));
   document.querySelector('.intro-open').addEventListener('click', () => toggleIntro(false));
 

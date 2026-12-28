@@ -987,7 +987,7 @@
   <div class="graph-intro">
     <div class="intro-top">
       <span class="eyebrow kicker">Portfolio</span>
-      <button type="button" class="intro-close" data-i18n="home.introClose">✕ Solo mappa</button>
+      <button type="button" class="intro-close" data-i18n="home.introClose">✕ Vista solo mappa</button>
     </div>
     <h1><span class="nw">Francesco</span> <span class="surname nw">De Simone</span></h1>
     <div class="hero-tags">
@@ -1594,7 +1594,8 @@ document.body.classList.add('mode-' + GRAPH_MODE);
     const wide = W > 900;
     cx = wide ? W * 0.64 : W / 2;
     cy = wide ? H * 0.53 : H * 0.64;
-    R = wide ? Math.min(W * 0.24, H * 0.3, 300) : Math.min(W * 0.36, H * 0.24);
+    if (W <= 600) cy = H * 0.48; // phone: the map has a screen of its own
+    R = wide ? Math.min(W * 0.24, H * 0.3, 300) : Math.min(W * 0.3, H * 0.24); // room for the outer labels
     const meR = Math.max(34, Math.min(72, R * 0.26));
     for (const c of [meParts.bg, meParts.ring, clipCircle]) c.setAttribute('r', meR);
     meParts.initials.style.fontSize = meR * 0.62 + 'px';
@@ -1614,9 +1615,14 @@ document.body.classList.add('mode-' + GRAPH_MODE);
 
   // ── Simulation
   let drag = null;
+  const TURN = reduced ? 0 : Math.PI * 2 / 7200; // one slow turn every two minutes, as in the 3D map
   function tick() {
     const me = byId.me;
     me.x = cx; me.y = cy;
+    if (!drag && !svg.classList.contains('hovering')) for (const n of nodes) { // still while you point at a node
+      const x = n.x - cx, y = n.y - cy, c = Math.cos(TURN), s = Math.sin(TURN);
+      n.x = cx + x * c - y * s; n.y = cy + x * s + y * c;
+    }
     for (const l of links) {
       const rest = l.kind === 'main' ? R : l.kind === 'sub' ? R * 0.42 : R * 0.8;
       const k = l.kind === 'cross' ? 0.0015 : 0.03;
@@ -1638,19 +1644,21 @@ document.body.classList.add('mode-' + GRAPH_MODE);
       n.vx += (cx - n.x) * 0.0006 + (reduced ? 0 : (Math.random() - 0.5) * 0.05);
       n.vy += (cy - n.y) * 0.0006 + (reduced ? 0 : (Math.random() - 0.5) * 0.05);
       n.vx *= 0.82; n.vy *= 0.82;
-      n.x = Math.min(W - 24, Math.max(24, n.x + n.vx));
+      n.x = Math.min(W - 40, Math.max(40, n.x + n.vx)); // half a label from the edge
       n.y = Math.min(H - 30, Math.max(70, n.y + n.vy));
     }
   }
+  const Y = y => W <= 600 ? cy + (y - cy) * 1.55 : y; // phone: the screen is tall, so is the map
   function render() {
     for (const l of links) {
-      l.el.setAttribute('x1', l.a.x); l.el.setAttribute('y1', l.a.y);
-      l.el.setAttribute('x2', l.b.x); l.el.setAttribute('y2', l.b.y);
+      l.el.setAttribute('x1', l.a.x); l.el.setAttribute('y1', Y(l.a.y));
+      l.el.setAttribute('x2', l.b.x); l.el.setAttribute('y2', Y(l.b.y));
     }
-    for (const n of nodes) n.el.setAttribute('transform', `translate(${n.x},${n.y})`);
+    for (const n of nodes) n.el.setAttribute('transform', `translate(${n.x},${Y(n.y)})`);
   }
   function loop() {
-    if (scrollY < innerHeight) { tick(); render(); } // only while the map is on screen
+    const b = svg.getBoundingClientRect();
+    if (b.bottom > 0 && b.top < innerHeight) { tick(); render(); } // only while the map is on screen
     requestAnimationFrame(loop);
   }
 
@@ -1681,22 +1689,24 @@ document.body.classList.add('mode-' + GRAPH_MODE);
     g.addEventListener('pointerdown', e => {
       e.preventDefault();
       g.setPointerCapture(e.pointerId);
+      const fixed = e.pointerType !== 'mouse'; // a finger scrolls and taps, it does not pull the map about
       const [x0, y0] = point(e);
       let moved = false;
-      if (n.kind !== 'me') drag = n;
+      if (n.kind !== 'me' && !fixed) drag = n;
       svg.classList.add('dragging');
       const move = ev => {
         const [x, y] = point(ev);
         if (Math.hypot(x - x0, y - y0) > 5) moved = true;
         if (drag === n) { n.x = x; n.y = y; n.vx = n.vy = 0; }
       };
-      const up = () => {
+      const up = ev => {
         g.removeEventListener('pointermove', move);
         g.removeEventListener('pointerup', up);
         g.removeEventListener('pointercancel', up);
         svg.classList.remove('dragging');
         drag = null;
-        if (!moved) activate(n);
+        highlight(fixed ? null : n);
+        if (!moved && ev.type === 'pointerup') activate(n);
       };
       g.addEventListener('pointermove', move);
       g.addEventListener('pointerup', up);
@@ -1709,6 +1719,12 @@ document.body.classList.add('mode-' + GRAPH_MODE);
   render();
   loop();
   window.addEventListener('resize', () => size(false));
+  const toggleIntro = closed => { document.body.classList.toggle('intro-closed', closed); scrollTo({ top: 0, behavior: 'instant' }); size(true); };
+  document.querySelector('.intro-close').addEventListener('click', () => toggleIntro(true));
+  document.querySelector('.intro-open').addEventListener('click', () => toggleIntro(false));
+  // the same two things the 3D map gives js/scenes.js, so the journey starts from this map too
+  svg.map = () => links.map(({ a, b, kind }) => ({ a: [a.x, Y(a.y), 0], b: [b.x, Y(b.y), 0], o: kind === 'main' ? 1 : 0, l: kind === 'cross' ? 0.15 : 0.5, r1: kind === 'cross' ? 0 : b.r }));
+  svg.node = id => ({ x: byId[id].x, y: Y(byId[id].y), r: byId[id].r });
 })();
 
 /* ── Sections: links and map nodes scroll to them ─────────── */
@@ -1890,7 +1906,7 @@ const EN = {
   'map.ab-interests': 'Interests', 'map.ab-stage': 'Looking for an internship',
   'map.bluewet': 'BLUEWET · 1st', 'map.cyclemind': 'CycleMind · 2nd', 'map.meta': 'Metamorphosis',
   'home.introOpen': '☰ Show profile',
-  'home.introClose': '✕ Map only',
+  'home.introClose': '✕ Map only view',
   'splash.sub': 'Business, data and AI: a map of what I do.',
   'splash.enter': 'Explore →',
   'splash.hint': 'Move the mouse · click to change the colours',
