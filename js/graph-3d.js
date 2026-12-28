@@ -321,6 +321,8 @@ function init() {
   graph.renderer().domElement.style.touchAction = 'pan-y'; // a finger moving up/down still scrolls the page
   // zoom: pinch, or Ctrl + wheel; a plain wheel still scrolls the page down to the sections
   controls.enableZoom = true;
+  // two fingers belong to the map: without this a pinch that drifts up or down scrolls the page
+  box.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
   controls.minDistance = 90; controls.maxDistance = 1500;
   box.addEventListener('wheel', e => { if (!e.ctrlKey) e.stopPropagation(); }, { capture: true });
   const zoomBy = k => {
