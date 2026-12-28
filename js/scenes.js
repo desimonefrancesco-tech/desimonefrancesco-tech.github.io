@@ -356,9 +356,8 @@ function start() {
     textures.map.needsUpdate = true;
   };
   const showMap = o => { document.body.classList.toggle('travelling', o < .9); const was = home.style.opacity; home.style.opacity = o; home.style.pointerEvents = o < .5 ? 'none' : ''; if ((was === '0') !== (o === 0)) home.wake?.(); };
-  const START = PHONE ? .18 : .04; // screens scrolled before the map comes apart: more on a phone, where a finger slips while playing with it
   function journey(t) { // k: how many screens you have scrolled
-    const k = soft / H, zoom = clamp((k - START) / (.9 - START)), dive = clamp((k - 1.15) / .6), enter = clamp((k - 1.55) / .9);
+    const k = soft / H, zoom = clamp((k - .04) / .86), dive = clamp((k - 1.15) / .6), enter = clamp((k - 1.55) / .9);
     showMap(1 - step(0, .1, zoom));
     if (zoom < .12 || !planet) refreshMap();
     const r = home.getBoundingClientRect(), big = (PHONE ? .4 : .33) * min(W, H), grow = Math.pow(big / planet.r, step(0, 1, zoom) * .5 + zoom * .5), near = step(0, .8, zoom), into = step(0, 1, dive) * .5 + dive * .5;
@@ -391,7 +390,7 @@ function start() {
     soft += (scrollY - soft) * (reduced ? 1 : 1 - exp(-dt * 8)); u.uMouse.value.lerp(aim, reduced ? 1 : 1 - exp(-dt * 7));
     eye.x += (u.uMouse.value.x / W * 2 - eye.x) * (1 - exp(-dt * 3));
     if (trip && soft < swim) {
-      if (soft < START * H) { pieces = planet = null; showMap(1); if (!blank) renderer.clear(); blank = true; } else { blank = false; u.uTime.value = t; renderer.clear(); journey(t); }
+      if (soft < .04 * H) { pieces = planet = null; showMap(1); if (!blank) renderer.clear(); blank = true; } else { blank = false; u.uTime.value = t; renderer.clear(); journey(t); }
       if (!(blank && abs(scrollY - soft) < .5)) wake();
       return;
     }

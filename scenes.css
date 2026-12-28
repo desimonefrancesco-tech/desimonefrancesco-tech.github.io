@@ -161,3 +161,18 @@ body.scrolled .steer::before { content: ''; position: absolute; inset: -40px 0 -
   .fibres-on section.content#certs { --veil: color-mix(in srgb, var(--bg) 58%, transparent); }
   .fibres-on .cert-spine .cert-card { background-color: color-mix(in srgb, var(--bg) 66%, transparent); }
 }
+
+/* phone: the first screen is the name and the map alone, all of it, to play with before scrolling */
+@media (max-width: 600px) {
+  .graph-intro :is(.hero-tags, .hero-cta) { display: none; }
+  .graph-home :is(#graph3d, #graph) { flex: 1; height: auto; min-height: 0; }
+}
+
+/* phone: the buttons stand in a column on the right, half way down, away from the links a thumb aims at below */
+@media (max-width: 600px) {
+  .steer { inset: 50% 8px auto auto; translate: 0 -50%; flex-direction: column; }
+  body.scrolled .steer::before { content: none; }
+  #index { inset: 0 60px 0 auto; margin: auto 0; height: fit-content; }
+  section.content[id] { padding-right: 60px; } /* nothing to tap under the column */
+  .say, .say.low { right: 60px; }
+}
