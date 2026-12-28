@@ -249,6 +249,7 @@ const dotMat = new THREE.ShaderMaterial({ ...flat,
 function start() {
   const canvas = document.createElement('canvas'); canvas.id = 'fibres'; canvas.setAttribute('aria-hidden', 'true');
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !PHONE }); renderer.outputColorSpace = THREE.LinearSRGBColorSpace; renderer.autoClear = false; // the shaders write screen colours
+  renderer.setClearColor(0, 0); // clear() must leave the page behind visible, or the light theme goes black
   document.body.prepend(canvas);
   const scene = new THREE.Scene(), camera = new THREE.Camera();
   const mesh = (Type, geo, mat, data) => { for (const k in data) geo.setAttribute(k, new THREE.Float32BufferAttribute(...data[k])); const o = new Type(geo, mat); o.frustumCulled = false; scene.add(o); };
