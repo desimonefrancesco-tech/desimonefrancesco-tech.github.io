@@ -162,15 +162,21 @@ body.scrolled .steer::before { content: ''; position: absolute; inset: -40px 0 -
   .fibres-on .cert-spine .cert-card { background-color: color-mix(in srgb, var(--bg) 66%, transparent); }
 }
 
-/* phone: the first screen is the name and the map alone, all of it, to play with before scrolling */
+/* a quick double tap on a button presses it twice, it does not zoom the page */
+button, a { touch-action: manipulation; }
+
+/* phone: first who I am, then one screen that is all map, with its zoom at the top right */
 @media (max-width: 600px) {
-  .graph-intro :is(.hero-tags, .hero-cta) { display: none; }
-  .graph-home :is(#graph3d, #graph) { flex: 1; height: auto; min-height: 0; }
+  .graph-home { height: auto; --map: calc(100svh - var(--nav-h, 58px) - 10px); }
+  .graph-home :is(#graph3d, #graph) { height: var(--map); }
+  .graph-home .graph-zoom { position: relative; inset: auto; align-self: flex-end; height: 0; margin: calc(12px - var(--map)) 8px calc(var(--map) - 12px); }
 }
 
 /* phone: the buttons stand in a column on the right, half way down, away from the links a thumb aims at below */
 @media (max-width: 600px) {
   .steer { inset: 50% 8px auto auto; translate: 0 -50%; flex-direction: column; }
+  .steer :is(.back, .next)::before { rotate: 90deg; } /* in a column: up and down */
+  .steer #panel-close { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 8l7-6 7 6M4 7v9h10V7'/%3E%3C/svg%3E"); } /* a house: the up arrow is taken */
   body.scrolled .steer::before { content: none; }
   #index { inset: 0 60px 0 auto; margin: auto 0; height: fit-content; }
   section.content[id] { padding-right: 60px; } /* nothing to tap under the column */

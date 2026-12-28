@@ -266,8 +266,8 @@ function start() {
   const theme = () => { const light = document.body.dataset.theme === 'light'; for (const [k, c] of [['uGrey', light ? '#28282e' : '#e1e1e6'], ['uOrange', light ? '#d46400' : '#f5820d'], ['uHot', light ? '#ff7a00' : '#ffa348']]) u[k].value.setStyle(c, THREE.LinearSRGBColorSpace); solids.uniforms.uDay.value = +light; water.uniforms.uBack.value.setStyle(getComputedStyle(document.body).getPropertyValue('--bg').trim() || '#000', THREE.LinearSRGBColorSpace); };
   const places = [...document.querySelectorAll('[data-scene]')].flatMap(el => el.dataset.scene.split(' ').map((name, late) => ({ el, name, late, box: el.closest('section, footer, .journey, .stage') })))
     .filter(s => !['heart', 'brain', 'spine'].includes(s.name) || organ(s.name === 'spine' ? 'brain' : s.name)); // a model that did not arrive is left out
-  const trip = home?.map && !reduced; // the journey; without it the map comes apart straight into the DNA
-  if (!trip) { places.splice(0, places.length, ...places.filter(s => !s.el.matches('.journey'))); document.querySelector('.journey').remove(); } else places.splice(places.findIndex(s => s.name === 'map'), 1);
+  const trip = home?.map && !reduced && !PHONE; // the journey; without it the map comes apart straight into the DNA. On a phone the map never comes apart: a finger playing with it set it off
+  if (!trip) { places.splice(0, places.length, ...places.filter(s => !s.el.matches('.journey') && !(PHONE && s.name === 'map'))); document.querySelector('.journey').remove(); } else places.splice(places.findIndex(s => s.name === 'map'), 1);
   const jobs = [...Object.keys(JOBS), ...Object.keys(SCHOOLS)].map(id => document.getElementById(id)), tower = { x0: -9, x1: 9, on: 0, at: 10.1 };
   let W = 0, H = 0, soft = scrollY, frame = 0, last = 0, blank = false, spans = null, pieces = null, planet = null, leave = 0, swim = 0;
 
@@ -398,7 +398,7 @@ function start() {
     let i = 0, p = 1;
     for (let j = 1; j < places.length; j++) { const [a, b] = spans[j]; if (soft > a) { i = j; p = clamp((soft - a) / (b - a)); } }
     const B = places[i], A = places[max(0, i - 1)], sa = SCENES[A.name], sb = SCENES[B.name], atHome = B.name === 'map', r = rect(B);
-    const away = atHome || (p >= 1 && soft > leave && (r.bottom < -.25 * H || r.top > 1.25 * H)); // nothing to draw: rest until the next scroll
+    const away = atHome || (PHONE && !i && home?.getBoundingClientRect().bottom > .5 * H) /* the first picture waits for the map to leave */ || (p >= 1 && soft > leave && (r.bottom < -.25 * H || r.top > 1.25 * H)); // nothing to draw: rest until the next scroll
     const wet = trip ? (1 - .6 * step(spans[2][0], spans[2][1], soft)) * (1 - step(leave - H, leave - .35 * H, soft)) : 0;
     // the job nearest to the middle of the screen lights its tower
     if (isCity(A.name) || isCity(B.name)) {
@@ -406,7 +406,7 @@ function start() {
       const [x0, x1] = JOBS[best.id] ?? LIT, k = 1 - exp(-dt * 5); tower.x0 = mix(tower.x0, x0, k); tower.x1 = mix(tower.x1, x1, k); tower.at = mix(tower.at, SCHOOLS[best.id] ?? 10.1, k * .5); tower.on = mix(tower.on, ((isCity(B.name) && (p > .8 || isCity(A.name))) || (isCity(A.name) && B.name === 'candles' && p < .5)) && road.out < .3 ? 1 : 0, k);
     }
     // the real map is shown until its lines come apart; from there on it is these lines
-    if (home && !trip) { const was = home.style.opacity, o = atHome ? 1 : A.name === 'map' ? 1 - step(0, .12, p) : 0; home.style.opacity = o; home.style.pointerEvents = o < .5 ? 'none' : ''; if ((was === '0') !== (o === 0)) home.wake?.(); }
+    if (home && !trip && !PHONE) { const was = home.style.opacity, o = atHome ? 1 : A.name === 'map' ? 1 - step(0, .12, p) : 0; home.style.opacity = o; home.style.pointerEvents = o < .5 ? 'none' : ''; if ((was === '0') !== (o === 0)) home.wake?.(); }
     if (atHome) pieces = null;
     if (A.name === 'map' && !atHome && (p < .12 || !textures.map)) {
       const lines = home.map();
