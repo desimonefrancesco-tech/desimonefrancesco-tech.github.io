@@ -63,7 +63,7 @@ const SCHEDE = {
 
   /* ── Experience */
   sfc: { type: 'percorso',
-    title: ['Starting Finance Club MoRe', 'Starting Finance Club MoRe'], meta: ['Research Associate · Corporate Finance & Equity Valuation · da nov. 2026', 'Research Associate · Corporate Finance & Equity Valuation · since Nov. 2026'],
+    title: ['Starting Finance Club MoRe', 'Starting Finance Club MoRe'], meta: ['Research Associate · Corporate Finance & Equity Valuation · da ott. 2026', 'Research Associate · Corporate Finance & Equity Valuation · since Oct. 2026'],
     lead: ['L\'associazione studentesca di finanza di UNIMORE. Lavoro nel team che analizza società e grandi operazioni e ne pubblica i report.', 'UNIMORE\'s student finance association. I work in the team that analyses companies and large deals and publishes the reports.'],
     body: [
       [['Cosa faccio', 'What I do'], ['Parto dal profilo dell\'azienda e dalla verifica delle fonti, analizzo bilanci e strategia, e studio come il mercato italiano e globale incide sulla società e sul suo settore. Poi il team unisce le parti in un documento unico.', 'I start from the company profile and from checking sources, analyse financial statements and strategy, and study how the Italian and global markets affect the company and its sector. The team then combines the parts into a single document.']],
